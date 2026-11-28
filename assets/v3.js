@@ -607,7 +607,7 @@
       '</div>' +
       /* The penguin is the Twemoji penguin emoji, used unaltered under CC BY 4.0,
          which requires this credit. Keep it wherever the footer renders. */
-      '<p class="footer-credit">Penguin emoji graphic from <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a>, &copy; Twitter, Inc. and other contributors, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>' +
+      '<p class="footer-credit">Penguin emoji graphic licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>' +
     '</div>' +
   '</footer>';
 

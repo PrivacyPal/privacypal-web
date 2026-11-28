@@ -75,11 +75,7 @@ the logo and a typed 🐧 are the same drawing. Twemoji is Copyright Twitter, In
 other contributors, licensed under CC BY 4.0, which requires a credit:
 
 - **The footer credit.** `assets/v3.js` injects it into every footer as
-  `p.footer-credit` (styled in `assets/v3.css`): "Penguin emoji graphic from Twemoji, ©
-  Twitter, Inc. and other contributors, licensed under CC BY 4.0." with links to
-  https://github.com/jdecked/twemoji and https://creativecommons.org/licenses/by/4.0/.
-  Never remove it. A page with its own footer (the `lp-*` pages, `family/founding/`,
-  `partners/`) carries the same line if it shows the penguin.
+  `p.footer-credit` (styled in `assets/v3.css`): "Penguin emoji graphic licensed under CC BY 4.0." .
 - **Everywhere else** the penguin is published (documents, decks, videos, the brand
   pack), credit it in a way that fits the medium: the same line in the small print, or a
   link to https://privacypal.ai/brand/, which carries it.

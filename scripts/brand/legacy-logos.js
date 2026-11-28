@@ -63,7 +63,7 @@ const TWEMOJI = {
   version: 'v17.0.3',
   source: 'https://github.com/jdecked/twemoji',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  credit: 'Penguin emoji graphic from Twemoji, © Twitter, Inc. and other contributors, licensed under CC BY 4.0.',
+  credit: 'Penguin emoji graphic licensed under CC BY 4.0.',
 };
 
 // Files left out of the pack: earlier names for the same penguin, plus guards
