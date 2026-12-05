@@ -14,6 +14,7 @@
    except through /webinar-join for a registered token.
 
      GET  /webhook/webinars[?series=&s=]         series with their upcoming sessions
+                                                  ?e=<id> one event; ?events=1 the events live/ lists
      POST /webhook/webinar-register               form-encoded: s + details, or s + r (one-click rebook)
                                                   details: { ok, check: 'verify'|'invite', session }, never a token;
                                                   rebook: { ok, token, watchUrl, session }
@@ -134,22 +135,25 @@
   function catalog(query) { return getJSON(API + '/webinars' + (query ? '?' + query : '')); }
 
   /* ==================================================================== HUB */
+  /* the doors to the two standing series (the hub, and the weekly demos on live/): their
+     schedule from the Series rows and their next open date */
+  function fillDoors(cat) {
+    (cat && cat.series || []).forEach(function (s) {
+      var door = $('[data-door="' + s.id + '"]');
+      if (!door) return;
+      var lbl = scheduleLabel(s);
+      setText('[data-door="' + s.id + '"] [data-sched]', lbl.days + ' at ' + lbl.time);
+      var next = (s.sessions || []).filter(function (x) { return x.registrationOpen; })[0];
+      var when = $('[data-next]', door);
+      if (next && when) {
+        var live = liveState(next) === 'live';
+        when.textContent = (live ? 'Live now: ' : 'Next: ') + fmt(next.start, VIEWER_TZ, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+        show(when, true);
+      }
+    });
+  }
   function hub() {
-    catalog().then(function (cat) {
-      (cat && cat.series || []).forEach(function (s) {
-        var door = $('[data-door="' + s.id + '"]');
-        if (!door) return;
-        var lbl = scheduleLabel(s);
-        setText('[data-door="' + s.id + '"] [data-sched]', lbl.days + ' at ' + lbl.time);
-        var next = (s.sessions || []).filter(function (x) { return x.registrationOpen; })[0];
-        var when = $('[data-next]', door);
-        if (next) {
-          var live = liveState(next) === 'live';
-          when.textContent = (live ? 'Live now: ' : 'Next: ') + fmt(next.start, VIEWER_TZ, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-          show(when, true);
-        }
-      });
-    }).catch(function () { /* the doors work without dates */ });
+    catalog().then(fillDoors).catch(function () { /* the doors work without dates */ });
   }
 
   /* ================================================================= SERIES */
@@ -385,7 +389,7 @@
 
     function seriesOf() { return (w && w.series) || id.split('-')[0] || ''; }
     function isEv() { return !!(res && res.event) || (w && w.kind === 'event'); }
-    function evPage() { return '../live/?e=' + encodeURIComponent(id); }
+    function evPage() { return '../live/' + encodeURIComponent(id); }
     /* events: a theater stage, who is on it, the run of show, the venue for people in the room */
     function eventExtras() {
       var e = res && res.event;
@@ -604,7 +608,7 @@
           var again = $('#wc-again');
           if (res.session && res.session.kind === 'event') {
             $('#wc-done-text').textContent = res.already ? 'This registration was already canceled.' : 'You will get one last email that removes the event from your calendar.';
-            again.href = '../live/?e=' + encodeURIComponent(res.session.id);
+            again.href = '../live/' + encodeURIComponent(res.session.id);
             again.textContent = 'Event page';
             show(again, true);
           } else if (res.series) { again.href = seriesUrl(res.series, '?r=' + encodeURIComponent(token) + (res.next ? '&s=' + encodeURIComponent(res.next.id) : '')); show(again, true); }
@@ -717,7 +721,7 @@
       if (res.session && res.session.kind === 'event') {
         $('#wv-closed-title').textContent = cancelled ? 'This registration was canceled' : 'Registration has closed';
         $('#wv-closed-text').textContent = cancelled ? 'This sign-up was canceled, so there is nothing to confirm.' : 'Your email is confirmed, but registration for this event has closed.';
-        a.href = '../live/?e=' + encodeURIComponent(res.session.id);
+        a.href = '../live/' + encodeURIComponent(res.session.id);
         a.textContent = 'Event page';
         show(a, true);
       } else if (res.series) {
@@ -746,9 +750,15 @@
   }
 
   /* ================================================================== EVENT */
-  /* live/?e=<event id>: one page for every ad-hoc webinar, in-person and hybrid event.
-     Everything on it comes from GET /webhook/webinars?e=<id>; ?preview=<id> renders a Studio
-     preview (kept two hours on the server, fetched from the Admin webhook) with registration off. */
+  /* live/<event id>: one page for every ad-hoc webinar, in-person and hybrid event (since
+     2026-12-04; a path, because LinkedIn shows a link under the page's og:url and dropped the
+     old ?e= query). Each event has a generated page, live/<id>.html (scripts/live/build-live.js),
+     that names the event on <html data-event> and carries its own og:url and share card text.
+     live/?e=<id> still renders any event: the older links, and the 404 page's hand-off for an
+     event whose page is not generated yet. It then shows the clean /live/<id> address.
+     Everything on the page comes from GET /webhook/webinars?e=<id>; ?preview=<id> renders a
+     Studio preview (kept two hours on the server, fetched from the Admin webhook) with
+     registration off. live/ with no event lists them all (liveList, below). */
   var HEROES = {
     emperor: { tone: 'light', wide: 'assets/emperor-2000.webp', narrow: 'assets/emperor-1000.webp', img: 'assets/emperor-1400.jpg' },
     business: { tone: 'dark', wide: '../assets/home/scene-business-2000.webp', narrow: '../assets/home/scene-business-960.webp', img: '../assets/home/scene-business-2000.jpg' },
@@ -810,12 +820,14 @@
       else if (part) node.appendChild(document.createTextNode(part));
     });
   }
-  function tracked(url, source, medium, content) {
-    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'utm_source=' + encodeURIComponent(source) + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + encodeURIComponent(param('e')) + (content ? '&utm_content=' + encodeURIComponent(content) : '');
+  function tracked(url, campaign, source, medium, content) {
+    return url + (url.indexOf('?') >= 0 ? '&' : '?') + 'utm_source=' + encodeURIComponent(source) + '&utm_medium=' + encodeURIComponent(medium) + '&utm_campaign=' + encodeURIComponent(campaign) + (content ? '&utm_content=' + encodeURIComponent(content) : '');
   }
+  var EVENT_ID_RE = /^[a-z0-9][a-z0-9-]{1,79}$/;
 
   function eventPage() {
-    var id = param('e').toLowerCase();
+    var pageId = (document.documentElement.getAttribute('data-event') || '').toLowerCase();
+    var id = pageId || param('e').toLowerCase();
     var previewId = param('preview');
     var preview = /^[0-9a-f]{32}$/.test(previewId);
     var root = $('#ev-root');
@@ -826,7 +838,7 @@
     var attend = '';
     var tick = null;
     var lastState = '';
-    var canonical = 'https://privacypal.ai/live/?e=' + encodeURIComponent(id);
+    var canonical = 'https://privacypal.ai/live/' + encodeURIComponent(id);
 
     function missing(title, text) {
       root.classList.remove('loading');
@@ -1006,14 +1018,14 @@
     }
     function renderShare() {
       var url = canonical;
-      var li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(tracked(url, 'linkedin', 'social', 'share'));
-      var x = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ev.title) + '&url=' + encodeURIComponent(tracked(url, 'x', 'social', 'share'));
-      var mail = 'mailto:?subject=' + encodeURIComponent(ev.title) + '&body=' + encodeURIComponent((ev.subtitle ? ev.subtitle + '\n\n' : '') + fmt(ev.start, ev.timezone, { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + timeIn(ev.start, ev.timezone) + '\n\n' + tracked(url, 'email', 'share', 'forward'));
+      var li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(tracked(url, id, 'linkedin', 'social', 'share'));
+      var x = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(ev.title) + '&url=' + encodeURIComponent(tracked(url, id, 'x', 'social', 'share'));
+      var mail = 'mailto:?subject=' + encodeURIComponent(ev.title) + '&body=' + encodeURIComponent((ev.subtitle ? ev.subtitle + '\n\n' : '') + fmt(ev.start, ev.timezone, { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + timeIn(ev.start, ev.timezone) + '\n\n' + tracked(url, id, 'email', 'share', 'forward'));
       $('#ev-share-li').href = li;
       $('#ev-share-x').href = x;
       $('#ev-share-mail').href = mail;
       var copy = function () {
-        var link = tracked(url, 'link', 'share', 'copy');
+        var link = tracked(url, id, 'link', 'share', 'copy');
         var done = function () { show($('#ev-copied'), true); setTimeout(function () { show($('#ev-copied'), false); }, 2200); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copy this link', link); });
         else window.prompt('Copy this link', link);
@@ -1021,7 +1033,7 @@
       };
       $('#ev-share-copy').onclick = copy;
       $('#ev-share').onclick = function () {
-        if (navigator.share) navigator.share({ title: ev.title, text: ev.subtitle || ev.title, url: tracked(url, 'device', 'share', 'native') }).catch(function () { /* dismissed */ });
+        if (navigator.share) navigator.share({ title: ev.title, text: ev.subtitle || ev.title, url: tracked(url, id, 'device', 'share', 'native') }).catch(function () { /* dismissed */ });
         else copy();
       };
     }
@@ -1280,9 +1292,22 @@
       tick = setInterval(countdown, 1000);
       var chk = param('check');
       if (chk === 'verify' || chk === 'invite') inbox({ check: chk }, '');
+      cleanAddress();
+    }
+    /* Opened as live/?e=<id>: show the address people should share, /live/<id>, keeping any
+       other parameters. A reload of it works whether or not the event's page is generated yet
+       (404.html hands it back here). Previews keep their address. */
+    function cleanAddress() {
+      if (pageId || preview || !window.history || !history.replaceState) return;
+      try {
+        var q = new URLSearchParams(location.search);
+        q.delete('e');
+        var rest = q.toString();
+        history.replaceState(history.state, '', encodeURIComponent(id) + (rest ? '?' + rest : '') + location.hash);
+      } catch (e) { /* the old address keeps working */ }
     }
 
-    if (!id || !/^[a-z0-9][a-z0-9-]{1,79}$/.test(id)) { missing(); return; }
+    if (!id || !EVENT_ID_RE.test(id)) { missing(); return; }
     if (preview) {
       // the Studio (webinar.privacypal.ai) saved the preview on the server under a random id;
       // a moment's retry covers a preview opened before its save has settled
@@ -1305,8 +1330,250 @@
     });
   }
 
+  /* =================================================================== LIST */
+  /* live/ with no event: what is on PrivacyPal Live, from GET /webhook/webinars?events=1 (every
+     published event that has not ended, soonest first, then the recordings still open). The
+     next event is featured on the hero, the rest follow as an agenda, then the recordings, then
+     the two standing weekly demos (the series in the same answer). Each card links to the
+     event's own page, /live/<id>. Without the events list (an older API) the page shows its
+     empty state and the weekly demos. */
+  var PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  function liveList() {
+    var root = $('#lv-root');
+    var all = [];
+    var filter = 'all';
+    var lastStates = '';
+
+    function tzOf(ev) { return ev.format === 'in_person' ? ev.timezone : VIEWER_TZ; } // as the event page tells it
+    function stateNow(ev) { return liveState({ start: ev.start, end: ev.end, status: '' }); }
+    function photo(ev, cls, eager) {
+      var preset = HEROES[ev.hero] ? ev.hero : /^https:\/\//.test(ev.hero || '') ? '' : 'emperor';
+      var box = el('div', { 'class': 'lv-media ' + (cls || '') + ' hero-' + (preset || 'custom') });
+      var pic = el('picture');
+      var img;
+      if (preset) {
+        var h = HEROES[preset];
+        pic.appendChild(el('source', { type: 'image/webp', srcset: h.narrow + ' 960w, ' + h.wide + ' 1600w', sizes: '(max-width: 900px) 100vw, 600px' }));
+        img = el('img', { src: h.img, alt: '' });
+      } else img = el('img', { src: ev.hero, alt: '' });
+      img.setAttribute('decoding', 'async');
+      if (!eager) img.setAttribute('loading', 'lazy');
+      pic.appendChild(img);
+      box.appendChild(pic);
+      return box;
+    }
+    function chips(ev) {
+      var box = el('div', { 'class': 'lv-chips' });
+      [formatLabel(ev.format), ev.audience === 'consumer' ? 'For individuals and families' : 'For business', ev.topic === 'industry' ? 'Industry briefing' : 'Product session']
+        .forEach(function (t) { box.appendChild(el('span', { 'class': 'ev-chip' }, t)); });
+      return box;
+    }
+    function tag(ev) {
+      var st = stateNow(ev);
+      if (st === 'live') return el('span', { 'class': 'wb-badge live' }, 'Live now');
+      if (st === 'ended') return null;
+      if (!ev.registrationOpen) return el('span', { 'class': 'lv-tag' }, 'Registration closed');
+      if (ev.format === 'online') return null;
+      if (ev.seatMode === 'approval') return el('span', { 'class': 'lv-tag gold' }, 'Seats by approval');
+      if (ev.seatsLeft === null || ev.seatsLeft === undefined) return null;
+      if (ev.seatsLeft <= 0) return el('span', { 'class': 'lv-tag' }, ev.format === 'hybrid' ? 'Room full · join online' : 'Waitlist open');
+      return ev.seatsLeft <= 25 ? el('span', { 'class': 'lv-tag gold' }, ev.seatsLeft + (ev.seatsLeft === 1 ? ' seat left' : ' seats left')) : null;
+    }
+    function ctaLabel(ev) {
+      var st = stateNow(ev);
+      if (st === 'ended') return ev.publicReplay ? 'Watch the recording' : 'Get the recording';
+      if (!ev.registrationOpen) return 'See the details';
+      if (st === 'live') return 'Join now';
+      var opts = ev.attendOptions || [];
+      return opts.length === 1 && opts[0] === 'in_person' && ev.seatMode === 'approval' ? 'Request a seat' : 'Register free';
+    }
+    function whereText(ev) {
+      var v = ev.venue || {};
+      var place = v.city || v.name || '';
+      if (ev.format === 'online') return 'Online';
+      if (ev.format === 'hybrid') return place ? place + ' and online' : 'In person and online';
+      return place || 'In person';
+    }
+    function dateBlock(ev) {
+      var tz = tzOf(ev);
+      var b = el('div', { 'class': 'lv-date', 'aria-hidden': 'true' });
+      b.appendChild(el('span', { 'class': 'm' }, fmt(ev.start, tz, { month: 'short' })));
+      b.appendChild(el('span', { 'class': 'd' }, fmt(ev.start, tz, { day: 'numeric' })));
+      b.appendChild(el('span', { 'class': 'w' }, fmt(ev.start, tz, { weekday: 'short' })));
+      return b;
+    }
+    function dayText(ev) { return fmt(ev.start, tzOf(ev), { weekday: 'long', month: 'long', day: 'numeric' }); }
+    function meta(ev, withDay) {
+      var box = el('div', { 'class': 'lv-meta' });
+      var add = function (ic, text) { var s = el('span'); s.appendChild(icon(ic)); s.appendChild(document.createTextNode(text)); box.appendChild(s); };
+      if (withDay) add('date', dayText(ev));
+      add('time', timeIn(ev.start, tzOf(ev)) + ' · ' + durationText(ev.durationMin));
+      add(ev.format === 'online' ? 'online' : 'venue', whereText(ev));
+      return box;
+    }
+    function people(ev, max) {
+      var ps = ev.people || [];
+      if (!ps.length) return null;
+      var box = el('div', { 'class': 'lv-people' });
+      var stack = el('div', { 'class': 'lv-stack' });
+      ps.slice(0, max).forEach(function (p) { stack.appendChild(avatar(p, 'lv-av')); });
+      box.appendChild(stack);
+      var names = ps.slice(0, 2).map(function (p) { return p.name; });
+      var more = ps.length - names.length;
+      var t = el('div', { 'class': 'lv-names' });
+      t.appendChild(el('b', null, more > 0 ? names.join(', ') + ' and ' + more + ' more' : names.join(' and ')));
+      var allHosts = ps.every(function (p) { return p.role === 'host'; });
+      var org = ps.length === 1 ? [ps[0].title, ps[0].company].filter(Boolean).join(', ') : '';
+      t.appendChild(el('small', null, org || (ps.length === 1 ? (allHosts ? 'Your host' : 'Your speaker') : allHosts ? 'Your hosts' : 'Speakers')));
+      box.appendChild(t);
+      return box;
+    }
+    function head(ev) {
+      var h = el('div', { 'class': 'lv-head' });
+      h.appendChild(chips(ev));
+      var t = tag(ev);
+      if (t) h.appendChild(t);
+      return h;
+    }
+    function link(ev, cls) { return el('a', { 'class': cls, href: encodeURIComponent(ev.id), 'data-id': ev.id }); }
+
+    /* the next event: the big card lifted onto the hero */
+    function feature(ev) {
+      var a = link(ev, 'lv-feature');
+      var media = photo(ev, 'lv-feature-media', true);
+      var over = el('div', { 'class': 'lv-media-top' });
+      over.appendChild(el('span', { 'class': 'lv-next' }, stateNow(ev) === 'live' ? 'On now' : 'Next up'));
+      media.appendChild(over);
+      a.appendChild(media);
+      var body = el('div', { 'class': 'lv-feature-body' });
+      body.appendChild(head(ev));
+      body.appendChild(el('h2', null, ev.title));
+      if (ev.subtitle) body.appendChild(el('p', { 'class': 'lv-sub' }, ev.subtitle));
+      var when = el('div', { 'class': 'lv-when' });
+      when.appendChild(dateBlock(ev));
+      var wt = el('div');
+      wt.appendChild(el('b', null, dayText(ev)));
+      wt.appendChild(el('small', null, timeIn(ev.start, tzOf(ev)) + ' · ' + durationText(ev.durationMin) + ' · ' + whereText(ev)));
+      when.appendChild(wt);
+      body.appendChild(when);
+      var ppl = people(ev, 4);
+      if (ppl) body.appendChild(ppl);
+      var foot = el('div', { 'class': 'lv-foot' });
+      foot.appendChild(el('span', { 'class': 'btn btn-primary' }, ctaLabel(ev)));
+      foot.appendChild(el('span', { 'class': 'lv-count', 'data-start': ev.start, 'data-end': ev.end }));
+      body.appendChild(foot);
+      a.appendChild(body);
+      return a;
+    }
+    /* the rest of the calendar, as an agenda */
+    function row(ev) {
+      var a = link(ev, 'lv-row');
+      a.appendChild(dateBlock(ev));
+      var body = el('div', { 'class': 'lv-row-body' });
+      body.appendChild(head(ev));
+      body.appendChild(el('h3', null, ev.title));
+      if (ev.subtitle) body.appendChild(el('p', { 'class': 'lv-sub' }, ev.subtitle));
+      body.appendChild(meta(ev, false));
+      var ppl = people(ev, 3);
+      if (ppl) body.appendChild(ppl);
+      a.appendChild(body);
+      var side = el('div', { 'class': 'lv-row-side' });
+      side.appendChild(photo(ev, 'lv-thumb'));
+      side.appendChild(el('span', { 'class': 'link-arrow' }, ctaLabel(ev)));
+      a.appendChild(side);
+      return a;
+    }
+    /* a recording that can still be watched */
+    function recording(ev) {
+      var a = link(ev, 'lv-rec');
+      var media = photo(ev, 'lv-rec-media');
+      var play = el('span', { 'class': 'lv-play' });
+      play.innerHTML = PLAY_SVG; // static markup only, never data
+      media.appendChild(play);
+      a.appendChild(media);
+      var body = el('div', { 'class': 'lv-rec-body' });
+      body.appendChild(el('span', { 'class': 'lv-tag rec' }, ev.publicReplay ? 'Recording · watch on the page' : 'Recording · free with registration'));
+      body.appendChild(el('h3', null, ev.title));
+      body.appendChild(el('small', null, 'Recorded ' + fmt(ev.start, tzOf(ev), { month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + durationText(ev.durationMin)));
+      body.appendChild(el('span', { 'class': 'link-arrow' }, ctaLabel(ev)));
+      a.appendChild(body);
+      return a;
+    }
+    function emptyCard(title, text) {
+      var d = el('div', { 'class': 'lv-empty' });
+      d.appendChild(el('img', { 'class': 'wb-guide', src: '../assets/brand/penguin.svg', alt: '', width: '72', height: '72' }));
+      d.appendChild(el('h2', null, title));
+      d.appendChild(el('p', null, text));
+      var btns = el('div', { 'class': 'btn-row' });
+      btns.appendChild(el('a', { 'class': 'btn btn-primary', href: '#lv-weekly' }, 'See the weekly demos'));
+      d.appendChild(btns);
+      return d;
+    }
+
+    function render() {
+      var now = Date.now();
+      var upcoming = all.filter(function (e) { return now < Date.parse(e.end); });
+      var recs = all.filter(function (e) { return now >= Date.parse(e.end); });
+      var aud = {};
+      upcoming.forEach(function (e) { aud[e.audience === 'consumer' ? 'consumer' : 'business'] = true; });
+      var both = !!(aud.consumer && aud.business);
+      if (!both) filter = 'all';
+      show($('#lv-filter'), both);
+      $$('#lv-filter button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === filter ? 'true' : 'false'); });
+      var list = upcoming.filter(function (e) { return filter === 'all' || (filter === 'consumer') === (e.audience === 'consumer'); });
+      var next = $('#lv-next');
+      next.innerHTML = '';
+      if (list.length) next.appendChild(feature(list[0]));
+      else next.appendChild(emptyCard('The next session is on its way', 'PrivacyPal Live sessions appear here as soon as they are announced. Until then, see PrivacyPal in a free live demo, every Tuesday and Thursday.'));
+      var rows = $('#lv-rows');
+      rows.innerHTML = '';
+      list.slice(1).forEach(function (e) { rows.appendChild(row(e)); });
+      show($('#lv-more'), list.length > 1);
+      var rb = $('#lv-recs');
+      rb.innerHTML = '';
+      recs.forEach(function (e) { rb.appendChild(recording(e)); });
+      show($('#lv-rec-wrap'), recs.length > 0);
+      var count = $('#lv-count-chip');
+      count.textContent = upcoming.length === 1 ? '1 upcoming session' : upcoming.length + ' upcoming sessions';
+      show(count, upcoming.length > 0);
+      lastStates = all.map(stateNow).join();
+      tick();
+    }
+    // countdowns every 30 seconds; a session that starts or ends moves to its new place
+    function tick() {
+      if (all.map(stateNow).join() !== lastStates) { render(); return; }
+      var now = Date.now();
+      $$('.lv-count', root).forEach(function (n) {
+        var s = Date.parse(n.getAttribute('data-start'));
+        var e = Date.parse(n.getAttribute('data-end'));
+        n.classList.toggle('live', now >= s && now < e);
+        n.textContent = now < s ? 'Starts in ' + relative(s - now) : now < e ? 'Live now, started ' + timeIn(new Date(s).toISOString(), VIEWER_TZ) : '';
+      });
+    }
+
+    $$('#lv-filter button').forEach(function (b) {
+      b.addEventListener('click', function () { filter = b.getAttribute('data-f'); render(); track('select_content', { content_type: 'event_filter', item_id: filter }); });
+    });
+    root.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[data-id]') : null;
+      if (a) track('select_content', { content_type: 'event', item_id: a.getAttribute('data-id') });
+    });
+
+    catalog('events=1').then(function (cat) {
+      if (!cat || !cat.ok) throw new Error('unavailable');
+      fillDoors(cat);
+      all = (cat.events || []).filter(function (e) { return e && EVENT_ID_RE.test(e.id || '') && e.start && e.end; });
+      render();
+      setInterval(tick, 30000);
+    }).catch(function () {
+      var next = $('#lv-next');
+      next.innerHTML = '';
+      next.appendChild(emptyCard('The sessions are not loading', 'Check your connection and reload the page. The weekly live demos are below.'));
+    });
+  }
+
   if (PAGE === 'hub') hub();
-  else if (PAGE === 'event') eventPage();
+  else if (PAGE === 'event') { if (document.documentElement.getAttribute('data-live') === 'event') eventPage(); else liveList(); }
   else if (PAGE === 'series') series();
   else if (PAGE === 'watch') watch();
   else if (PAGE === 'cancel') cancel();

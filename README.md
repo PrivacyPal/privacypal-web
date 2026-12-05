@@ -152,7 +152,7 @@ This site is configured for GitHub Pages with custom domain:
 - `privacy-policy.html`, `terms-of-service.html`: legal
 - `404.html`: custom 404 page
 - `webinars/`: the standing live demo series and the shared live room, confirm and cancel pages (`webinars/README.md`)
-- `live/`: PrivacyPal Live event pages (`/live/?e=<id>`) for ad-hoc webinars, in-person and hybrid events. Link-only and `noindex`; events are created in the Studio at webinar.privacypal.ai, which is not part of this repository
+- `live/`: PrivacyPal Live, ad-hoc webinars, in-person and hybrid events. `/live/` lists every upcoming event; each event has its own page at `/live/<id>` (`live/<id>.html`, generated from `live/index.html` by `scripts/live/build-live.js` and kept current by `.github/workflows/live-pages.yml`; never edit those files by hand). `noindex`; events are created in the Studio at webinar.privacypal.ai, which is not part of this repository (`webinars/README.md`)
 - `brand/`: brand guidelines, collateral and templates (internal, `noindex`)
 - `CNAME`: custom domain (privacypal.ai) for GitHub Pages
 - `robots.txt`: SEO

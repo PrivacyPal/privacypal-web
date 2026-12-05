@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<script>
+/* PrivacyPal Live: each event has a generated page, live/<id>.html, served at /live/<id>. An
+   event published since the last generation (scripts/live/build-live.js) lands here: hand it to
+   the event page, which reads the event from the API and puts the /live/<id> address back. */
+(function () {
+  var m = location.pathname.match(/^\/live\/([A-Za-z0-9][A-Za-z0-9-]{1,79})\/?$/);
+  if (!m) return;
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/live/?e=' + m[1].toLowerCase() + (location.search ? '&' + location.search.slice(1) : '') + location.hash);
+})();
+</script>
 <title>Page not found · PrivacyPal</title>
 <meta name="description" content="This page has moved. Download PrivacyPal, see pricing, or explore PrivacyPal for families and for business from here." />
 <meta name="robots" content="noindex" />
@@ -61,7 +72,6 @@
 </style>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PrivacyPal" />
-<meta property="og:url" content="https://privacypal.ai/404.html" />
 <meta property="og:title" content="Page not found · PrivacyPal" />
 <meta property="og:description" content="This page has moved. Download PrivacyPal, see pricing, or explore PrivacyPal for families and for business." />
 <meta property="og:image" content="https://privacypal.ai/assets/brand/og/og-default.png" />

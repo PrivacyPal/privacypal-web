@@ -385,3 +385,148 @@
 .wr-ev-venue b{color:#fff;font-weight:500}
 .wr-ev-venue a{color:var(--gold)}
 @media (max-width:900px){.wr-ev{grid-template-columns:1fr}}
+
+/* =====================================================================
+   PrivacyPal Live: the list (live/ with no event). live/index.html holds
+   the list and the event page; html[data-live="event"] (set for ?e= and
+   ?preview=, and on every generated live/<id>.html) shows the event,
+   otherwise the list. The next event is featured and lifted onto the
+   emperor penguin hero, the rest follow as an agenda, then the recordings
+   and the two weekly demos (the hub's doors).
+   ===================================================================== */
+html:not([data-live="event"]) #ev-root{display:none}
+html[data-live="event"] #lv-root{display:none}
+
+.lv-hero{position:relative;min-height:clamp(460px,56vh,600px);display:flex;align-items:center;overflow:hidden;background:#e8edf3;isolation:isolate}
+.lv-hero-media{position:absolute;inset:0;z-index:-2;display:block}
+.lv-hero-media img{width:100%;height:100%;object-fit:cover;object-position:72% 74%;display:block}
+.lv-hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(247,249,252,.95) 0%,rgba(247,249,252,.86) 34%,rgba(247,249,252,.3) 56%,rgba(247,249,252,0) 70%);
+}
+.lv-hero-inner{width:100%;padding-top:56px;padding-bottom:156px}
+.lv-hero-copy{max-width:640px}
+.lv-hero h1{font-size:clamp(2.3rem,4.5vw,3.6rem);margin-top:20px;max-width:15ch;letter-spacing:-.025em;line-height:1.04}
+.lv-hero .lede{margin-top:18px;color:var(--text);max-width:50ch}
+.lv-filter{display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:26px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow-card)}
+.lv-filter button{border:0;background:transparent;font-family:var(--font-primary);font-size:.9rem;color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.lv-filter button:hover{color:var(--ink)}
+.lv-filter button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.lv-filter button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+
+.lv-list{position:relative;z-index:2;margin-top:-112px}
+.lv-media{position:relative;overflow:hidden;background:var(--panel)}
+.lv-media picture{position:absolute;inset:0;display:block}
+.lv-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.lv-media.hero-emperor img{object-position:76% 66%}
+.lv-media.hero-business img,.lv-media.hero-family img,.lv-media.hero-you img{object-position:50% 32%}
+
+/* the next event */
+.lv-feature{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-pop);transition:border-color .18s,transform .18s}
+a.lv-feature:hover{border-color:var(--teal);transform:translateY(-2px)}
+a.lv-feature:hover .lv-media img,a.lv-row:hover .lv-media img,a.lv-rec:hover .lv-media img{transform:scale(1.035)}
+.lv-feature:focus-visible,.lv-row:focus-visible,.lv-rec:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.lv-feature-media{min-height:420px}
+.lv-skel .lv-feature-media{border-radius:0}
+.lv-media-top{position:absolute;left:18px;top:18px;display:flex;gap:8px}
+.lv-next{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 11px;border-radius:999px}
+.lv-next::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.lv-feature-body{padding:34px 36px 32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.lv-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.lv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lv-chips .ev-chip{background:#fff}
+.lv-feature h2{font-size:clamp(1.65rem,2.6vw,2.25rem);line-height:1.08;letter-spacing:-.022em}
+.lv-sub{color:var(--text);line-height:1.55;font-size:1.02rem}
+.lv-when{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;background:var(--panel);border-radius:var(--r-md)}
+.lv-when b{display:block;font-weight:500;color:var(--ink);font-size:1.04rem;line-height:1.3}
+.lv-when small{display:block;color:var(--muted);font-size:.88rem;margin-top:3px;line-height:1.4}
+.lv-date{flex:none;width:60px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:center;overflow:hidden;display:flex;flex-direction:column;line-height:1;box-shadow:var(--shadow-card)}
+.lv-date .m{background:var(--ink);color:#fff;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 0 4px}
+.lv-date .d{font-size:1.55rem;font-weight:600;color:var(--ink);padding:8px 0 3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lv-date .w{font-family:var(--font-mono);font-size:.62rem;color:var(--muted);padding-bottom:7px;text-transform:uppercase;letter-spacing:.06em}
+.lv-people{display:flex;align-items:center;gap:12px;min-width:0}
+.lv-stack{display:flex;flex:none}
+.lv-stack .lv-av{width:40px;height:40px;border-radius:50%;border:2px solid #fff;margin-left:-10px;font-size:.78rem;box-shadow:0 1px 3px rgba(1,32,78,.12)}
+.lv-stack .lv-av:first-child{margin-left:0}
+.lv-names{min-width:0}
+.lv-names b{display:block;font-weight:500;color:var(--ink);font-size:.94rem;line-height:1.3}
+.lv-names small{display:block;color:var(--muted);font-size:.82rem;line-height:1.35;margin-top:1px}
+.lv-foot{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:6px}
+.lv-count{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.lv-count.live{color:#b3313a}
+.lv-tag{display:inline-flex;align-items:center;font-family:var(--font-mono);font-size:.7rem;padding:4px 9px;border-radius:999px;background:var(--panel);color:var(--text);white-space:nowrap}
+.lv-tag.gold{background:var(--gold-tint);color:var(--gold-ink)}
+.lv-tag.rec{background:rgba(2,131,145,.08);color:var(--teal-ink);align-self:flex-start}
+
+/* the rest of the calendar */
+.lv-sec-head{margin:64px 0 20px}
+.lv-sec-head h2{font-size:clamp(1.5rem,2.4vw,1.95rem);margin-top:12px}
+.lv-rows{display:grid;gap:14px}
+.lv-row{display:grid;grid-template-columns:72px minmax(0,1fr) 230px;gap:26px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-card);transition:border-color .18s,box-shadow .18s,transform .18s}
+a.lv-row:hover{border-color:var(--teal);box-shadow:var(--shadow-menu);transform:translateY(-1px)}
+.lv-row .lv-date{width:72px}
+.lv-row .lv-date .d{font-size:1.75rem}
+.lv-row-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lv-row h3{font-size:1.32rem;line-height:1.2;letter-spacing:-.012em}
+.lv-row .lv-sub{font-size:.96rem}
+.lv-meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--text);font-size:.9rem}
+.lv-meta span{display:inline-flex;align-items:center;gap:7px}
+.lv-meta svg{width:16px;height:16px;color:var(--teal);flex:none}
+.lv-row-side{display:flex;flex-direction:column;gap:14px;align-self:stretch}
+.lv-thumb{aspect-ratio:16/10;border-radius:var(--r-md)}
+.lv-row-side .link-arrow{margin-top:auto;align-self:flex-end}
+
+/* recordings */
+.lv-recs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lv-rec{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card);transition:border-color .18s,transform .18s}
+a.lv-rec:hover{border-color:var(--teal);transform:translateY(-2px)}
+.lv-rec-media{aspect-ratio:16/9}
+.lv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(1,32,78,.8);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px -8px rgba(1,32,78,.5);transition:background .18s}
+a.lv-rec:hover .lv-play{background:var(--teal)}
+.lv-play svg{width:22px;height:22px;margin-left:3px}
+.lv-rec-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:9px;flex:1}
+.lv-rec h3{font-size:1.12rem;line-height:1.3}
+.lv-rec small{color:var(--muted);font-size:.86rem}
+.lv-rec .link-arrow{margin-top:auto;padding-top:4px}
+
+.lv-empty{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-pop);padding:52px 32px 48px;text-align:center}
+.lv-empty .wb-guide{width:72px;height:72px;margin:0 auto 16px;display:block}
+.lv-empty h2{font-size:clamp(1.5rem,2.4vw,2rem);max-width:22ch;margin:0 auto}
+.lv-empty p{color:var(--text);max-width:54ch;margin:12px auto 0;line-height:1.6}
+.lv-empty .btn-row{justify-content:center;margin-top:24px}
+.lv-weekly{padding-top:88px}
+.lv-weekly .wb-door h2{font-size:1.55rem}
+
+@media (max-width:1080px){
+  .lv-row{grid-template-columns:64px minmax(0,1fr) 190px;gap:20px}
+  .lv-row .lv-date{width:64px}
+}
+@media (max-width:900px){
+  /* the photo gets its own band, so the penguin is never under the type */
+  .lv-hero{min-height:0;display:block;background:#f7f9fc}
+  .lv-hero-media{position:relative;height:clamp(220px,54vw,380px)}
+  .lv-hero-media img{object-position:84% 78%}
+  .lv-hero::after{inset:auto 0 0 0;top:0;height:clamp(220px,54vw,380px);background:linear-gradient(180deg,rgba(247,249,252,0) 60%,rgba(247,249,252,1) 100%)}
+  .lv-hero-inner{padding-top:4px;padding-bottom:36px}
+  .lv-list{margin-top:0}
+  .lv-feature{grid-template-columns:1fr}
+  .lv-feature-media{min-height:0;aspect-ratio:16/9}
+  .lv-row{grid-template-columns:64px minmax(0,1fr)}
+  .lv-row .lv-thumb{display:none}
+  .lv-row-side{grid-column:2;align-self:auto}
+  .lv-row-side .link-arrow{align-self:flex-start}
+  .lv-recs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lv-weekly{padding-top:64px}
+}
+@media (max-width:620px){
+  .lv-filter{display:flex;border-radius:16px}
+  .lv-filter button{flex:1 1 auto}
+  .lv-feature-body{padding:22px 20px 24px}
+  .lv-row{grid-template-columns:52px minmax(0,1fr);gap:14px;padding:16px}
+  .lv-row .lv-date{width:52px}
+  .lv-row .lv-date .d{font-size:1.3rem}
+  .lv-row h3{font-size:1.15rem}
+  .lv-row .lv-chips .ev-chip:nth-child(3){display:none} /* the topic: the event page has it */
+  .lv-sec-head{margin-top:48px}
+  .lv-recs{grid-template-columns:1fr}
+}

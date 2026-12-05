@@ -3,14 +3,28 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
+<!-- PrivacyPal Live. One file, three uses:
+     live/                every upcoming event (the list), from GET /webhook/webinars?events=1
+     live/<id>            one event, from live/<id>.html: a copy of this file made by
+                          scripts/live/build-live.js with the event's own title, description and
+                          og:url and without the list (LinkedIn shows a link under its og:url).
+                          .github/workflows/live-pages.yml refreshes them every 15 minutes.
+     live/?e=<id>         the same event page from this file: older links, and the 404 page's
+                          hand-off for an event whose page is not generated yet. It then shows
+                          the /live/<id> address. ?preview=<id> renders a Studio preview
+                          (webinar.privacypal.ai), fetched from the server and valid two hours.
+     Events come from n8n (PrivacyPal-GTM-System/WEBINARS) and are created in the Studio. The
+     generator replaces the live:meta block and drops the live:list block; keep both markers. -->
+<script>/* one event (live/?e=, ?preview=) or the list (live/): webinars.css shows one of the two */if (/[?&](e|preview)=/.test(location.search)) document.documentElement.setAttribute('data-live', 'event');</script>
+<!-- live:meta -->
 <title>PrivacyPal Live · PrivacyPal</title>
-<meta name="description" content="Live webinars and events from PrivacyPal: on AI, privacy and the work that depends on both." />
-<!-- PrivacyPal Live: one page for every ad-hoc webinar, in-person and hybrid event.
-     live/?e=<event id> renders that event from GET /webhook/webinars?e=<id> (n8n,
-     PrivacyPal-GTM-System/WEBINARS). Events are created in the Studio
-     (webinar.privacypal.ai), never linked from the site, and shared by link only, so the
-     page stays out of search. ?preview=<id> renders a preview from the Studio
-     (webinar.privacypal.ai), fetched from the server and valid two hours. -->
+<meta name="description" content="Live webinars and events from PrivacyPal: on AI, privacy and the work that depends on both. Free to join." />
+<link rel="canonical" href="https://privacypal.ai/live/"/>
+<meta property="og:url" content="https://privacypal.ai/live/" />
+<meta property="og:title" content="PrivacyPal Live: upcoming webinars and events" />
+<meta property="og:description" content="Live sessions from PrivacyPal on AI, privacy and the work that depends on both. Free to join, online and in person." />
+<meta name="twitter:title" content="PrivacyPal Live: upcoming webinars and events" />
+<!-- /live:meta -->
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="icon" href="../assets/favicon.ico" sizes="any"/>
 <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"/>
@@ -25,15 +39,11 @@
 <link rel="stylesheet" href="../webinars/webinars.css"/>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PrivacyPal" />
-<meta property="og:url" content="https://privacypal.ai/live/" />
-<meta property="og:title" content="PrivacyPal Live: you're invited" />
-<meta property="og:description" content="A live session from PrivacyPal on AI, privacy and the work that depends on both. Free to join." />
 <meta property="og:image" content="https://privacypal.ai/assets/brand/og/og-live.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="PrivacyPal Live: an emperor penguin on the sea ice beside the words You're invited." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PrivacyPal Live: you're invited" />
 <meta name="twitter:image" content="https://privacypal.ai/assets/brand/og/og-live.png" />
 <!-- Google tag (gtag.js) -->
 <script src="../assets/google-tag.js"></script>
@@ -45,6 +55,111 @@
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1308351507879059&amp;ev=PageView&amp;noscript=1" alt=""/></noscript>
 
 <div id="site-nav-slot"></div>
+
+<!-- live:list -->
+<main id="lv-root">
+  <header class="lv-hero">
+    <picture class="lv-hero-media">
+      <source media="(min-width: 700px)" srcset="assets/emperor-2000.webp" type="image/webp">
+      <source srcset="assets/emperor-1000.webp" type="image/webp">
+      <img src="assets/emperor-1400.jpg" alt="" width="1800" height="1200" decoding="async">
+    </picture>
+    <div class="container lv-hero-inner">
+      <div class="lv-hero-copy">
+        <div class="ev-badges">
+          <span class="wb-badge">PrivacyPal Live</span>
+          <span class="ev-chip" id="lv-count-chip" hidden></span>
+        </div>
+        <h1>Live webinars and events from PrivacyPal</h1>
+        <p class="lede">On AI, privacy and the work that depends on both. Free to join, online and in person. Pick a session to see the details and save your seat.</p>
+        <div class="lv-filter" id="lv-filter" role="group" aria-label="Show sessions for" hidden>
+          <button type="button" data-f="all" aria-pressed="true">All sessions</button>
+          <button type="button" data-f="business" aria-pressed="false">For business</button>
+          <button type="button" data-f="consumer" aria-pressed="false">For individuals and families</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="container lv-list" aria-label="Upcoming sessions">
+    <div id="lv-next">
+      <div class="lv-feature lv-skel" aria-hidden="true">
+        <div class="lv-media lv-feature-media wb-skel"></div>
+        <div class="lv-feature-body">
+          <span class="wb-skel" style="display:block;height:26px;width:62%"></span>
+          <span class="wb-skel" style="display:block;height:2.4em;width:92%"></span>
+          <span class="wb-skel" style="display:block;height:1em;width:74%"></span>
+          <span class="wb-skel" style="display:block;height:70px"></span>
+          <span class="wb-skel" style="display:block;height:46px;width:42%;margin-top:auto"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="lv-more" hidden>
+      <div class="lv-sec-head"><span class="eyebrow">Coming up</span><h2>More on the calendar</h2></div>
+      <div class="lv-rows" id="lv-rows"></div>
+    </div>
+
+    <div id="lv-rec-wrap" hidden>
+      <div class="lv-sec-head"><span class="eyebrow gold">On demand</span><h2>Watch the recordings</h2></div>
+      <div class="lv-recs" id="lv-recs"></div>
+    </div>
+  </section>
+
+  <section class="section-sm lv-weekly" id="lv-weekly">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow blue">Every week</span>
+        <h2>See PrivacyPal live, twice a week</h2>
+        <p class="lede">Free live group demos, streamed on YouTube with time for your questions. Pick the demo that fits you.</p>
+      </div>
+      <div class="wb-doors">
+        <a class="wb-door" href="../webinars/business/" data-door="business">
+          <div class="ph" style="background-image:url('../assets/hero-shot-technology.png');background-position:center 20%"></div>
+          <div class="bd">
+            <div class="wb-door-top">
+              <span class="eyebrow">PrivacyPal for business</span>
+              <span class="wb-packs"><span class="pack-chip personal">Personal</span><span class="pack-chip business">Max</span></span>
+            </div>
+            <h2>Govern every AI at work</h2>
+            <p>Watch PrivacyPal catch a prompt full of sensitive data, swap in a Privacy Twin on the device before it leaves the machine, and log it for your CISO.</p>
+            <span class="when" data-sched>Tuesdays and Thursdays at 12:00 PM ET</span>
+            <span class="when" data-next hidden></span>
+            <span class="btn btn-primary">Save a seat</span>
+          </div>
+        </a>
+        <a class="wb-door" href="../webinars/family/" data-door="family">
+          <div class="ph" style="background-image:url('../family/assets/photos/study-together.jpg');background-position:center 30%"></div>
+          <div class="bd">
+            <div class="wb-door-top">
+              <span class="eyebrow gold">PrivacyPal for families</span>
+              <span class="wb-packs"><span class="pack-chip family">Family</span></span>
+            </div>
+            <h2>Their world is full of AI. You hold the keys.</h2>
+            <p>See how parents choose the AI their kids use, keep their real identity away from AI providers, and get signals, not transcripts.</p>
+            <span class="when" data-sched>Tuesdays and Thursdays at 1:00 PM ET</span>
+            <span class="when" data-next hidden></span>
+            <span class="btn btn-primary">Save a seat</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:0">
+    <div class="container cta-stack">
+      <div class="cta-banner dark ev-bottom">
+        <h2>We protect your data from AI, at home and at work.</h2>
+        <p>Protection runs on the device, before a prompt or file reaches an AI provider. Download PrivacyPal and Personal is included free.</p>
+        <div class="btn-row" style="justify-content:center">
+          <a class="btn btn-gold" href="../download.html" data-cta="download">Download free</a>
+          <a class="btn btn-ghost ev-ghost-dark" href="#" data-cta="demo">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- /live:list -->
 
 <main id="ev-root" class="loading">
   <div class="ev-preview-bar" id="ev-preview" hidden>Preview from the Studio. Registration is switched off on this page.</div>
@@ -218,8 +333,8 @@
       <img class="wb-guide" src="../assets/brand/penguin.svg" alt="" width="96" height="96">
       <span class="eyebrow">PrivacyPal Live</span>
       <h1 id="ev-missing-title">We could not find this event</h1>
-      <p class="lede" id="ev-missing-text">The link may be incomplete. Open the link from your invitation again, or see our standing live demos.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="../webinars/">See live demos</a></div>
+      <p class="lede" id="ev-missing-text">The link may be incomplete. Open the link from your invitation again, or see everything coming up on PrivacyPal Live.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="./">See upcoming sessions</a><a class="btn btn-ghost" href="../webinars/">See live demos</a></div>
     </div>
   </div>
 </main>
