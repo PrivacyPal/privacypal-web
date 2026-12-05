@@ -1,1 +1,26 @@
-{}
+{
+  "ai-at-work-what-changes-in-2027": {
+    "title": "AI at Work: What Changes in 2027",
+    "subtitle": "What every team using AI needs to decide before next quarter",
+    "start": "2026-12-08T17:00:00Z",
+    "timezone": "America/New_York",
+    "format": "online",
+    "city": ""
+  },
+  "every-employee-every-model": {
+    "title": "Every Employee, Every Model",
+    "subtitle": "Give every employee AI access without handing AI your sensitive data.",
+    "start": "2026-12-18T18:00:00Z",
+    "timezone": "America/New_York",
+    "format": "online",
+    "city": ""
+  },
+  "open-weights-closed-perimeter-putting-open-source-ai-to-work": {
+    "title": "Open Weights, Closed Perimeter- Putting Open Source AI to Work Securely",
+    "subtitle": "Use open models at frontier-lab standards of security. Here's how to decide.",
+    "start": "2026-12-10T18:00:00Z",
+    "timezone": "America/New_York",
+    "format": "online",
+    "city": ""
+  }
+}
