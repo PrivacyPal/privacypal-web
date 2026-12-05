@@ -110,7 +110,7 @@ async function fetchEvents() {
       const events = await fetchEvents();
       for (const e of events) {
         const id = String(e.id || '').toLowerCase();
-        if (!ID_RE.test(id) || !e.title || !e.start) continue;
+        if (!ID_RE.test(id) || !e.title || !e.start || /^e2e-/.test(id)) continue; // e2e-*: test events, never paged
         pages[id] = { title: String(e.title), subtitle: String(e.subtitle || ''), start: e.start, timezone: e.timezone || 'America/New_York',
           format: e.format || 'online', city: (e.venue && (e.venue.city || e.venue.name)) || '' };
       }
