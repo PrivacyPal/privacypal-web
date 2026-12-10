@@ -453,25 +453,44 @@
 
     function waiting(text) {
       video.innerHTML = '';
+      video.classList.remove('wr-ext');
       var wait = el('div', { 'class': 'wr-wait' });
       wait.appendChild(el('span', { 'class': 'eyebrow' }, 'Starts in'));
       wait.appendChild(el('div', { 'class': 'count', id: 'wr-count' }, relative(Date.parse(w.start) - Date.now())));
       wait.appendChild(el('p', null, text));
       video.appendChild(wait);
     }
+    /* A stream that cannot play inside this page: a YouTube channel /live page, or a
+       Riverside audience link (Riverside refuses to be framed). The button opens it. */
     function external(url) {
       video.innerHTML = '';
+      video.classList.remove('wr-ext');
       video.removeAttribute('data-yt');
+      var riverside = /^https:\/\/([a-z0-9-]+\.)*riverside\.(fm|com)\//i.test(url);
+      var name = riverside ? 'Riverside' : 'YouTube';
+      var live = liveState(w) === 'live';
       var box = el('div', { 'class': 'wr-wait' });
-      box.appendChild(el('span', { 'class': 'eyebrow' }, liveState(w) === 'live' ? 'Live now' : 'Streams on YouTube'));
-      box.appendChild(el('div', { 'class': 'count' }, 'Watch on YouTube'));
-      box.appendChild(el('p', null, 'This session streams on our YouTube channel. The button opens it in a new tab.'));
-      box.appendChild(el('a', { 'class': 'btn btn-primary', href: url, target: '_blank', rel: 'noopener' }, 'Open the stream'));
+      box.appendChild(el('span', { 'class': 'eyebrow' }, live ? 'Live now' : 'Streams on ' + name));
+      box.appendChild(el('div', { 'class': 'count' }, 'Watch on ' + name));
+      var when = live ? '' : 'Starts in ' + relative(Date.parse(w.start) - Date.now()) + '. ';
+      box.appendChild(el('p', null, riverside
+        ? when + 'This session streams on Riverside, and the button opens it in a new tab. On a computer, use Chrome, Edge or Safari. On a phone, install the free Riverside app first.'
+        : when + 'This session streams on our YouTube channel. The button opens it in a new tab.'));
+      box.appendChild(el('a', { 'class': 'btn btn-primary', href: url, target: '_blank', rel: 'noopener' }, live ? 'Join the live stream' : 'Open the stream'));
+      video.classList.add('wr-ext'); // the panel sets its own height: on a phone the 16:9 box would clip it
       video.appendChild(box);
+      setNote(riverside ? 'Trouble opening it? Use Chrome, Edge or Safari on a computer, or the Riverside app on a phone, then press the button again.' : '');
+    }
+    function setNote(text) {
+      var n = $('.wr-note');
+      if (n) n.textContent = text || 'Trouble with the player? Reload the page, or open the stream on YouTube.';
     }
     function embed(ytId, replay) {
       if (video.getAttribute('data-yt') === ytId) return;
+      video.classList.remove('wr-ext');
+      setNote('');
       video.innerHTML = '';
+      video.classList.remove('wr-ext');
       video.setAttribute('data-yt', ytId);
       video.appendChild(el('iframe', {
         src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?' + (replay ? '' : 'autoplay=1&') + 'rel=0&modestbranding=1&playsinline=1',
@@ -501,6 +520,7 @@
         // an event's recording plays right here, for registrants
         if (res.replayId) { $('#wr-badge').textContent = 'On demand'; embed(res.replayId, true); return; }
         video.innerHTML = '';
+        video.classList.remove('wr-ext');
         video.removeAttribute('data-yt');
         var fin = el('div', { 'class': 'wr-wait' });
         fin.appendChild(el('span', { 'class': 'eyebrow' }, 'Event ended'));
@@ -515,6 +535,7 @@
       if (state === 'ended') {
         clearInterval(tickTimer);
         video.innerHTML = '';
+        video.classList.remove('wr-ext');
         video.removeAttribute('data-yt');
         var done = el('div', { 'class': 'wr-wait' });
         done.appendChild(el('span', { 'class': 'eyebrow' }, 'Session ended'));

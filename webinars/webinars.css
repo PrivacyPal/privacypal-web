@@ -134,6 +134,9 @@
 .wr-wait::before{content:"";width:84px;height:84px;margin-bottom:16px;background:url('../assets/brand/penguin-guide-dark.svg') center/contain no-repeat;flex:none}
 @media (max-width:620px){.wr-wait{padding:14px 18px}.wr-wait::before{display:none}.wr-wait .count{font-size:1.9rem;margin-top:4px}.wr-wait p{font-size:.84rem;line-height:1.4;margin-top:6px}.wr-wait .btn{margin-top:10px}}
 .wr-wait .btn{margin-top:18px}
+/* a stream that opens in a new tab (Riverside, a YouTube channel page): the panel is in the flow, so it is never clipped */
+.wr-video.wr-ext{aspect-ratio:auto;min-height:320px}
+.wr-video.wr-ext .wr-wait{position:relative;inset:auto;min-height:320px;padding:40px 24px}
 .wr-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 .wr-note{color:var(--muted);font-size:.88rem}
 .wr-cta{margin-top:40px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center;background:var(--panel);border-radius:var(--r-lg);padding:32px}
