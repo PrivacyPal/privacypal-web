@@ -492,7 +492,9 @@
       video.innerHTML = '';
       video.classList.remove('wr-ext');
       video.setAttribute('data-yt', ytId);
+      // YouTube refuses an embed that arrives without a Referer (Error 153): never let a page policy strip it
       video.appendChild(el('iframe', {
+        referrerpolicy: 'strict-origin-when-cross-origin',
         src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?' + (replay ? '' : 'autoplay=1&') + 'rel=0&modestbranding=1&playsinline=1',
         title: w.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '',
       }));
@@ -500,7 +502,7 @@
       show($('#wr-yt'), true);
       // YouTube serves embedded live chat only to the domain named in embed_domain; an event may switch chat off
       var chatOk = !replay && liveState(w) === 'live' && /(^|\.)privacypal\.ai$/.test(location.hostname) && !(res.event && res.event.chat === false);
-      if (chatOk && !chat.firstChild) chat.appendChild(el('iframe', { src: 'https://www.youtube.com/live_chat?v=' + encodeURIComponent(ytId) + '&embed_domain=' + encodeURIComponent(location.hostname), title: 'Live chat' }));
+      if (chatOk && !chat.firstChild) chat.appendChild(el('iframe', { src: 'https://www.youtube.com/live_chat?v=' + encodeURIComponent(ytId) + '&embed_domain=' + encodeURIComponent(location.hostname), title: 'Live chat', referrerpolicy: 'strict-origin-when-cross-origin' }));
       stage.classList.toggle('with-chat', chatOk);
       show(chat, chatOk);
     }
@@ -1077,7 +1079,7 @@
       // the public recording plays on the page itself
       if (st === 'ended' && ev.publicReplay) {
         var rp = $('#ev-replay');
-        if (!rp.firstChild) rp.appendChild(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ev.publicReplay) + '?rel=0&modestbranding=1&playsinline=1', title: ev.title, allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '' }));
+        if (!rp.firstChild) rp.appendChild(el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ev.publicReplay) + '?rel=0&modestbranding=1&playsinline=1', title: ev.title, allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' }));
         show($('#ev-replay-wrap'), true);
       }
       if (!ev.registrationOpen) {
