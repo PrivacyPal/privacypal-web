@@ -1,7 +1,7 @@
 # PrivacyPal SDK for Node.js
 
 **Package:** `@privacypal/sdk`  
-**Version:** 1.0.2  
+**Version:** 1.1.0  
 **License:** MIT  
 **Module System:** ES Modules  
 **Runtime:** Node.js 18+, Browser (Chrome Extensions, Web Apps)
@@ -2071,6 +2071,7 @@ const client = new PrivacyPalClient({
 | `EMAIL_ADDRESS` | Email address | john@example.com |
 | `PHONE_NUMBER` | Phone number | 555-123-4567 |
 | `US_SSN` | US Social Security Number | 123-45-6789 |
+| `US_EIN` | US employer identification number | 12-3456789 |
 | `DATE_TIME` | Date or time value | 03/15/1990 |
 | `LOCATION` | Physical location/address | 123 Main St, Tampa, FL |
 | `CREDIT_CARD` | Credit card number | 4111-1111-1111-1111 |
@@ -2086,12 +2087,14 @@ const client = new PrivacyPalClient({
 
 ## Changelog
 
-### 1.0.1 / 1.0.2
+### 1.1.0
 
+- Employer identification numbers: the platform API protects `US_EIN` like `US_SSN`, and the on-device `EntityDetector` detects them (`12-3456789`, or nine digits after EIN, FEIN, Tax ID or TIN)
+- `recordUsageSession()` reports an AI session's token totals to the account
 - Developer key authentication: `developerKey` config + `updateDeveloperKey()`, sent as `x-pp-developer-key` and taking precedence over user JWTs
 - Optional `clientId` config, sent as `x-pp-client-id` for per-integration attribution
 - `register()` accepts an optional `signupToken` for email-verified registration flows
-- Companion Python SDK on PyPI as `privacypal-sdk` (Python 3.10+, sync API, typed exceptions on a `PrivacyPalError` base; adds entitlement-lease support and a per-call `encode_file` timeout override)
+- Companion Python SDK on PyPI as `privacypal-sdk` 1.1.0 (Python 3.10+, sync API, typed exceptions on a `PrivacyPalError` base; adds entitlement-lease support, a per-call `encode_file` timeout override, `whoami`, twin settings and `record_usage_session`)
 - Support for the PrivacyPal Family data plane (`https://api.family.privacypal.ai`): same client, isolated credentials; Family accounts automatically get the family detection profile (SCHOOL entity + city-level geography)
 
 ### 1.0.0

@@ -713,9 +713,12 @@ console.<span class="fn">log</span>(<span class="pr">decoded</span>.<span class=
 
       <!-- What's New -->
       <div class="doc-block">
-        <h2>What's New in 1.0.2</h2>
-        <p>Highlights since 1.0.0, across the SDKs and the platform API (now v1.4.4):</p>
+        <h2>What's New in 1.1.0</h2>
+        <p>Highlights since 1.0.1, the previous release on npm and PyPI, across the SDKs and the platform API (now v1.4.4):</p>
         <ul>
+          <li><strong>Employer identification numbers</strong>: the platform API now protects EINs (<code>US_EIN</code>) the way it protects Social Security numbers, and the Node.js on-device detector finds them too: <code>12-3456789</code>, or nine digits after a label such as EIN, FEIN, Tax ID or TIN.</li>
+          <li><strong>Usage sessions</strong>: <code>recordUsageSession</code> (Node) / <code>record_usage_session</code> (Python) report an AI session's token totals to the account.</li>
+          <li><strong>Account and settings (Python)</strong>: <code>whoami</code>, <code>get_twin_settings</code>, <code>update_twin_settings</code> and <code>update_company</code>.</li>
           <li><strong>Developer keys</strong>: authenticate server-to-server with a <code>developerKey</code> (Node) / <code>developer_key</code> (Python) instead of a user JWT. Sent as <code>x-pp-developer-key</code>; rotate at runtime with <code>updateDeveloperKey</code> / <code>update_developer_key</code>.</li>
           <li><strong>Client IDs</strong>: optional <code>clientId</code> / <code>client_id</code> config, sent as <code>x-pp-client-id</code> to attribute traffic per integration.</li>
           <li><strong>Signup verification</strong>: <code>register</code> accepts an optional signup token for email-verified registration flows.</li>

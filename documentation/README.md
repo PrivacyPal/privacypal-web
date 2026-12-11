@@ -2,8 +2,8 @@
 
 ## SDKs
 
-- **Node.js:** `@privacypal/sdk` v1.0.2. Node.js 18+, ES Modules, TypeScript types included. Full reference in `sdk-documentation.md` in the project root.
-- **Python:** `privacypal-sdk` v1.0.2. Python 3.10+, sync API on `requests`. Mirrors the Node.js surface; use `prompt` (not `message`) for `chat_with_ai`. Typed exceptions (`PrivacyPalError` base with `status_code`; `AuthenticationError`, `TrialExpiredError`, `NetworkError`, `RequestError`). No streaming chat yet (Node.js only).
+- **Node.js:** `@privacypal/sdk` v1.1.0. Node.js 18+, ES Modules, TypeScript types included. Full reference in `sdk-documentation.md` in the project root.
+- **Python:** `privacypal-sdk` v1.1.0. Python 3.10+, sync API on `requests`. Mirrors the Node.js surface; use `prompt` (not `message`) for `chat_with_ai`. Typed exceptions (`PrivacyPalError` base with `status_code`; `AuthenticationError`, `TrialExpiredError`, `NetworkError`, `RequestError`). No streaming chat yet (Node.js only).
 - **Web docs:** `sdk/index.html`. Developer quickstart, guides, what's new, and API reference (Stoplight Elements).
 
 Both SDKs support user JWTs, provisioned developer keys (`x-pp-developer-key`), and optional client IDs (`x-pp-client-id`). The Python SDK additionally supports entitlement leases (`x-pp-entitlement-lease`) for on-device deployments.
