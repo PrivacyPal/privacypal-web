@@ -14,6 +14,13 @@
         one, an absent code never clears one. The window is 90 days, the usual
         affiliate cookie window, after which a stored code is ignored.
 
+        Storing is consent-gated: the code is written and read back only when
+        the visitor's cookie level includes analytics (All or Minimum, see
+        assets/consent.js). Without it the code still rides in the URL from
+        this page (step 2), and a code that arrived before the choice is
+        stored the moment the visitor allows analytics. consent.js deletes
+        pp_ref when analytics is switched off.
+
      2. FORWARD. Rewrites outbound links so the code survives every hop to the
         signup wizard: links to the Founding Families offer page inside this
         site, and links to family.privacypal.ai (the Family portal, where
@@ -63,16 +70,24 @@
     return '';
   }
 
+  /* The visitor's cookie choice allows keeping the code (see the header).
+     No consent manager on the page means no consent. */
+  function allowed(){
+    var c = window.PPConsent;
+    return !!(c && typeof c.allows === 'function' && c.allows('analytics'));
+  }
+
   /* localStorage throws on the accessor itself in some privacy modes, so every
      read and write is guarded and failure degrades to "no stored code". */
   function store(code){
-    if (!code) return;
+    if (!code || !allowed()) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: code, ts: Date.now() }));
     } catch (e) { /* private mode or a full quota: the URL still carries it */ }
   }
 
   function stored(){
+    if (!allowed()) return '';
     var raw;
     try { raw = window.localStorage.getItem(STORAGE_KEY); } catch (e) { return ''; }
     if (!raw) return '';
@@ -91,6 +106,11 @@
   /* The code in play: this URL first, then the stored one. */
   var arrived = fromSearch(window.location.search);
   if (arrived) store(arrived);
+
+  /* The visitor allowed analytics after this page loaded: keep the code now. */
+  if (arrived && window.PPConsent && typeof window.PPConsent.onChange === 'function'){
+    window.PPConsent.onChange(function(){ store(arrived); });
+  }
 
   function current(){
     return arrived || stored();

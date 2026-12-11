@@ -40,6 +40,18 @@ The website at https://privacypal.ai. One product, **PrivacyPal**, with the Pers
   `blog/blog.json`, `news/news.json`, `careers/jobs.json`, `events/events.json`.
 - Campaign landing pages (`lp-banking.html`, `lp-ciso.html`, via `assets/landing.css`)
   are standalone funnels, marked `noindex`, not wired into the main nav.
+- **Cookie consent:** `assets/consent.js` holds the visitor's choice (All, Minimum or
+  None, in localStorage `pp_consent`) and draws the small cookie card. Every page that
+  measures anything loads it first in `<head>`, then `assets/google-tag.js` and
+  `assets/meta-pixel.js`, which fetch Google's and Meta's scripts only when the choice
+  allows them (All: both; Minimum: Google Analytics; None: neither). Before a choice the
+  level is All with a notice, except in EU, EEA and UK time zones (`OPT_IN_ZONES`), where
+  it is None until the visitor opts in; GPC drops advertising. Lowering a choice
+  deletes their cookies. `assets/referral.js` stores `pp_ref` only at All or Minimum.
+  Pages carry no `<noscript>` Meta pixel. `cookies.html` is the Cookie Policy and lists
+  every cookie by name: a new tracker means a new row there, a pattern in `OWNED` in
+  `consent.js`, and a bump of `VERSION` so everyone is asked again. `npm test` runs
+  `scripts/test-consent.js` and `scripts/test-referral.js`.
 
 ## Brand assets
 

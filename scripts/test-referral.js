@@ -15,6 +15,10 @@
  *   last touch a new code replaces a stored one, no code never clears one
  *   forward    only offer-page and family.privacypal.ai links are decorated
  *   click      a link injected after load still carries the code
+ *   consent    the code is kept only when the cookie choice allows analytics
+ *
+ * Every load() gets a PPConsent stub; by default it allows analytics, the way
+ * a visitor who chose All or Minimum is served. The consent tests vary it.
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -59,10 +63,32 @@ function anchor(href) {
 }
 
 /**
- * Evaluate assets/referral.js with a stub window at `url`, and hand back the
- * resulting PPReferral plus the hooks a test needs to poke at it.
+ * The slice of assets/consent.js that referral.js uses. `analytics` is the
+ * starting answer; grant()/revoke() change it and run the onChange hooks.
  */
-function load({ url = 'https://privacypal.ai/family/founding/', storage = fakeStorage(), links = [], readyState = 'complete' } = {}) {
+function fakeConsent({ analytics = true } = {}) {
+  const hooks = [];
+  const api = {
+    allows: (category) => category === 'essential' || (category === 'analytics' && analytics),
+    onChange: (fn) => hooks.push(fn),
+    grant() {
+      analytics = true;
+      hooks.forEach((fn) => fn('minimum', 'none'));
+    },
+    revoke() {
+      analytics = false;
+      hooks.forEach((fn) => fn('none', 'minimum'));
+    }
+  };
+  return api;
+}
+
+/**
+ * Evaluate assets/referral.js with a stub window at `url`, and hand back the
+ * resulting PPReferral plus the hooks a test needs to poke at it. Pass
+ * consent: null for a page that never loaded assets/consent.js.
+ */
+function load({ url = 'https://privacypal.ai/family/founding/', storage = fakeStorage(), links = [], readyState = 'complete', consent = fakeConsent() } = {}) {
   const parsed = new URL(url);
   const listeners = [];
   const ready = [];
@@ -88,6 +114,7 @@ function load({ url = 'https://privacypal.ai/family/founding/', storage = fakeSt
     URL,
     URLSearchParams
   };
+  if (consent) window.PPConsent = consent;
 
   const sandbox = { window, document, URL, URLSearchParams, Date, JSON, Number, isFinite, console };
   sandbox.globalThis = sandbox;
@@ -348,4 +375,46 @@ test('with no partner code the CTA is exactly what it was before', () => {
   const ref = referral.get() || '';
   if (ref) out.set('ref', ref);
   assert.equal(out.toString(), 'promo=FOUNDINGFAMILY-0926-496');
+});
+
+/* ------------------------------------------------------------------ *
+ * Consent: the stored code follows the cookie choice
+ * ------------------------------------------------------------------ */
+
+test('at None the code is not stored, and still rides in the URL on this page', () => {
+  const offer = anchor('family/founding/index.html');
+  const { referral, storage } = load({
+    url: 'https://privacypal.ai/index.html?ref=CREATOR-SMITH',
+    links: [offer],
+    consent: fakeConsent({ analytics: false })
+  });
+  assert.equal(storage._map.has(STORAGE_KEY), false);
+  assert.equal(referral.get(), 'CREATOR-SMITH');
+  assert.match(offer.href, /[?&]ref=CREATOR-SMITH/);
+});
+
+test('at None a code stored earlier is not read back', () => {
+  const { referral } = load({ storage: sealed('CREATOR-SMITH'), consent: fakeConsent({ analytics: false }) });
+  assert.equal(referral.get(), '');
+});
+
+test('a page without assets/consent.js stores nothing', () => {
+  const { storage } = load({ url: 'https://privacypal.ai/?ref=CREATOR-SMITH', consent: null });
+  assert.equal(storage._map.has(STORAGE_KEY), false);
+});
+
+test('allowing analytics after arrival stores the code that arrived', () => {
+  const consent = fakeConsent({ analytics: false });
+  const { storage } = load({ url: 'https://privacypal.ai/?ref=CREATOR-SMITH', consent });
+  assert.equal(storage._map.has(STORAGE_KEY), false);
+  consent.grant();
+  assert.equal(JSON.parse(storage._map.get(STORAGE_KEY)).code, 'CREATOR-SMITH');
+});
+
+test('switching analytics off does not re-store the code', () => {
+  const consent = fakeConsent({ analytics: true });
+  const { storage } = load({ url: 'https://privacypal.ai/?ref=CREATOR-SMITH', consent });
+  storage._map.delete(STORAGE_KEY); // what consent.js does on the way down
+  consent.revoke();
+  assert.equal(storage._map.has(STORAGE_KEY), false);
 });

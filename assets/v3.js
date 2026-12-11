@@ -581,6 +581,7 @@
             '<a href="contact.html">Contact</a>' +
             '<a href="privacy.html">Privacy Policy</a>' +
             '<a href="terms.html">Terms of Service</a>' +
+            '<a href="cookies.html">Cookie Policy</a>' +
             '<a href="privacy.html#security">Security</a>' +
           '</div>' +
           '<div class="footer-col">' +
@@ -601,6 +602,9 @@
           '<span>© 2026 PrivacyPal</span>' +
           '<a href="privacy.html">Privacy</a>' +
           '<a href="terms.html">Terms</a>' +
+          /* Opens the cookie card from assets/consent.js; the href is the
+             fallback for a modified click or a page without consent.js. */
+          '<a href="cookies.html" data-pp-consent-open>Cookie settings</a>' +
           '<a href="mailto:hello@privacypal.ai">hello@privacypal.ai</a>' +
         '</div>' +
         '<div class="footer-social">' + social() + '</div>' +

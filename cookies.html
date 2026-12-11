@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cookie Policy · PrivacyPal</title>
+<meta name="description" content="What privacypal.ai keeps in your browser, why, and how your choice of All, Minimum or None controls it." />
+<link rel="icon" href="assets/favicon.ico"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v3.css"/>
+<style>
+.legal-toc{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:24px 28px;margin-bottom:48px}
+.legal-toc h4{font-family:var(--font-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 12px;font-weight:500}
+.legal-toc a{display:block;padding:4px 0;font-size:.95rem;text-decoration:none;color:var(--ink-soft)}
+.legal-toc a:hover{text-decoration:underline;text-underline-offset:3px}
+.prose h2{scroll-margin-top:110px}
+
+/* Your choice: the same three levels as the cookie card (assets/consent.js
+   wires every [data-pp-consent-set] button and [data-pp-consent-status]). */
+.cc-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 18px;scroll-margin-top:110px}
+.prose .cc-eyebrow{font-family:var(--font-mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 14px;line-height:1.4}
+.cc-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.cc-opt{appearance:none;-webkit-appearance:none;text-align:left;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+  padding:14px 14px 13px;font-family:inherit;color:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  transition:border-color .15s,box-shadow .15s,background-color .15s}
+.cc-opt:hover{border-color:var(--teal)}
+.cc-opt:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cc-opt[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#f3f9f9}
+.cc-name{display:flex;align-items:center;gap:6px;font-size:1.02rem;font-weight:600;color:var(--ink);line-height:1.25}
+.cc-name svg{display:none;width:14px;height:14px;color:var(--teal)}
+.cc-opt[aria-pressed="true"] .cc-name svg{display:inline-block}
+.cc-sub{font-family:var(--font-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--teal-ink)}
+.cc-desc{font-size:.86rem;line-height:1.5;color:var(--text);margin-top:6px}
+.prose .cc-status{font-size:.86rem;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.prose table.compare td code{white-space:nowrap}
+@media(max-width:640px){.cc-options{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PrivacyPal" />
+<meta property="og:url" content="https://privacypal.ai/cookies.html" />
+<meta property="og:title" content="Cookie Policy · PrivacyPal" />
+<meta property="og:description" content="What privacypal.ai keeps in your browser, why, and how your choice of All, Minimum or None controls it." />
+<meta property="og:image" content="https://privacypal.ai/assets/logo-color.png" />
+<!-- Cookie consent: loads first and gates the tags below (assets/consent.js) -->
+<script src="assets/consent.js"></script>
+<!-- Google tag (gtag.js) -->
+<script src="assets/google-tag.js"></script>
+<!-- Meta Pixel Code -->
+<script src="assets/meta-pixel.js"></script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<div id="site-nav-slot"></div>
+
+<header class="page-hero" style="padding-bottom:40px">
+  <div class="container">
+    <span class="eyebrow">Legal</span>
+    <h1>Cookie Policy</h1>
+    <p class="lede" style="max-width:60ch">What privacypal.ai keeps in your browser, why, and how your choice controls it. You pick one of three levels: All, Minimum or None.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:24px">
+  <div class="container">
+    <div class="prose">
+      <p class="kicker">Last updated December 11, 2026</p>
+
+      <div class="cc-panel" id="choices">
+        <p class="cc-eyebrow">Your choice on this device</p>
+        <div class="cc-options" role="group" aria-label="Cookie level">
+          <button type="button" class="cc-opt" data-pp-consent-set="all" aria-pressed="false">
+            <span class="cc-name">All <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+            <span class="cc-sub">Analytics + ads</span>
+            <span class="cc-desc">Essentials, Google Analytics, partner referral credit and the Meta Pixel.</span>
+          </button>
+          <button type="button" class="cc-opt" data-pp-consent-set="minimum" aria-pressed="false">
+            <span class="cc-name">Minimum <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+            <span class="cc-sub">Analytics only</span>
+            <span class="cc-desc">Essentials, Google Analytics with its ad features switched off, and partner referral credit.</span>
+          </button>
+          <button type="button" class="cc-opt" data-pp-consent-set="none" aria-pressed="false">
+            <span class="cc-name">None <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+            <span class="cc-sub">Essentials only</span>
+            <span class="cc-desc">Only what the site needs to run and to remember this choice. Everything stays in your browser.</span>
+          </button>
+        </div>
+        <p class="cc-status" data-pp-consent-status aria-live="polite">With JavaScript turned off, the site runs with essentials only.</p>
+      </div>
+
+      <div class="legal-toc" style="margin-top:40px">
+        <h4>On this page</h4>
+        <a href="#levels">1. The three levels</a>
+        <a href="#inventory">2. What each level stores</a>
+        <a href="#how">3. How your choice is applied</a>
+        <a href="#services">4. Services that deliver the site</a>
+        <a href="#change">5. Change or clear your choice</a>
+        <a href="#contact">6. Contact us</a>
+      </div>
+
+      <h2 id="levels">1. The three levels</h2>
+      <p>Each level includes everything in the level below it. Essentials are always on, because the site needs them to run and to remember your choice.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Level</th><th>What runs</th><th>Who receives visit data</th></tr></thead>
+          <tbody>
+            <tr><td><b>All</b></td><td>Essentials, Google Analytics, partner referral credit, Meta Pixel</td><td>PrivacyPal, Google, Meta</td></tr>
+            <tr><td><b>Minimum</b></td><td>Essentials, Google Analytics (Google signals and ad personalization switched off), partner referral credit</td><td>PrivacyPal, Google</td></tr>
+            <tr><td><b>None</b></td><td>Essentials</td><td>It stays in your browser</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="inventory">2. What each level stores</h2>
+      <p>The site sets cookies and uses your browser's local storage. This is the complete list, by name.</p>
+
+      <h3>Essentials, at every level</h3>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Kept for</th></tr></thead>
+          <tbody>
+            <tr><td><code>pp_consent</code><small>Local storage</small></td><td>PrivacyPal</td><td>Remembers your level and when you chose it.</td><td>12 months</td></tr>
+            <tr><td><code>pp_ae_*</code>, <code>pp_partner_*</code><small>Local storage</small></td><td>PrivacyPal</td><td>Keep your progress, answers and last submission in the AE Certification Academy and the partner program application, so a reload picks up where you left off.</td><td>Until you clear it</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Analytics, at All and Minimum</h3>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Kept for</th></tr></thead>
+          <tbody>
+            <tr><td><code>_ga</code><small>Cookie</small></td><td>Google Analytics</td><td>Tells one browser from another, so visits and pages are counted once.</td><td>2 years</td></tr>
+            <tr><td><code>_ga_0QN2Z18HP0</code><small>Cookie</small></td><td>Google Analytics</td><td>Keeps the session number and state for this site's analytics.</td><td>2 years</td></tr>
+            <tr><td><code>pp_ref</code><small>Local storage</small></td><td>PrivacyPal</td><td>Keeps the referral code of the partner whose link brought you here, so that partner is credited if you sign up.</td><td>90 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Advertising, at All</h3>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead><tr><th>Name</th><th>Set by</th><th>Purpose</th><th>Kept for</th></tr></thead>
+          <tbody>
+            <tr><td><code>_fbp</code><small>Cookie</small></td><td>Meta</td><td>Measures visits that come from PrivacyPal ads on Facebook and Instagram, and lets PrivacyPal show its ads there to people who visited.</td><td>90 days</td></tr>
+            <tr><td><code>_fbc</code><small>Cookie</small></td><td>Meta</td><td>Keeps the click ID when you arrive from a PrivacyPal ad on Facebook or Instagram.</td><td>90 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>At All, Google and Meta can also read the cookies they keep on their own domains, under their own policies: <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">Google</a> and <a href="https://www.facebook.com/privacy/policies/cookies/" target="_blank" rel="noopener">Meta</a>.</p>
+
+      <h2 id="how">3. How your choice is applied</h2>
+      <ol>
+        <li><strong>Where you are sets the starting level.</strong> In the United States and most countries, the site starts at All, and a small notice shows what is running until you pick a level or close it. In the European Union, the European Economic Area and the United Kingdom, the site starts with essentials only, and the Google Analytics and Meta scripts are fetched only after you pick a level that includes them. The site works this out from your device's time zone setting.</li>
+        <li><strong>Your choice is saved on this device,</strong> in your browser's local storage as <code>pp_consent</code>. It applies on every page of privacypal.ai and in every open tab, at once.</li>
+        <li><strong>Lowering your choice removes what it no longer allows.</strong> The scripts you turned off stop measuring on the open page at once, and the site deletes the cookies and storage listed above for those levels. It checks again on every page you open.</li>
+        <li><strong>Global Privacy Control is honored.</strong> If your browser sends the GPC signal, the site switches advertising off and skips the notice: it starts at Minimum, or at None in the EU, EEA and UK. A level you then pick yourself takes its place.</li>
+        <li><strong>The site asks again after 12 months,</strong> and whenever this policy adds a new provider or category.</li>
+        <li><strong>With JavaScript turned off,</strong> the site runs with essentials only.</li>
+      </ol>
+
+      <h2 id="services">4. Services that deliver the site</h2>
+      <ul>
+        <li><strong>Google Fonts</strong> serves the IBM Plex Mono typeface. Your browser fetches the font files from Google; Google Fonts sets no cookies.</li>
+        <li><strong>Book a demo</strong> opens Google Calendar's booking page inside the site when you click it. Google applies its own cookies and privacy policy on that page.</li>
+      </ul>
+
+      <h2 id="change">5. Change or clear your choice</h2>
+      <ul>
+        <li>Use <a href="#choices" data-pp-consent-open>Cookie settings</a>, at the foot of every page, or the panel at the top of this page. A new level applies right away.</li>
+        <li>Clearing your browser's site data for privacypal.ai removes your choice and everything listed above. The notice then appears again on your next visit.</li>
+        <li>Google offers a <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">browser add-on</a> that switches off Google Analytics on every website, and Meta lets you manage ad preferences in <a href="https://accountscenter.facebook.com/ad_preferences" target="_blank" rel="noopener">Accounts Center</a>.</li>
+      </ul>
+
+      <h2 id="contact">6. Contact us</h2>
+      <p>For questions about this Cookie Policy, contact us at <a href="mailto:info@privacypal.ai">info@privacypal.ai</a>. How PrivacyPal handles personal information overall is in our <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer-slot"></div>
+
+<script src="assets/v3.js"></script>
+</body>
+</html>

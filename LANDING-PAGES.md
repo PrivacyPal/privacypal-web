@@ -12,7 +12,8 @@ Every campaign page:
   compete in search
 - carries its own minimal header and footer, with no `#site-nav-slot` / `#site-footer-slot`
 - still loads `assets/v3.js` last, for the shared modals and CTA bindings (see below)
-- loads the Google tag and the Meta Pixel
+- loads `assets/consent.js` first, then the Google tag and the Meta Pixel, which run only as far as
+  the visitor's cookie level allows (see `README.md`, Cookie consent)
 
 ## Files
 

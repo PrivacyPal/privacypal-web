@@ -176,9 +176,15 @@
   </url>
   <url>
     <loc>https://privacypal.ai/privacy.html</loc>
-    <lastmod>2026-07-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://privacypal.ai/cookies.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://privacypal.ai/privacypal-ai.html</loc>
