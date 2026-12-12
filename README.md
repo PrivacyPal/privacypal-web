@@ -186,10 +186,6 @@ static server (`scripts/serve.js`). Any static server works too, e.g.
 `python3 -m http.server 8000` or `npx serve .`. Video playback in Safari needs a server
 that supports HTTP Range requests.
 
-The PDF and brand build scripts (`npm run brand:all`, `generate-pdf`, `partner-pdf`) use
-puppeteer and pdf-lib. `node_modules/` is not committed: run `npm ci` once after
-cloning. `npm test` and `npm run serve` need no install.
-
 Then visit:
 - Home: http://localhost:8000/
 - Brand guidelines: http://localhost:8000/brand/
