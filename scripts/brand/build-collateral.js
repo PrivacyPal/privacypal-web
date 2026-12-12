@@ -15,8 +15,9 @@
 
   How it works
   - A small static server serves the repo, so pages load exactly as on the
-    site (relative paths, fonts, SVG). Google Fonts (IBM Plex Mono) needs a
-    network connection; the build fails if a brand font did not load.
+    site (relative paths, fonts, SVG). Every font is self-hosted under
+    assets/fonts/, so the build runs offline; it fails if a brand font did
+    not load.
   - Large raster photos (the hero-shot PNGs are 5 to 6 MB each) are served as
     JPEG, longest side 2400 px, quality 84, and oversized transparent PNGs
     (logo lockups) are scaled to 2400 px, through macOS `sips`, so a PDF
@@ -204,7 +205,7 @@ async function buildOne(browser, base, name, opts) {
     mono: document.fonts.check('500 12px "IBM Plex Mono"'),
   }));
   if (!fonts.grotesk) problems.push('font not loaded: Overused Grotesk');
-  if (!fonts.mono) problems.push('font not loaded: IBM Plex Mono (needs a network connection to Google Fonts)');
+  if (!fonts.mono) problems.push('font not loaded: IBM Plex Mono (assets/fonts/ibm-plex-mono-block.css)');
 
   const info = await page.evaluate((safe) => {
     const out = { sheets: 0, overflow: [], images: [], photos: [], text: '', title: document.title, desc: '', penguin: false };
