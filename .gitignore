@@ -17,6 +17,9 @@ Thumbs.db
 *.sln
 *.sw?
 
+# Dependencies (npm ci restores them from package-lock.json)
+node_modules/
+
 # Logs
 logs
 *.log
