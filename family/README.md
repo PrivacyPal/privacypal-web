@@ -47,8 +47,8 @@ share the corporate header, footer and modals with the main site:
 ## Launch state
 
 - **Shipping:** Mac, Windows, iPhone, iPad and Android, up to 5 family members,
-  $9.99 a month, 5-day free trial, 30-day money-back, cancel anytime. Roblox on the
-  family Mac.
+  $9.99 a month, 5-day free trial, 30-day money-back, cancel anytime. Roblox on Mac
+  and Windows computers (Windows live per Jason Melo, 2026-12-12).
 - **Phones are protected today, installed by invitation** (Jason Melo, 2026-11-17):
   iPhone, iPad and Android install through Apple TestFlight and Google Play testing,
   with the invitation sent by email. There is no public App Store or Google Play
@@ -156,11 +156,11 @@ one highlight on the Family home, a strip on `parents.html`, three rows in the k
 deal table, and its own page, `roblox.html`.
 
 - **Copy stays affirmative:** say what PrivacyPal does, never what it doesn't. State
-  the scope positively ("on the family Mac today, Windows next", "through Roblox's
+  the scope positively ("on Mac and Windows computers today", "through Roblox's
   own settings", "early access"). The only negative wording kept is the legal
   trademark line and the kids' deal-table "Never" column, which is a privacy
   promise.
-- Presented as shipping: on the family **Mac**, messages, profile text and group
+- Presented as shipping: on **Mac and Windows** computers, messages, profile text and group
   posts are checked on the device against the never-share list and **held** before
   they send, never rewritten, with the kid told why and nothing stored. Per-child
   switches in Parent HQ: play on; chat, friend requests, voice and spending start
@@ -168,8 +168,9 @@ deal table, and its own page, `roblox.html`.
   they drift. Roblox protection is part of the Family pack.
 - Labeled **early access**: danger alerts (grooming patterns, secrecy pressure,
   pushes to move to another app or meet up) and the in-game chat check.
-- Platform line, used everywhere: "Roblox protection runs on the family Mac today.
-  Windows is next."
+- Platform line, used everywhere: "Roblox protection runs on Mac and Windows computers
+  today." Name both platforms; never "the family Mac" or "the family computer" as
+  the scope, which reads as one machine to a household with several.
 - **Never say:** "we watch / monitor your child's Roblox chat"; "we stop them
   sharing personal information in a game"; anything implying we see Roblox on
   phones, tablets or consoles; "no alerts means nothing happened"; anything about

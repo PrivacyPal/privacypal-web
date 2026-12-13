@@ -1032,7 +1032,7 @@ section.rbx{
 .rh-btns span{font-size:.74rem;font-weight:500;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:#fff}
 .rh-btns .ok{background:var(--teal);border-color:var(--teal);color:#fff}
 
-/* Leo's side, on the family Mac: an illustration, not Roblox's own interface */
+/* Leo's side, on the family computer: an illustration, not Roblox's own interface */
 .rbx-chat{
   position:relative;z-index:2;width:min(318px,64%);margin:-14px 0 0 -64px;
   background:#191a1f;color:#f7f7f8;border-radius:16px;padding:12px 14px 14px;
