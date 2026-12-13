@@ -88,9 +88,11 @@ h2,h3,.section-head .lede{text-wrap:balance}
 
 /* ================= HERO ================= */
 .fhero.lp{padding:44px 0 64px}
-.lp-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:48px;align-items:start}
-.lp-main{display:flex;flex-direction:column;gap:28px;min-width:0}
-.lp-side{display:flex;flex-direction:column;gap:20px;min-width:0}
+/* The hero holds only the promise and the offer. The demo and the live
+   session sit in their own band below it, on the same two columns. */
+.lp-grid,.lp-show{display:grid;grid-template-columns:1.16fr .84fr;gap:48px}
+.lp-grid{align-items:center}
+.lp-grid > *,.lp-show > *{min-width:0}
 .fhero.lp h1{margin:14px 0 16px;font-size:clamp(2.3rem,4.6vw,3.3rem)}
 .fhero.lp .lede{font-size:1.12rem}
 
@@ -330,6 +332,10 @@ h2,h3,.section-head .lede{text-wrap:balance}
 .offer .guarantee span{display:inline-flex;align-items:center;gap:5px}
 .offer .guarantee svg{width:12px;height:12px;color:var(--sage-deep)}
 
+/* ================= SEE IT WORK: demo and live session, below the hero ================= */
+.lp-showband{padding:56px 0;border-top:1px solid var(--line)}
+.lp-show{align-items:stretch}
+
 /* ---------- Live family demo box ---------- */
 .live{
   display:grid;grid-template-columns:160px 1fr;overflow:hidden;
@@ -358,7 +364,8 @@ h2,h3,.section-head .lede{text-wrap:balance}
 .live-dur{
   position:absolute;left:12px;bottom:10px;font-family:var(--font-mono);font-size:.64rem;color:#fff;
 }
-.live-body{padding:20px 22px 18px}
+.live-body{padding:20px 22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.live-body > .btn,.live-body > .tiny{align-self:stretch}
 .live-body h3{font-size:1.2rem;line-height:1.2;margin:8px 0 6px}
 .live-body p{font-size:.9rem;line-height:1.5;color:var(--muted)}
 .live-when{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
@@ -615,17 +622,15 @@ h2,h3,.section-head .lede{text-wrap:balance}
   .rhq{max-width:440px;width:100%;margin:0 auto}
 }
 @media(max-width:960px){
-  .lp-grid{display:flex;flex-direction:column;align-items:stretch;gap:28px}
-  .lp-main{display:contents}
-  .lp-copy{order:1}
-  .lp-demo{order:2}
-  .lp-side{order:3}
+  .lp-grid,.lp-show{grid-template-columns:1fr;gap:28px}
+  .lp-grid{align-items:stretch}
   .offer{box-shadow:6px 6px 0 var(--gold-soft)}
   .sticky{display:flex}
   .rr{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .fhero.lp{padding:24px 0 48px}
+  .lp-showband{padding:40px 0}
   .fhero.lp .lede{font-size:1.04rem}
   .g-chip{gap:8px;padding-right:13px;font-size:.82rem}
   .g-chip .stars svg{width:14px;height:14px}
@@ -692,131 +697,134 @@ h2,h3,.section-head .lede{text-wrap:balance}
   </div>
 </header>
 
-<!-- ================= HERO: promise, product in action, offer, live demo ================= -->
+<!-- ================= HERO: promise and offer ================= -->
 <section class="fhero lp" id="top">
   <div class="container">
     <div class="lp-grid">
-      <div class="lp-main">
-        <div class="lp-copy">
-          <div class="g-row">
-            <a class="g-chip" href="#reviews" aria-label="PrivacyPal is rated 5 out of 5 stars on Google. Read the reviews.">
-              <span class="g"><svg class="gmark" aria-hidden="true"><use href="#i-gmark"/></svg></span>
-              <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-              <b>5.0</b><span class="rest"><span class="wide-only">Rated 5 stars </span>on Google</span>
-            </a>
-            <span class="eyebrow orange">Founding Families · half price for a whole year</span>
-          </div>
-          <h1>Their world is full of AI. <span class="hl-teal">You hold the keys.</span></h1>
-          <p class="lede">With the Family pack, PrivacyPal puts your guardrails on every AI your kids use, and now on Roblox. You choose what they can use, their real name, school and address never reach the AI, and you see how they are doing without reading their chats.</p>
-          <div class="plabels">
-            <span class="plabel big"><span class="em"><svg aria-hidden="true"><use href="#i-l-shield"/></svg></span><span><b>Tens of millions</b> of <span class="pl-long">sensitive </span>details protected</span></span>
-            <span class="plabel teal pl-dev"><span class="em"><svg aria-hidden="true"><use href="#i-l-laptop"/></svg></span><span><b>Computers and phones</b> today</span></span>
-          </div>
+      <div class="lp-copy">
+        <div class="g-row">
+          <a class="g-chip" href="#reviews" aria-label="PrivacyPal is rated 5 out of 5 stars on Google. Read the reviews.">
+            <span class="g"><svg class="gmark" aria-hidden="true"><use href="#i-gmark"/></svg></span>
+            <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <b>5.0</b><span class="rest"><span class="wide-only">Rated 5 stars </span>on Google</span>
+          </a>
+          <span class="eyebrow orange">Founding Families · half price for a whole year</span>
+        </div>
+        <h1>Their world is full of AI. <span class="hl-teal">You hold the keys.</span></h1>
+        <p class="lede">With the Family pack, PrivacyPal puts your guardrails on every AI your kids use, and now on Roblox. You choose what they can use, their real name, school and address never reach the AI, and you see how they are doing without reading their chats.</p>
+        <div class="plabels">
+          <span class="plabel big"><span class="em"><svg aria-hidden="true"><use href="#i-l-shield"/></svg></span><span><b>Tens of millions</b> of <span class="pl-long">sensitive </span>details protected</span></span>
+          <span class="plabel teal pl-dev"><span class="em"><svg aria-hidden="true"><use href="#i-l-laptop"/></svg></span><span><b>Computers and phones</b> today</span></span>
+        </div>
+      </div>
+
+      <!-- Signup -->
+      <aside class="offer" aria-labelledby="offerTitle">
+        <span class="ribbon">Founding Family offer · 50% off</span>
+        <h3 id="offerTitle">Half price for a whole year</h3>
+        <div class="price">
+          <span class="was" aria-label="Regular price $9.99 per month">$9.99</span>
+          <span class="now">$4.99<small>/month</small></span>
+        </div>
+        <p class="price-note">For your first 12 months, then $9.99 a month. One plan for the whole household.</p>
+
+        <div class="code" role="status">
+          <span class="k">FOUNDINGFAMILY-0926-496</span>
+          <span class="v"><svg aria-hidden="true"><use href="#i-check"/></svg>applied automatically</span>
         </div>
 
-        <!-- Product in action: plays itself once in view, tabs replay it. The final
-             state is in the markup, so it reads correctly without JavaScript. -->
-        <div class="lp-demo">
-          <div class="demo" id="demo">
-            <div class="demo-top">
-              <span class="demo-label">Watch it work, on the device</span>
-              <div class="demo-tabs" role="tablist" aria-label="Choose a demo">
-                <button class="demo-tab" role="tab" id="tab-ai" aria-selected="true" aria-controls="scene-ai" data-scene="ai"><span class="ti"><img src="../../assets/glyph-chatgpt.png" alt=""/></span>ChatGPT</button>
-                <button class="demo-tab" role="tab" id="tab-rbx" aria-selected="false" aria-controls="scene-rbx" data-scene="rbx" tabindex="-1"><span class="ti rbx"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span>Roblox<span class="nw">NEW</span></button>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Up to 5 family members on Mac, Windows, iPhone, iPad and Android</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT, Claude, Gemini, Grok and Perplexity</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Roblox on the family Mac<span class="rbx-tag">NEW</span></span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Guardrails, Privacy Twins and Family Memory included</span></li>
+        </ul>
+
+        <a class="btn btn-key btn-lg" href="https://family.privacypal.ai/signup?promo=FOUNDINGFAMILY-0926-496" data-signup>Start my free trial</a>
+        <p class="fine">Sign up with Google or email. No charge for 5 days, and we remind you before the trial ends.</p>
+        <div class="guarantee">
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg>5-day free trial</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg>30-day money-back</span>
+          <span><svg aria-hidden="true"><use href="#i-check"/></svg>Cancel anytime</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEE IT WORK: product demo and live session, side by side ================= -->
+<section class="lp-showband wash-teal" aria-label="See PrivacyPal work">
+  <div class="container">
+    <div class="lp-show">
+      <!-- Product in action: plays itself once in view, tabs replay it. The final
+           state is in the markup, so it reads correctly without JavaScript. -->
+      <div class="lp-demo">
+        <div class="demo" id="demo">
+          <div class="demo-top">
+            <span class="demo-label">Watch it work, on the device</span>
+            <div class="demo-tabs" role="tablist" aria-label="Choose a demo">
+              <button class="demo-tab" role="tab" id="tab-ai" aria-selected="true" aria-controls="scene-ai" data-scene="ai"><span class="ti"><img src="../../assets/glyph-chatgpt.png" alt=""/></span>ChatGPT</button>
+              <button class="demo-tab" role="tab" id="tab-rbx" aria-selected="false" aria-controls="scene-rbx" data-scene="rbx" tabindex="-1"><span class="ti rbx"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span>Roblox<span class="nw">NEW</span></button>
+            </div>
+          </div>
+          <div class="demo-scenes">
+            <div class="demo-scene" id="scene-ai" role="tabpanel" aria-labelledby="tab-ai" data-phase="swap">
+              <div class="dm-in">
+                <div class="dm-cap">Your child types</div>
+                <p class="dm-line" data-type>Help me write a speech about me, <mark>Maya Lopez</mark>. I'm in 6th grade at <mark>Lincoln Middle School</mark> in <mark>Austin</mark>.</p>
+              </div>
+              <div class="dm-mid"><span class="sh"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Swapped on the device, before anything is sent</div>
+              <div class="dm-out">
+                <div class="dm-cap"><img src="../../assets/glyph-chatgpt.png" alt=""/>What ChatGPT receives</div>
+                <p class="dm-line">Help me write a speech about me, <mark>Alex Rivera</mark>. I'm in 6th grade at <mark>Washington Middle School</mark> in <mark>Denver</mark>.</p>
+              </div>
+              <div class="demo-foot">
+                <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT still helps with the speech. Maya's real name, school and city never reached ChatGPT.</span></p>
+                <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
               </div>
             </div>
-            <div class="demo-scenes">
-              <div class="demo-scene" id="scene-ai" role="tabpanel" aria-labelledby="tab-ai" data-phase="swap">
-                <div class="dm-in">
-                  <div class="dm-cap">Your child types</div>
-                  <p class="dm-line" data-type>Help me write a speech about me, <mark>Maya Lopez</mark>. I'm in 6th grade at <mark>Lincoln Middle School</mark> in <mark>Austin</mark>.</p>
-                </div>
-                <div class="dm-mid"><span class="sh"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Swapped on the device, before anything is sent</div>
-                <div class="dm-out">
-                  <div class="dm-cap"><img src="../../assets/glyph-chatgpt.png" alt=""/>What ChatGPT receives</div>
-                  <p class="dm-line">Help me write a speech about me, <mark>Alex Rivera</mark>. I'm in 6th grade at <mark>Washington Middle School</mark> in <mark>Denver</mark>.</p>
-                </div>
-                <div class="demo-foot">
-                  <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT still helps with the speech. Maya's real name, school and city never reached ChatGPT.</span></p>
-                  <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
-                </div>
-              </div>
 
-              <div class="demo-scene off" id="scene-rbx" role="tabpanel" aria-labelledby="tab-rbx" data-phase="held">
-                <div class="rb">
-                  <div class="rb-head"><span class="rb-av" aria-hidden="true"></span><span><b>BlockBuilder77</b><small>Roblox message</small></span><span class="on" aria-hidden="true"></span></div>
-                  <div class="rb-body">
-                    <div class="rb-msg them">gg!! what school do u go to?</div>
-                    <div class="rb-msg held">Lincoln Middle, 6th grade</div>
-                    <div class="rb-note">
-                      <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-                      <span><b>Not sent. PrivacyPal held this message.</b><small>Your school is on your family's never-share list. Ask a parent if you think it should go.</small></span>
-                    </div>
+            <div class="demo-scene off" id="scene-rbx" role="tabpanel" aria-labelledby="tab-rbx" data-phase="held">
+              <div class="rb">
+                <div class="rb-head"><span class="rb-av" aria-hidden="true"></span><span><b>BlockBuilder77</b><small>Roblox message</small></span><span class="on" aria-hidden="true"></span></div>
+                <div class="rb-body">
+                  <div class="rb-msg them">gg!! what school do u go to?</div>
+                  <div class="rb-msg held">Lincoln Middle, 6th grade</div>
+                  <div class="rb-note">
+                    <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+                    <span><b>Not sent. PrivacyPal held this message.</b><small>Your school is on your family's never-share list. Ask a parent if you think it should go.</small></span>
                   </div>
-                  <div class="rb-input"><span data-type>Lincoln Middle, 6th grade</span><span class="ph">Message…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
                 </div>
-                <div class="demo-foot">
-                  <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>On the family Mac, Roblox messages are checked before they send. Held, never rewritten, and nothing is stored.</span></p>
-                  <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
-                </div>
+                <div class="rb-input"><span data-type>Lincoln Middle, 6th grade</span><span class="ph">Message…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+              </div>
+              <div class="demo-foot">
+                <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>On the family Mac, Roblox messages are checked before they send. Held, never rewritten, and nothing is stored.</span></p>
+                <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="lp-side">
-        <!-- Signup -->
-        <aside class="offer" aria-labelledby="offerTitle">
-          <span class="ribbon">Founding Family offer · 50% off</span>
-          <h3 id="offerTitle">Half price for a whole year</h3>
-          <div class="price">
-            <span class="was" aria-label="Regular price $9.99 per month">$9.99</span>
-            <span class="now">$4.99<small>/month</small></span>
+      <!-- Live family demo: the softer yes for parents who want to see it first.
+           The next real session comes from the webinar API (same source as
+           /webinars/family/); the static text is the fallback. -->
+      <div class="live" data-live>
+        <a class="live-thumb" href="../../webinars/family/" data-webinar data-standin="assets/photos/hero-home.jpg" aria-label="Watch the live family demo">
+          <span class="live-badge">LIVE</span>
+          <span class="live-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <span class="live-dur">45 min · free</span>
+        </a>
+        <div class="live-body">
+          <span class="eyebrow orange">Not sure yet?</span>
+          <h3>See it live before you decide</h3>
+          <p>Join our free family demo. Watch PrivacyPal work in real AI chats, then ask anything about your own kids.</p>
+          <div class="live-when">
+            <span><svg aria-hidden="true"><use href="#i-l-calendar"/></svg><span data-next-day>Tuesdays and Thursdays</span></span>
+            <span><svg aria-hidden="true"><use href="#i-l-clock"/></svg><span data-next-time>1:00 PM ET</span></span>
           </div>
-          <p class="price-note">For your first 12 months, then $9.99 a month. One plan for the whole household.</p>
-
-          <div class="code" role="status">
-            <span class="k">FOUNDINGFAMILY-0926-496</span>
-            <span class="v"><svg aria-hidden="true"><use href="#i-check"/></svg>applied automatically</span>
-          </div>
-
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Up to 5 family members on Mac, Windows, iPhone, iPad and Android</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT, Claude, Gemini, Grok and Perplexity</span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Roblox on the family Mac<span class="rbx-tag">NEW</span></span></li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Guardrails, Privacy Twins and Family Memory included</span></li>
-          </ul>
-
-          <a class="btn btn-key btn-lg" href="https://family.privacypal.ai/signup?promo=FOUNDINGFAMILY-0926-496" data-signup>Start my free trial</a>
-          <p class="fine">Sign up with Google or email. No charge for 5 days, and we remind you before the trial ends.</p>
-          <div class="guarantee">
-            <span><svg aria-hidden="true"><use href="#i-check"/></svg>5-day free trial</span>
-            <span><svg aria-hidden="true"><use href="#i-check"/></svg>30-day money-back</span>
-            <span><svg aria-hidden="true"><use href="#i-check"/></svg>Cancel anytime</span>
-          </div>
-        </aside>
-
-        <!-- Live family demo: the softer yes for parents who want to see it first.
-             The next real session comes from the webinar API (same source as
-             /webinars/family/); the static text is the fallback. -->
-        <div class="live" data-live>
-          <a class="live-thumb" href="../../webinars/family/" data-webinar data-standin="assets/photos/hero-home.jpg" aria-label="Watch the live family demo">
-            <span class="live-badge">LIVE</span>
-            <span class="live-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-            <span class="live-dur">45 min · free</span>
-          </a>
-          <div class="live-body">
-            <span class="eyebrow orange">Not sure yet?</span>
-            <h3>See it live before you decide</h3>
-            <p>Join our free family demo. Watch PrivacyPal work in real AI chats, then ask anything about your own kids.</p>
-            <div class="live-when">
-              <span><svg aria-hidden="true"><use href="#i-l-calendar"/></svg><span data-next-day>Tuesdays and Thursdays</span></span>
-              <span><svg aria-hidden="true"><use href="#i-l-clock"/></svg><span data-next-time>1:00 PM ET</span></span>
-            </div>
-            <a class="btn btn-line" href="../../webinars/family/" data-webinar>Save my free seat</a>
-            <span class="tiny">On YouTube · no camera · bring your questions</span>
-          </div>
+          <a class="btn btn-line" href="../../webinars/family/" data-webinar>Save my free seat</a>
+          <span class="tiny">On YouTube · no camera · bring your questions</span>
         </div>
       </div>
     </div>
@@ -1293,7 +1301,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
     .catch(function(){});
 })();
 
-/* Hero demo: type the child's line, flag the real details, show what the AI
+/* Product demo (the band under the hero): type the child's line, flag the real details, show what the AI
    (or Roblox) actually gets. Plays once in view and alternates scenes a few
    times until the visitor takes over; tabs and Replay restart a scene. With
    reduced motion it simply shows each scene's finished state. */
