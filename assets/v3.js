@@ -406,6 +406,7 @@
               '<a href="blog.html"><b>The Privacy Log</b><small>Our blog on AI, privacy and governance</small></a>' +
               '<a href="news.html"><b>Newsroom</b><small>News, press and happenings</small></a>' +
               '<a href="events.html"><b>Events</b><small>Where to find us next</small></a>' +
+              '<a href="live/"><b>PrivacyPal Live</b><small>Webinars and events, free to join</small></a>' +
               '<a href="webinars/"><b>Live demos</b><small>Every Tuesday and Thursday</small></a>' +
             '</div>' +
             '<a class="nav-feature nav-feature--note" href="careers.html">' +
@@ -483,6 +484,7 @@
       '<a href="blog.html">The Privacy Log</a>' +
       '<a href="news.html">Newsroom</a>' +
       '<a href="events.html">Events</a>' +
+      '<a href="live/">PrivacyPal Live</a>' +
       '<a href="webinars/">Live demos</a>' +
     '</div></details>' +
     '<div class="mm-signin">' +
@@ -590,6 +592,7 @@
             '<a href="blog.html">The Privacy Log</a>' +
             '<a href="family/guidebook.html">The Guidebook</a>' +
             '<a href="events.html">Events</a>' +
+            '<a href="live/">PrivacyPal Live</a>' +
             '<a href="webinars/">Live demos</a>' +
             '<a href="download.html#install">Install guide</a>' +
             '<a href="' + BUSINESS_PORTAL + '" target="_blank" rel="noopener">PrivacyPal portal</a>' +
