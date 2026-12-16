@@ -1161,6 +1161,22 @@ table.compare td.max-link a:hover{opacity:.75}
 .pp-dl-trust-item b{color:var(--ink);font-weight:500}
 .pp-dl-more{margin-left:auto;font-size:.88rem;font-weight:500;color:var(--teal-ink);white-space:nowrap}
 .pp-dl-more:hover{text-decoration:underline;text-underline-offset:3px}
+/* the browser extension: its own row under the app's tiles */
+.pp-dl-chrome{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;
+  margin-top:12px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--r-md);
+  background:var(--panel-2);color:var(--ink);transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.pp-dl-chrome:hover{border-color:var(--teal);box-shadow:var(--shadow-menu);transform:translateY(-2px)}
+.pp-dl-chrome-ico{width:42px;height:42px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);grid-row:1 / span 2}
+.pp-dl-chrome-ico svg{width:22px;height:22px}
+.pp-dl-chrome-txt b{display:block;font-weight:500;font-size:1rem;line-height:1.25}
+.pp-dl-chrome-txt small{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);line-height:1.45;margin-top:3px}
+.pp-dl-chrome-go{font-size:.86rem;font-weight:500;color:var(--teal-ink);white-space:nowrap;grid-row:1 / span 2;grid-column:3}
+@media (max-width:560px){
+  .pp-dl-chrome{grid-template-columns:auto minmax(0,1fr);padding:13px 14px}
+  .pp-dl-chrome-go{grid-row:auto;grid-column:2}
+}
 
 /* ============================================================
    One PrivacyPal (2026-11 rebrand): shared components

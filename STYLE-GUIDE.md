@@ -232,7 +232,7 @@ the same app).
 
 | Pack | Price | Who | Platforms |
 |---|---|---|---|
-| **Personal** (formerly Pro) | Free (no card, no trial clock, no expiry) | Any individual, included with every download | Mac and Windows |
+| **Personal** (formerly Pro) | Free (no card, no trial clock, no expiry) | Any individual, included with every download | Mac and Windows, and Chrome (the browser extension) |
 | **Family** | $9.99/month per household, up to 5 family members, 5-day free trial | Parents | Mac, Windows, iPhone, iPad, Android (phones protected today, installed by invitation) |
 | **Max** | $34/user/month for 1–9 users, volume pricing from 10 users (bands in `pricing.html`), paid from day one | Organizations, or provided under a company's or partner's license | Mac, Windows, the Linux headless agent, iPhone, iPad, Android (phones protected today, installed by invitation) |
 
@@ -335,6 +335,19 @@ headless agent CLI), iPhone and iPad, Android. The canonical page is `download.h
 iPhone, iPad and Android are protected today with the Family or Max pack and install by
 invitation (through Apple TestFlight and Google Play testing): there is no public App
 Store or Google Play listing yet, so no store badges and no store URLs anywhere.
+
+**The browser extension (2026-12-16).** PrivacyPal for Chrome is a path of its own beside
+the app, and every pack uses it: Personal protects ChatGPT, Claude, Gemini, Grok and
+Perplexity in Chrome; Max adds Microsoft Copilot, Codex and Claude Code on the web; the
+Family pack sets up a child's browser, for children 13 and over (a younger child uses the
+app). Desktop AI apps and coding tools are the app's. Three setups are supported, and
+`download.html` offers all three as path cards (`#start`): Chrome alone, the app alone, and
+both, which we recommend. The download modal shows the extension as its own row under the
+app's tiles ("Or start in Chrome"); it is never a sixth platform tile. Its link is
+`DOWNLOADS.chrome` (the Chrome Web Store listing; use `data-dl="chrome"`), the CTA is "Add
+to Chrome", and its icon is the line browser window (`ICONS.browser`), never a browser
+maker's logo. Claims follow the store listing; the extension runs in Google Chrome 116 or
+later.
 
 `DOWNLOADS` at the top of `assets/v3.js` is the only place build URLs live. On a release,
 update the version in its URLs and `version` (Linux has its own `linux.version`).

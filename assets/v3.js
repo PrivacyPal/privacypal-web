@@ -41,6 +41,16 @@
      Family download: the Family pack switches on inside the same app, so every
      page and every trigger (data-cta="family-download" and data-pack="family"
      included) gets the same builds below.
+
+     The browser extension (2026-12-16): PrivacyPal for Chrome, live on the
+     Chrome Web Store (item jejpbafongjgfknkpphahpfkcmaebbbn, 2.0.1). It is a
+     path of its own beside the app: start with it alone, or run it beside the
+     app (the setup we recommend). It runs on the same account and packs:
+     Personal protects ChatGPT, Claude, Gemini, Grok and Perplexity in Chrome,
+     Max adds Microsoft Copilot, Codex and Claude Code on the web, and the
+     Family pack sets up a child's browser (children 13 and over; younger
+     children use the app). Desktop AI apps and coding tools are the app's.
+     `chrome.url` is the store listing; it never changes with a release.
      ===================================================================== */
   var DOWNLOADS = {
     version: '2.0.19',
@@ -57,7 +67,8 @@
       arm64: 'https://privacypal-production-desktop-596719033801.s3.us-east-1.amazonaws.com/proxy/linux/cloud/privacypal-agent-2.0.19-linux-aarch64.tar.gz'
     },
     ios: { url: 'family/early-access.html' },
-    android: { url: 'family/early-access.html' }
+    android: { url: 'family/early-access.html' },
+    chrome: { url: 'https://chromewebstore.google.com/detail/privacypal/jejpbafongjgfknkpphahpfkcmaebbbn' }
   };
 
   /* Root prefix: pages in subdirectories (e.g. /family/) load this file as
@@ -155,6 +166,8 @@
     terminal: '<svg class="os-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.6"/><path d="m6.8 9.3 3.1 2.7-3.1 2.7M12.4 15.2h4.8"/></svg>',
     phone: '<svg class="os-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.2" y="2.5" width="11.6" height="19" rx="2.8"/><path d="M10.6 5.4h2.8M10.8 18.5h2.4"/></svg>',
     android: '<svg class="os-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 17.5a7.4 7.4 0 0 1 14.8 0z"/><path d="m8.2 10.9-1.7-2.6M15.8 10.9l1.7-2.6"/><circle cx="9.3" cy="14.4" r=".55" fill="currentColor"/><circle cx="14.7" cy="14.4" r=".55" fill="currentColor"/></svg>',
+    /* The browser extension: a browser window, never a browser maker's logo. */
+    browser: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.6"/><path d="M2.5 8.6h19"/><circle cx="5.7" cy="6.3" r=".5" fill="currentColor"/><circle cx="7.7" cy="6.3" r=".5" fill="currentColor"/><path d="M7 13.2h10M7 16.2h6"/></svg>',
     down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
@@ -204,6 +217,7 @@
       case 'linux-arm64-sha256': return DOWNLOADS.linux.arm64 + '.sha256';
       case 'ios':         return abs(DOWNLOADS.ios.url);
       case 'android':     return abs(DOWNLOADS.android.url);
+      case 'chrome':      return DOWNLOADS.chrome.url;
     }
     return '';
   }
@@ -643,13 +657,19 @@
         '<button class="pp-modal-close" type="button" data-modal-close aria-label="Close">&times;</button>' +
       '</div>' +
       '<div class="pp-modal-body">' +
-        '<p class="pp-dl-lede">Personal is free on Mac and Windows. Add the Family or Max pack any time: either one protects your iPhone, iPad and Android today, installed by invitation. Your company can also add Max to your account.</p>' +
+        '<p class="pp-dl-lede">Install the app for every AI app on your Mac or PC, or start in Chrome with the browser extension. Personal is free on both. Add the Family or Max pack any time: either one protects your iPhone, iPad and Android today, installed by invitation. Your company can also add Max to your account.</p>' +
         '<div class="pp-dl-packs">' +
           '<span class="pack-chip personal">Personal · free</span>' +
           '<span class="pack-chip family">Family · $9.99/mo</span>' +
           '<span class="pack-chip business">Max · $34/user/mo</span>' +
         '</div>' +
         '<div class="platform-grid list-sm">' + platformTiles() + '</div>' +
+        /* The extension: its own path, beside the app's tiles */
+        '<a class="pp-dl-chrome" data-dl="chrome" href="download.html#chrome" target="_blank" rel="noopener">' +
+          '<span class="pp-dl-chrome-ico">' + ICONS.browser + '</span>' +
+          '<span class="pp-dl-chrome-txt"><b>Or start in Chrome</b><small>The PrivacyPal browser extension. Free with Personal, and recommended beside the app.</small></span>' +
+          '<span class="pp-dl-chrome-go">Add to Chrome <span aria-hidden="true">→</span></span>' +
+        '</a>' +
         '<div class="pp-dl-trust">' +
           '<div class="pp-dl-trust-item"><span class="pp-dl-trust-ico">' + ICONS.shield + '</span>' +
             '<p><b>Signed and notarized.</b> Notarized by Apple, a trusted publisher on Windows.</p></div>' +
