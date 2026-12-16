@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PrivacyPal Partner Program · Partner and reseller brochure · PrivacyPal</title>
+<meta name="description" content="The PrivacyPal Partner Program for MSPs, MSSPs, technology advisors, carriers and distributors: resell the Max pack per seat at 25% to 45% margin, or refer it for a 10% fee."/>
+<!-- Print collateral source, not a site page: kept out of search and the sitemap. -->
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="icon" href="../../assets/favicon.ico" sizes="any"/>
+<link rel="icon" href="../../assets/brand/favicon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png"/>
+<meta name="theme-color" content="#01204E"/>
+<link href="../../assets/fonts/ibm-plex-mono-block.css" rel="stylesheet">
+<link rel="stylesheet" href="collateral.css"/>
+<!--
+  PARTNER BROCHURE · 8 US Letter pages
+  Source for brand/collateral/pdf/partner-brochure.pdf (and pdf/partner-brochure.png, the cover).
+  Rebuild: ~/.nvm/versions/node/v20.20.2/bin/node scripts/brand/build-collateral.js partner-brochure
+
+  Replaces the October 2026 Partner & Reseller Program brochure (pre-rebrand, built
+  outside this repo). Same program, current packaging and design.
+
+  Sources for every figure
+  1. Retail: assets/pricing.js MAX_TIERS (annual $30, $25, $21, $17; monthly $34, $29,
+     $26, $22 per seat per month by band). If pricing.js changes, recompute page 6.
+  2. Tiers, targets, cure period, commitment levels, registration and payment terms:
+     the September 2026 channel draft of the Master Partner & Reseller Agreement, as
+     recorded in the Brain's Partner Program note and on partners/program.html.
+  3. Market figures on page 2: as published on partners/program.html, with its sources.
+  4. Partner cost = retail x (1 - margin). Keep = retail x margin x 12. Scenarios:
+     seats x band rate x 12 x margin.
+  Copy rules: as in brochure.html (no em dashes, no retired pack names, allowed proof
+  only). Partner-only styles sit in the <style> block below; shared tokens and
+  components come from collateral.css.
+-->
+<style>
+/* Partner brochure only. Shared components: collateral.css. */
+.checks{display:grid;gap:4pt;font-size:8.3pt;line-height:1.35}
+.checks li{position:relative;padding-left:12pt}
+.checks li::before{
+  content:"";position:absolute;left:1pt;top:.38em;width:6pt;height:3.2pt;
+  border-left:1.3pt solid var(--sage);border-bottom:1.3pt solid var(--sage);transform:rotate(-45deg);
+}
+.on-dark .checks li{color:var(--on-navy)}
+.on-dark .checks li::before{border-color:var(--gold)}
+
+/* Product shot frame (a real screen, not a photo) */
+.shot{border-radius:var(--r-card);overflow:hidden;background:#1c1c1e;border:.75pt solid var(--line)}
+.shot{height:3.05in}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.caption{font-family:var(--mono);font-size:6.8pt;letter-spacing:.02em;color:var(--muted);margin-top:5pt}
+
+/* Market figures on navy */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.18in}
+.fig{border-left:.75pt solid rgba(255,255,255,.16);padding-left:.13in;display:flex;flex-direction:column}
+.fig:first-child{border-left:0;padding-left:0}
+.fig .n{font-size:22pt;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--gold);white-space:nowrap}
+.fig .l{margin-top:7pt;font-size:8.2pt;line-height:1.4;color:var(--on-navy)}
+.fig .src{margin-top:auto;padding-top:7pt;font-family:var(--mono);font-size:6.2pt;line-height:1.45;color:#8d9bb8}
+
+/* Tier schedule */
+.tier-table{width:100%;border-collapse:collapse}
+.tier-table th{font-family:var(--mono);font-size:6.6pt;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 6pt}
+.tier-table td{padding:9pt 0;border-top:.75pt solid var(--line);vertical-align:middle;font-size:9pt;color:var(--text)}
+.tier-table td.tier{font-size:12pt;font-weight:600;color:var(--ink);letter-spacing:-.01em;width:1.3in}
+.tier-table td.tier i{display:inline-block;width:6pt;height:6pt;border-radius:50%;margin-right:7pt;vertical-align:1pt;background:var(--c,var(--faint))}
+.tier-table td.earn{font-size:9pt;color:var(--ink);width:1.75in}
+.tier-table td.earn b{font-size:19pt;font-weight:500;letter-spacing:-.03em;margin-right:3pt}
+.tier-table td.target{width:1.25in;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Price book */
+.book{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.book th{font-family:var(--mono);font-size:6.4pt;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:0 0 6pt;line-height:1.35;vertical-align:bottom}
+.book th:first-child,.book td:first-child{text-align:left}
+.book td{padding:7pt 0;border-top:.75pt solid var(--line);text-align:right;color:var(--ink);font-size:10pt;font-weight:500;line-height:1.2}
+.book td small{display:block;font-size:7.3pt;font-weight:400;color:var(--muted);margin-top:2pt}
+.book td:first-child{font-size:9pt;font-weight:600}
+.book td:first-child small{font-weight:400}
+.book td.retail{color:var(--ink)}
+.book tr > *:nth-child(2){padding-right:.12in}
+
+/* Worked scenarios */
+.scen{background:var(--panel);border-radius:var(--r-card);padding:.16in .18in;display:flex;flex-direction:column;gap:5pt}
+.scen .h3{font-size:11.5pt}
+.scen .meta{font-size:7.8pt;line-height:1.4;color:var(--muted)}
+.scen dl{display:grid;grid-template-columns:1fr auto;gap:0;margin-top:4pt}
+.scen dt,.scen dd{padding:4pt 0;border-top:.75pt solid var(--line);font-size:8.6pt}
+.scen dd{text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.scen dt.top,.scen dd.top{font-size:9.4pt}
+
+/* Four steps */
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:.18in}
+
+/* Kit columns and rules */
+.kit .label{display:block;margin-bottom:7pt}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.12in .2in}
+.rules b{display:block;font-size:9pt;margin-bottom:2pt}
+.rules p{font-size:8pt;line-height:1.4}
+
+/* Buyer cards */
+.buyer b{display:block;font-size:9.4pt;margin-bottom:1pt}
+.buyer .label{display:block;margin-bottom:6pt}
+.buyer p{font-size:8.4pt;line-height:1.42;color:var(--ink)}
+
+/* Trigger strip */
+.triggers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.1in}
+.triggers div{border:.75pt solid var(--line);border-radius:9pt;padding:.11in .13in;font-size:8.6pt;line-height:1.3;color:var(--ink);font-weight:500;background:#fff}
+
+/* Back cover: the channel lead */
+.lead{display:grid;grid-template-columns:.95in 1fr;gap:.2in;align-items:center;margin-top:.3in;padding:.18in .2in;border-radius:var(--r-card);background:rgba(255,255,255,.06);border:.75pt solid rgba(255,255,255,.14)}
+.lead img{width:.95in;height:.95in;border-radius:50%;object-fit:cover}
+.lead b{font-size:12pt;color:#fff}
+.lead .role{font-family:var(--mono);font-size:7pt;letter-spacing:.04em;color:var(--gold);margin-top:3pt}
+.lead p{font-size:8.6pt;line-height:1.45;color:var(--on-navy);margin-top:6pt}
+</style>
+</head>
+<body>
+<div class="screen-bar"><b>PrivacyPal Partner Program · Brochure</b><span>US Letter · 8 pages · <a href="pdf/partner-brochure.pdf">Open the PDF</a></span></div>
+<main class="doc">
+
+<!-- =====================================================================
+     PAGE 1 · COVER
+     ===================================================================== -->
+<section class="sheet cover-page" aria-label="Cover">
+  <div class="photo cover-photo">
+    <img src="../../assets/hero-shot-telecommunications.png" alt="A managed services team at work in a network operations center" style="height:100%;object-position:50% 50%">
+    <div class="scrim"></div>
+    <div class="over on-dark">
+      <div class="cover-top">
+        <span class="label">Partner Program · North America · December 2026</span>
+        <span class="label">privacypal.ai</span>
+      </div>
+      <div class="cover-key">
+        <img class="logo" src="../../assets/brand/logo-white.svg" alt="PrivacyPal">
+        <h1 class="display">Your clients are<br>already using <span class="ul-gold">AI.</span></h1>
+        <p class="lede">Give them a safe way to say yes. Resell the Max pack per seat and keep 25% to 45%, or refer it for a 10% fee. The same technology that protects 140+ companies.</p>
+        <div class="chip-row">
+          <span class="chip business">Max pack · the partner SKU</span>
+          <span class="chip personal">PrivacyPal Cloud · sovereign</span>
+          <span class="chip family">Up to 45% margin</span>
+        </div>
+      </div>
+      <div class="cover-foot">
+        <div class="toc">
+          <span><b>02</b>Why now</span>
+          <span><b>03</b>What you sell</span>
+          <span><b>04</b>Your clients</span>
+          <span><b>05</b>How you earn</span>
+          <span><b>06</b>Price book</span>
+          <span><b>07</b>Getting started</span>
+        </div>
+        <span class="label">For MSPs, MSSPs, advisors, carriers and distributors</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PAGE 2 · WHY NOW
+     Market figures as published on partners/program.html.
+     ===================================================================== -->
+<section class="sheet" aria-label="Why now">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">Why now</span>
+  </header>
+
+  <div class="page-head">
+    <span class="eyebrow gold">Why now</span>
+    <h2 class="h2">Demand without a SKU.</h2>
+    <p class="lede">Clients are asking for an AI line item, and almost no partner has one. The incumbents now bundle AI discovery. Nobody gives the client a way to say yes.</p>
+  </div>
+
+  <div class="navy on-dark" style="padding:.26in .28in .24in;flex:none">
+    <div class="figs">
+      <div class="fig"><div class="n">48% / 13%</div><div class="l">of MSPs say AI is the top client need / earn meaningful revenue from it</div><div class="src">Kaseya 2026 State of the MSP</div></div>
+      <div class="fig"><div class="n">57%</div><div class="l">of MSPs expect AI among their biggest revenue gainers in the next 12 months, up from 37%</div><div class="src">MSP 501 Survey, Sep 2026</div></div>
+      <div class="fig"><div class="n">28% → 7%</div><div class="l">of organizations ban AI or limit data entry into it, 2025 to 2026. The ban is over.</div><div class="src">Cisco Data Privacy Benchmark 2026</div></div>
+      <div class="fig"><div class="n">65% / 61%</div><div class="l">had an AI-agent security incident last year / of those exposed sensitive data</div><div class="src">Cloud Security Alliance, Apr 2026</div></div>
+    </div>
+  </div>
+
+  <div style="margin-top:.3in;flex:none">
+    <div class="sec-head"><span class="label">The regulators wrote the pitch</span></div>
+    <div class="grid-3">
+      <div class="card"><span class="label">Banking · NYDFS</span><p class="small" style="margin-top:6pt">Financial firms should block queries that could expose nonpublic information to public AI.</p></div>
+      <div class="card"><span class="label">Brokerage · FINRA</span><p class="small" style="margin-top:6pt">The 2026 report asks for prompt and output logs, and controls on what agents touch.</p></div>
+      <div class="card"><span class="label">Legal · Federal court</span><p class="small" style="margin-top:6pt">In February a court ruled that documents created in a consumer AI tool are not privileged.</p></div>
+    </div>
+    <p class="small" style="margin-top:.12in;color:var(--muted)">Each of those is a control someone gets paid to run, per user.</p>
+  </div>
+
+  <div style="margin-top:.3in;flex:none">
+    <div class="sec-head"><span class="label">Who we're looking for</span></div>
+    <ul class="feats" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:.2in">
+      <li class="feat">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.3 3 7.7 7 9 4-1.3 7-4.7 7-9v-5z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span>
+        <div><b>Security practices</b><p>MSPs, MSSPs, vCISO and compliance firms with regulated clients.</p></div>
+      </li>
+      <li class="feat">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M6.5 6h11M6.5 18h11"/></svg></span>
+        <div><b>Mobility and carriers</b><p>Carriers, managed mobility and TEM providers with business lines.</p></div>
+      </li>
+      <li class="feat">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></span>
+        <div><b>Advisors and distribution</b><p>Technology advisors, TSDs, distributors and marketplaces.</p></div>
+      </li>
+    </ul>
+  </div>
+
+  <div style="margin-top:.3in;flex:none">
+    <div class="sec-head"><span class="label">Where it attaches to what you already sell</span></div>
+    <div class="grid-4">
+      <div><b>Security practice</b><p class="small" style="margin-top:3pt">Next to EDR, email security and awareness training, as AI data protection.</p></div>
+      <div><b>Mobility line</b><p class="small" style="margin-top:3pt">Per line, next to MDM and mobile threat defense.</p></div>
+      <div><b>Supplier list</b><p class="small" style="margin-top:3pt">A security supplier with a managed-delivery option and residuals.</p></div>
+      <div><b>Line card</b><p class="small" style="margin-top:3pt">An AI-security ISV with multi-tenancy, APIs and monthly billing.</p></div>
+    </div>
+  </div>
+
+  <div class="card gold" style="margin-top:auto;flex:none">
+    <p class="small"><b>Sell to regulated clients and not on this list?</b> Apply anyway. We'd rather hear from you.</p>
+  </div>
+
+  <footer class="folio" style="margin-top:.3in"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">02</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 3 · WHAT YOU SELL
+     Max and Cloud are the catalog. Personal and Family sit outside it.
+     ===================================================================== -->
+<section class="sheet" aria-label="What you sell">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">What you sell</span>
+  </header>
+
+  <div class="page-head" style="margin-bottom:.2in">
+    <span class="eyebrow">What you sell</span>
+    <h2 class="h2">One platform. Two ways to deploy it.</h2>
+    <p class="lede">One agent on the device swaps names, account numbers, patient identifiers, source code and IP for Privacy Twins before the prompt leaves. The AI answers normally, and the real data never reaches the AI provider.</p>
+  </div>
+
+  <div style="flex:none">
+    <div class="shot"><img src="../../assets/privacypal-desktop-claude-example-trim.png" alt="PrivacyPal protecting a live Claude chat: the real values on the right, the twins the AI received in the chat"></div>
+    <p class="caption">Shipping product: protection running inside a live Claude chat, with the protection panel open.</p>
+  </div>
+
+  <div class="grid-2" style="margin-top:.22in;flex:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch">
+    <div class="price-card business">
+      <span class="label">The Max pack · the partner SKU</span>
+      <div class="amount"><span class="big" style="font-size:24pt">$30 to $17</span><small>per seat per month, billed annually</small></div>
+      <ul class="checks">
+        <li>Mac and Windows, zero-touch through Intune or Jamf</li>
+        <li>iPhone, iPad and Android, install by invitation</li>
+        <li>Linux headless agent for command-line AI agents</li>
+        <li>SSO: Okta, Microsoft Entra ID, Google Workspace</li>
+        <li>ChatGPT, Claude, Gemini, Copilot, Grok, Perplexity</li>
+        <li>Agents: Claude Code, Codex, Copilot agents, Private MCP</li>
+        <li>Policies, shadow-AI discovery, on-device DSPM</li>
+        <li>Per-user AI usage and spend, a second buyer in the CFO</li>
+        <li>A multi-tenant console for every client you manage</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:.14in;grid-template-rows:auto 1fr">
+      <div class="price-card">
+        <span class="label">PrivacyPal Cloud · sovereign</span>
+        <div class="amount"><span class="big" style="font-size:18pt">Custom annual</span></div>
+        <ul class="checks">
+          <li>In the client's VPC, on-prem or air-gapped</li>
+          <li>One base_url change, no code changes</li>
+          <li>Co-sold, priced per deployment, your margin applies</li>
+        </ul>
+      </div>
+      <div class="card white" style="display:grid;gap:8pt;align-content:start">
+        <span class="label">Outside the catalog</span>
+        <div><span class="chip personal">Personal · Free</span><p class="small" style="margin-top:5pt">Your demo, free for any individual. The second user on the domain is a Max sale.</p></div>
+        <div><span class="chip family">Family · $9.99/mo</span><p class="small" style="margin-top:5pt">Banks, carriers and device makers bundle it under a co-branded agreement. The packs stack with a company seat.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="folio" style="margin-top:auto"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">03</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 4 · YOUR CLIENTS
+     ===================================================================== -->
+<section class="sheet" aria-label="Your clients">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">Your clients</span>
+  </header>
+
+  <div class="photo fade band-photo" style="--photo-w:58%;height:3.2in;--over-w:3.9in">
+    <img src="../../assets/hero-shot-banking.png" alt="Analysts at work on a trading floor" style="object-position:50% 62%">
+    <div class="scrim"></div>
+    <div class="over on-dark">
+      <span class="chip business" style="align-self:flex-start">The ideal client</span>
+      <div>
+        <span class="eyebrow gold">Your clients</span>
+        <h2 class="h2">Regulated firms of 20 to 2,000 people.</h2>
+        <p class="lede">Banking, healthcare, law, accounting, insurance and technology firms with IP to protect. Their staff already use AI.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:.26in;flex:none">
+    <div class="sec-head"><span class="label">The trigger is usually one of four</span></div>
+    <div class="triggers">
+      <div>A Copilot or ChatGPT rollout</div>
+      <div>A cyber-insurance renewal with AI questions</div>
+      <div>An exam or audit finding</div>
+      <div>A BYOD policy written before AI</div>
+    </div>
+  </div>
+
+  <div style="margin-top:.26in;flex:none">
+    <div class="sec-head"><span class="label">Who buys, and the line that opens the door</span></div>
+    <div class="grid-2" style="gap:.14in .2in">
+      <div class="card buyer"><span class="label">CISO · IT lead</span><p>"Your people are already using AI. Want to see what left the building last month, then make it stop without blocking them?"</p></div>
+      <div class="card buyer"><span class="label">CFO · COO</span><p>"You pay for Copilot and ChatGPT seats and can't see who uses what. We show usage per user and protect the data in the same agent."</p></div>
+      <div class="card buyer"><span class="label">Compliance · General Counsel</span><p>"Documents your team puts into a consumer AI tool aren't privileged. Here's how they keep using it without that exposure."</p></div>
+      <div class="card buyer"><span class="label">Practice · operations leader</span><p>"Your staff want the productivity. We can give them a yes instead of a policy they ignore."</p></div>
+    </div>
+  </div>
+
+
+  <div class="navy band on-dark" style="margin-top:auto">
+    <img class="guide" src="../../assets/brand/penguin-guide-dark.svg" alt="">
+    <div>
+      <p class="proof">The same technology that protects <span class="text-gold">140+ companies</span>.</p>
+      <div class="facts"><span>Patent-pending Privacy Twins</span><span>NVIDIA Inception member</span><span>Tens of millions of data elements protected</span></div>
+    </div>
+    <div class="go">
+      <a class="url" href="https://privacypal.ai/partners/program">privacypal.ai/partners/program</a>
+      <span class="sub">partners@privacypal.ai</span>
+    </div>
+  </div>
+
+  <footer class="folio" style="margin-top:.3in"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">04</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 5 · HOW YOU EARN
+     Tier schedule: September 2026 channel MPRA draft (Brain: Partner Program).
+     ===================================================================== -->
+<section class="sheet" aria-label="How you earn">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">How you earn</span>
+  </header>
+
+  <div class="page-head">
+    <span class="eyebrow gold">How you earn</span>
+    <h2 class="h2">Four tiers. Real margin.</h2>
+    <p class="lede">Buy at retail minus your margin, sell at retail and own the customer. Non-exclusive, with no territory lock-in.</p>
+  </div>
+
+  <table class="tier-table" style="flex:none">
+    <thead><tr><th>Tier</th><th>You earn</th><th>Annual target</th><th>Certification</th></tr></thead>
+    <tbody>
+      <tr><td class="tier"><i style="--c:var(--faint)"></i>Referral</td><td class="earn"><b>10%</b>referral fee</td><td class="target">None</td><td>Basic onboarding</td></tr>
+      <tr><td class="tier"><i style="--c:var(--teal)"></i>Silver</td><td class="earn"><b>25%</b>margin</td><td class="target">None</td><td>Sales enablement training</td></tr>
+      <tr><td class="tier"><i style="--c:var(--ink-lift)"></i>Gold</td><td class="earn"><b>35%</b>margin</td><td class="target">$75,000</td><td>Full technical certification</td></tr>
+      <tr><td class="tier"><i style="--c:var(--gold)"></i>Platinum</td><td class="earn"><b>45%</b>margin</td><td class="target">$250,000</td><td>VAR status, technical certification and a joint business plan</td></tr>
+    </tbody>
+  </table>
+  <p class="small" style="margin-top:.1in;color:var(--muted);flex:none">Targets are reviewed annually, with written notice and a 90-day cure period before any tier moves.</p>
+
+  <div class="card gold" style="margin-top:.2in;flex:none;display:grid;grid-template-columns:1.7in 1fr;gap:.2in;align-items:center">
+    <b style="font-size:11pt">Commit higher, unlock more.</b>
+    <p class="small">Annual commitments of $100,000, $500,000 or $1,000,000 carry additional benefits beyond the tier schedule, with a ramp, written into your Agreement.</p>
+  </div>
+
+  <div style="margin-top:.3in;flex:none">
+    <div class="sec-head"><span class="label">Three revenue streams</span></div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01 · Subscription</span>
+        <b>Seats at partner margin</b>
+        <p>Renews annually. A client that grows adds seats at the same margin.</p>
+      </div>
+      <div class="step filter">
+        <span class="n">02 · Professional services</span>
+        <b>The rollout is yours</b>
+        <p>Policy design, MDM deployment and the 30-day rollout.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 · Managed services</span>
+        <b>A monthly line on your invoice</b>
+        <p>Policy by user group, quarterly reporting and review, AI spend attribution.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="navy on-dark" style="margin-top:auto;padding:.22in .26in;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 2.2in;gap:.3in;align-items:center">
+    <div>
+      <span class="eyebrow gold">Targeted population, not fleet</span>
+      <p style="margin-top:7pt;font-size:9pt;line-height:1.5">Most clients start with the 15% to 20% of staff who handle regulated data. A 500-person bank buys 75 to 100 seats, which is why it closes in weeks rather than quarters.</p>
+    </div>
+    <div class="stat" style="border-left:.75pt solid rgba(255,255,255,.16);padding-left:.18in">
+      <div class="n" style="height:auto">$300K</div>
+      <div class="l">ARR at list from 20 clients of 50 seats each, before services. An illustration, not a forecast.</div>
+    </div>
+  </div>
+
+  <footer class="folio" style="margin-top:.3in"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">05</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 6 · PRICE BOOK
+     Retail from assets/pricing.js. Cost = retail x (1 - margin); keep = retail x margin x 12.
+     ===================================================================== -->
+<section class="sheet" aria-label="Price book">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">Price book</span>
+  </header>
+
+  <div class="page-head" style="margin-bottom:.2in">
+    <span class="eyebrow">Price book</span>
+    <h2 class="h2">Your cost per Max seat.</h2>
+    <p class="lede">Per seat per month, billed annually. The whole order prices at one band, and a client that grows reprices down at renewal.</p>
+  </div>
+
+  <table class="book" style="flex:none">
+    <thead>
+      <tr><th>Seats</th><th>Retail</th><th>Referral fee<br>10%</th><th>Silver cost<br>25% off</th><th>Gold cost<br>35% off</th><th>Platinum cost<br>45% off</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1–9<small>Teams and pilots</small></td><td>$30</td><td>$3.00<small>earn $36/yr</small></td><td>$22.50<small>keep $90/yr</small></td><td>$19.50<small>keep $126/yr</small></td><td>$16.50<small>keep $162/yr</small></td></tr>
+      <tr><td>10–99<small>Departments, growing firms</small></td><td>$25</td><td>$2.50<small>earn $30/yr</small></td><td>$18.75<small>keep $75/yr</small></td><td>$16.25<small>keep $105/yr</small></td><td>$13.75<small>keep $135/yr</small></td></tr>
+      <tr><td>100–999<small>Company-wide</small></td><td>$21</td><td>$2.10<small>earn $25.20/yr</small></td><td>$15.75<small>keep $63/yr</small></td><td>$13.65<small>keep $88.20/yr</small></td><td>$11.55<small>keep $113.40/yr</small></td></tr>
+      <tr><td>1,000+<small>Every employee</small></td><td>$17</td><td>$1.70<small>earn $20.40/yr</small></td><td>$12.75<small>keep $51/yr</small></td><td>$11.05<small>keep $71.40/yr</small></td><td>$9.35<small>keep $91.80/yr</small></td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3" style="margin-top:.16in;flex:none">
+    <div><span class="label">Month-to-month</span><p class="small" style="margin-top:4pt">$34, $29, $26 and $22 by band, same margins. Lead with annual: 12% to 23% cheaper for the client.</p></div>
+    <div><span class="label">Past 5,000 seats</span><p class="small" style="margin-top:4pt">Register it. It is priced with sales, and your margin applies.</p></div>
+    <div><span class="label">PrivacyPal Cloud</span><p class="small" style="margin-top:4pt">A custom annual contract. Register the opportunity, we price it with you, and your margin applies.</p></div>
+  </div>
+
+  <div style="margin-top:.3in;flex:none">
+    <div class="sec-head"><span class="label">What a deal pays you per year, by tier</span></div>
+    <div class="grid-3">
+      <div class="scen">
+        <span class="label">A firm's regulated team</span>
+        <span class="h3">50 seats</span>
+        <span class="meta">10–99 band at $25 · retail $15,000 a year</span>
+        <dl>
+          <dt>Referral</dt><dd>$1,500</dd>
+          <dt>Silver</dt><dd>$3,750</dd>
+          <dt>Gold</dt><dd>$5,250</dd>
+          <dt class="top">Platinum</dt><dd class="top">$6,750</dd>
+        </dl>
+      </div>
+      <div class="scen">
+        <span class="label">A mid-market company</span>
+        <span class="h3">500 seats</span>
+        <span class="meta">100–999 band at $21 · retail $126,000 a year</span>
+        <dl>
+          <dt>Referral</dt><dd>$12,600</dd>
+          <dt>Silver</dt><dd>$31,500</dd>
+          <dt>Gold</dt><dd>$44,100</dd>
+          <dt class="top">Platinum</dt><dd class="top">$56,700</dd>
+        </dl>
+      </div>
+      <div class="scen">
+        <span class="label">An enterprise fleet</span>
+        <span class="h3">1,200 seats</span>
+        <span class="meta">1,000+ band at $17 · retail $244,800 a year</span>
+        <dl>
+          <dt>Referral</dt><dd>$24,480</dd>
+          <dt>Silver</dt><dd>$61,200</dd>
+          <dt>Gold</dt><dd>$85,680</dd>
+          <dt class="top">Platinum</dt><dd class="top">$110,160</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <p class="fine" style="margin-top:auto">Retail as published at privacypal.ai/pricing, December 2026. Partner costs rounded to the cent. Scenarios are seats x band rate x 12 x your margin, on the annual book: illustrations, not a forecast. Margins, targets, commitment levels, certification, deal registration and payment terms per the Master Partner &amp; Reseller Agreement, which governs.</p>
+  <footer class="folio" style="margin-top:.14in"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">06</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 7 · GETTING STARTED
+     ===================================================================== -->
+<section class="sheet" aria-label="Getting started">
+  <header class="run">
+    <img class="logo" src="../../assets/brand/logo.svg" alt="PrivacyPal">
+    <span class="label">Getting started</span>
+  </header>
+
+  <div class="page-head">
+    <span class="eyebrow gold">The 30-day partner pilot</span>
+    <h2 class="h2">Protect your own team first. Then sell it.</h2>
+  </div>
+
+  <div class="steps four" style="flex:none">
+    <div class="step">
+      <span class="n">01 · Tonight</span>
+      <b>One laptop</b>
+      <p>A technician downloads PrivacyPal free and watches what it substitutes in their own AI chats. Ten minutes.</p>
+    </div>
+    <div class="step">
+      <span class="n">02 · Week 1</span>
+      <b>Max on your domain</b>
+      <p>A PrivacyPal engineer walks your team through the console. NFR seats go on your staff's machines through Intune or Jamf.</p>
+    </div>
+    <div class="step filter">
+      <span class="n">03 · Weeks 2 to 4</span>
+      <b>Your first client</b>
+      <p>Set policy, pull the audit report, bring one client to a demo. Their regulated team starts on Max at the band price.</p>
+    </div>
+    <div class="step">
+      <span class="n">04 · Day 30</span>
+      <b>Sign, register, go</b>
+      <p>Agreement signed, first opportunities registered, enablement kit in hand.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:.32in;flex:none">
+    <div class="sec-head"><span class="label">What every partner gets</span></div>
+    <div class="grid-3 kit">
+      <div class="card">
+        <span class="label">Sell</span>
+        <ul class="checks">
+          <li>An onboarding session for your sellers</li>
+          <li>Sales playbooks: discovery, objections, demo</li>
+          <li>90 days of messaging, ready to send</li>
+          <li>LinkedIn posts for your page and sellers</li>
+          <li>A client deck for each vertical</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">Deploy</span>
+        <ul class="checks">
+          <li>NFR seats for demos, training and support</li>
+          <li>Intune and Jamf profiles</li>
+          <li>Apple Business Manager Custom Apps</li>
+          <li>An engineer or AE on your first calls</li>
+          <li>A security packet for client reviews</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="label">Renew</span>
+        <ul class="checks">
+          <li>A portal scoped to your book</li>
+          <li>One console for every client</li>
+          <li>A quarterly review template</li>
+          <li>MDF and SPIFs under the program guidelines</li>
+          <li>Trademark and brand license</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:.32in;flex:none">
+    <div class="sec-head"><span class="label">Rules of engagement</span></div>
+    <div class="rules">
+      <div><b>Registration</b><p>Register through the portal. An approved deal carries 90 days of margin protection, extendable in writing.</p></div>
+      <div><b>Decisions</b><p>Registration decisions within two business days. No answer means approved.</p></div>
+      <div><b>Terms</b><p>Close at retail and remit retail minus your margin within 30 days.</p></div>
+      <div><b>Named accounts</b><p>Submit your list at onboarding. Those accounts are yours regardless of registration.</p></div>
+      <div><b>Collisions</b><p>A direct deal that collides with a registered partner becomes partner-led.</p></div>
+      <div><b>Customer ownership</b><p>You own the services, your invoice and the renewal. We don't call your client without you.</p></div>
+    </div>
+  </div>
+
+  <div style="margin-top:.32in;flex:none">
+    <div class="sec-head"><span class="label">When a client pushes back</span></div>
+    <div class="grid-3">
+      <div class="card"><b style="display:block;font-size:9.6pt;margin-bottom:4pt">"Purview does this."</b><p class="small">Purview inspects and blocks inside the Microsoft estate. PrivacyPal substitutes, so the AI still works, and it covers the AI tools outside Microsoft too. Run them together.</p></div>
+      <div class="card"><b style="display:block;font-size:9.6pt;margin-bottom:4pt">"We blocked AI."</b><p class="small">Then it moved to personal accounts and phones. The first audit report will show it.</p></div>
+      <div class="card"><b style="display:block;font-size:9.6pt;margin-bottom:4pt">"We're too small."</b><p class="small">Start with ten seats for the people who touch client data. That is the point of a targeted population.</p></div>
+    </div>
+  </div>
+
+  <footer class="folio" style="margin-top:auto"><span class="label"><b>PrivacyPal</b> · Partner Program</span><span class="label">07</span></footer>
+</section>
+
+<!-- =====================================================================
+     PAGE 8 · BACK COVER
+     The address matches brochure.html and the site footer.
+     ===================================================================== -->
+<section class="sheet back-page" aria-label="Back cover">
+  <div class="navy back-panel on-dark" style="border-radius:18pt">
+    <img class="logo" src="../../assets/brand/logo-white.svg" alt="PrivacyPal">
+
+    <div class="back-hero" style="grid-template-columns:2.1in 1fr">
+      <div class="guide-wrap"><img class="guide" src="../../assets/brand/penguin-guide-dark.svg" alt="" style="width:1.8in"></div>
+      <div>
+        <h2 class="display" style="font-size:38pt">Start with a conversation.</h2>
+        <p class="lede">Thirty minutes on your clients, your lanes and where the SKU attaches. Then a pilot on your own team.</p>
+        <div class="cta">
+          <a class="cta-pill" href="https://calendly.com/chat-sj/strategic_conversation">Book 30 minutes</a>
+          <a class="url" href="https://privacypal.ai/partners/program">privacypal.ai/partners/program</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lead">
+      <img src="../../partners/scott-jonasz.jpg" alt="Scott Jonasz">
+      <div>
+        <b>Scott Jonasz</b>
+        <div class="role">VP Channel, North America · PrivacyPal</div>
+        <p>Built $1B+ in partner revenue at Ingram Micro across 20,000 partners, and scaled Insight's telecom and mobility practice from $5M to $80M.</p>
+      </div>
+    </div>
+
+    <div class="back-grid">
+      <div><span class="label">Partners</span><a href="mailto:partners@privacypal.ai">partners@privacypal.ai</a></div>
+      <div><span class="label">The program</span><p>privacypal.ai/partners/program</p></div>
+      <div><span class="label">Sales</span><a href="mailto:sales@privacypal.ai">sales@privacypal.ai</a></div>
+      <div><span class="label">Live demos</span><p>privacypal.ai/webinars<br><span>Tue and Thu</span></p></div>
+    </div>
+
+    <div class="back-meta">
+      <address>
+        <svg class="i" viewBox="0 0 24 24"><path d="M19.5 10.4c0 5.6-7.5 11.1-7.5 11.1s-7.5-5.5-7.5-11.1a7.5 7.5 0 0 1 15 0z"/><circle cx="12" cy="10.4" r="2.6"/></svg>
+        <span><b>PrivacyPal</b><br>1601 Belvedere Rd, Suite E-300<br>West Palm Beach, FL 33406<br>United States</span>
+      </address>
+      <p class="fine">© 2026 PrivacyPal. The Master Partner &amp; Reseller Agreement governs every program term. Privacy Twins is patent-pending. Product names are trademarks of their respective owners. Penguin emoji: Twemoji, &copy;&nbsp;Twitter, Inc. and other contributors, CC&nbsp;BY&nbsp;4.0.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+/* Screen preview only: scale each Letter sheet to narrow screens. Print and the PDF ignore it. */
+(function(){function fit(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty('--fit',Math.min(1,(w-32)/816).toFixed(4));}fit();addEventListener('resize',fit);})();
+</script>
+</body>
+</html>
