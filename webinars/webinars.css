@@ -1,23 +1,10 @@
-/* PrivacyPal Webinars: the live demo hub (index.html), the two series pages
-   (business/, family/), the live room (watch.html) and the cancel page.
+/* PrivacyPal Webinars: PrivacyPal Live (the list and the event page, under
+   live/), the live room (watch.html), and the cancel and confirm pages.
    Loads after assets/v3.css and uses only its tokens. Data comes from the
-   n8n webhooks via webinars.js; see webinars/README.md.
-   One brand: both series use the corporate system. body.wb-family only adds
-   a warmer hero wash and Penguin Gold accents (the Family pack colour);
-   buttons and the selected date stay Signal Teal, as on every light page. */
+   n8n webhooks via webinars.js; see webinars/README.md. */
 
 [hidden]{display:none !important}
 
-.wb-hero{padding:72px 0 56px;position:relative;overflow:hidden}
-.wb-hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(60% 70% at 85% 10%, rgba(246,220,172,.45), transparent 70%),
-             radial-gradient(50% 60% at 5% 90%, rgba(2,131,145,.07), transparent 70%);
-}
-.wb-hero > .container{position:relative}
-.wb-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
-.wb-hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);max-width:18ch;margin-top:18px}
-.wb-hero .lede{margin-top:20px}
 .wb-badge{
   display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:.75rem;
   padding:5px 10px;border-radius:999px;background:#fff;color:var(--ink);border:1px solid var(--line);
@@ -26,15 +13,6 @@
 .wb-badge.live{background:#fdecec;color:#b3313a;border-color:#f6caca}
 .wb-badge.live::before{background:#d54751;animation:wbPulse 1.4s infinite}
 @keyframes wbPulse{0%,100%{opacity:1}50%{opacity:.25}}
-.wb-sched{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--ink);font-size:.98rem}
-.wb-sched > span{display:inline-flex;align-items:center;gap:8px}
-.wb-sched svg{width:18px;height:18px;color:var(--teal);flex:none}
-.wb-hosts{margin-top:22px;display:flex;flex-direction:column;gap:4px}
-.wb-hosts .lbl{font-family:var(--font-mono);font-size:.75rem;color:var(--muted)}
-.wb-hosts div{color:var(--ink);font-size:.98rem}
-.wb-alt{margin-top:26px;font-size:.95rem;color:var(--muted)}
-.wb-alt a{color:var(--teal-ink);font-weight:500}
-.wb-jump{display:none;margin-top:26px}
 
 /* registration card */
 .wb-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;box-shadow:var(--shadow-pop)}
@@ -43,18 +21,6 @@
 .wb-card .form{gap:14px}
 .wb-card .form textarea{min-height:76px}
 .wb-step{font-family:var(--font-mono);font-size:.75rem;color:var(--muted);margin:4px 0 8px}
-.wb-sessions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.wb-chip{
-  text-align:left;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;
-  font-family:var(--font-primary);color:var(--ink);transition:border-color .15s,background .15s;position:relative;
-}
-.wb-chip b{display:block;font-weight:500;font-size:.95rem}
-.wb-chip small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
-.wb-chip:hover{border-color:var(--teal)}
-.wb-chip.on{border-color:var(--teal);background:rgba(2,131,145,.06);box-shadow:inset 0 0 0 1px var(--teal)}
-.wb-chip[disabled]{opacity:.5;cursor:not-allowed}
-.wb-chip .tag{position:absolute;top:8px;right:10px;font-family:var(--font-mono);font-size:.65rem;color:#b3313a}
-.wb-none{background:var(--panel);border-radius:var(--r-md);padding:14px;color:var(--muted);font-size:.92rem}
 .wb-check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--text);line-height:1.45}
 .wb-check input{width:18px !important;height:18px;margin-top:2px;flex:none;accent-color:var(--teal)}
 .wb-fine{font-size:.8rem;color:var(--muted);line-height:1.5}
@@ -64,25 +30,11 @@
 .wb-error.on{display:block}
 .wb-card .btn[disabled]{opacity:.6;cursor:wait}
 .wb-linkbtn{background:none;border:0;padding:0;color:var(--teal-ink);font-size:.85rem;text-decoration:underline}
-#wb-root.loading .wb-sessions{visibility:hidden}
 
 .wb-done .tick{width:44px;height:44px;border-radius:50%;background:rgba(77,163,148,.15);color:var(--ok);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .wb-done .tick svg{width:22px;height:22px}
 .wb-done p{color:var(--text);font-size:.98rem;line-height:1.55;margin-bottom:14px}
 .wb-cal{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
-
-/* hub doors */
-.wb-doors{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.wb-door{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-card);transition:border-color .15s,transform .15s}
-.wb-door:hover{border-color:var(--teal);transform:translateY(-2px)}
-.wb-door .ph{aspect-ratio:16/8;background:var(--panel) center/cover no-repeat}
-.wb-door .bd{padding:28px;display:flex;flex-direction:column;gap:12px;flex:1}
-.wb-door-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.wb-packs{display:inline-flex;gap:6px;flex-wrap:wrap}
-.wb-door h2{font-size:1.7rem}
-.wb-door p{color:var(--muted);line-height:1.55}
-.wb-door .when{font-family:var(--font-mono);font-size:.8rem;color:var(--ink);background:var(--panel);border-radius:8px;padding:8px 10px;align-self:flex-start}
-.wb-door .btn{align-self:flex-start;margin-top:auto}
 
 .wb-faq{max-width:780px}
 .wb-faq details{border-top:1px solid var(--line);padding:18px 0}
@@ -101,14 +53,6 @@
 .wb-empty .btn-row{justify-content:center;margin-top:28px}
 .wb-skel{background:linear-gradient(90deg,var(--panel),#fbfaf6,var(--panel));background-size:200% 100%;animation:wbSkel 1.4s infinite;border-radius:10px}
 @keyframes wbSkel{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-/* ---------- Family series accents ---------- */
-.wb-family .wb-hero::before{
-  background:radial-gradient(60% 70% at 85% 10%, rgba(255,244,224,.95), transparent 70%),
-             radial-gradient(55% 60% at 5% 90%, rgba(246,220,172,.35), transparent 70%);
-}
-.ico.wb-gold{background:var(--gold-tint);border-color:var(--gold-soft);color:var(--gold-ink)}
-.wb-photo{border-radius:var(--r-lg);overflow:hidden;margin-top:30px;aspect-ratio:16/9;background:var(--panel) center/cover no-repeat;border:1px solid var(--line)}
 
 /* ---------- live room ---------- */
 .wr{padding:36px 0 72px}
@@ -150,18 +94,11 @@
   .wr-chat{display:none}
 }
 @media (max-width:900px){
-  .wb-grid{grid-template-columns:1fr;gap:36px}
-  .wb-doors{grid-template-columns:1fr}
   .wr-cta{grid-template-columns:1fr}
   .wr-cta .btn-row{justify-content:flex-start}
-  .wb-jump{display:inline-flex}
-  .wb-photo{display:none}
-  #wb-register{scroll-margin-top:84px}
 }
 @media (max-width:620px){
-  .wb-hero{padding:40px 0 36px}
   .wb-card{padding:22px}
-  .wb-sessions{grid-template-columns:1fr 1fr}
 }
 
 /* "check your inbox" after a form sign-up, and the confirm page (verify.html) */
@@ -353,7 +290,7 @@
 
 /* =====================================================================
    The live room for an event: a theater stage (watch.html, body.wr-theater).
-   The standing series keep the light room above.
+   A registration for the retired live demo series keeps the light room above.
    ===================================================================== */
 .wr-theater main.wr{background:radial-gradient(60% 50% at 50% 0%,rgba(2,131,145,.22),transparent 70%),var(--ink);color:#fff;padding:32px 0 64px}
 .wr-theater .wr-head h1{color:#fff}
@@ -394,8 +331,7 @@
    the list and the event page; html[data-live="event"] (set for ?e= and
    ?preview=, and on every generated live/<id>.html) shows the event,
    otherwise the list. The next event is featured and lifted onto the
-   emperor penguin hero, the rest follow as an agenda, then the recordings
-   and the two weekly demos (the hub's doors).
+   emperor penguin hero, the rest follow as an agenda, then the recordings.
    ===================================================================== */
 html:not([data-live="event"]) #ev-root{display:none}
 html[data-live="event"] #lv-root{display:none}
@@ -497,8 +433,8 @@ a.lv-rec:hover .lv-play{background:var(--teal)}
 .lv-empty h2{font-size:clamp(1.5rem,2.4vw,2rem);max-width:22ch;margin:0 auto}
 .lv-empty p{color:var(--text);max-width:54ch;margin:12px auto 0;line-height:1.6}
 .lv-empty .btn-row{justify-content:center;margin-top:24px}
-.lv-weekly{padding-top:88px}
-.lv-weekly .wb-door h2{font-size:1.55rem}
+/* the closing banner, after the list */
+.lv-end{padding-top:88px}
 
 @media (max-width:1080px){
   .lv-row{grid-template-columns:64px minmax(0,1fr) 190px;gap:20px}
@@ -519,7 +455,7 @@ a.lv-rec:hover .lv-play{background:var(--teal)}
   .lv-row-side{grid-column:2;align-self:auto}
   .lv-row-side .link-arrow{align-self:flex-start}
   .lv-recs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lv-weekly{padding-top:64px}
+  .lv-end{padding-top:64px}
 }
 @media (max-width:620px){
   .lv-filter{display:flex;border-radius:16px}

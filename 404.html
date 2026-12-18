@@ -13,6 +13,16 @@
   document.documentElement.style.visibility = 'hidden';
   location.replace('/live/?e=' + m[1].toLowerCase() + (location.search ? '&' + location.search.slice(1) : '') + location.hash);
 })();
+/* The twice-weekly live demos (/webinars/, /webinars/business/, /webinars/family/) were
+   retired on 2026-12-18. Their links, from old emails, posts and ads, go to PrivacyPal Live
+   and keep their utm_ tags; the session (?s=) and rebook (?r=) values are dropped. The
+   pages answer 404, so search engines drop them. watch, cancel and verify stay. */
+(function () {
+  if (!/^\/webinars(\/(business|family))?(\/(index\.html)?)?$/.test(location.pathname)) return;
+  var utm = location.search.slice(1).split('&').filter(function (p) { return /^utm_[a-z_]+=/.test(p); }).join('&');
+  document.documentElement.style.visibility = 'hidden';
+  location.replace('/live/' + (utm ? '?' + utm : ''));
+})();
 </script>
 <title>Page not found · PrivacyPal</title>
 <meta name="description" content="This page has moved. Download PrivacyPal, see pricing, or explore PrivacyPal for families and for business from here." />

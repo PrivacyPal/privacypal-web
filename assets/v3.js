@@ -142,8 +142,8 @@
   var BUSINESS_PORTAL = 'https://portal.privacypal.ai';
   var DOCS_URL = 'https://privacypal.ai/documentation/sdk/';
 
-  /* True on /family/* and on /webinars/family/ (the path contains /family/).
-     Drives the announce bar. family/founding/ does not load this file. */
+  /* True on /family/* (the path contains /family/). Drives the announce bar.
+     family/founding/ does not load this file. */
   var IS_FAMILY = /(^|\/)family\//.test(location.pathname);
 
   /* Social profiles: update these when handles are confirmed. */
@@ -352,7 +352,8 @@
             '<div class="nav-group">' +
               '<h6>One app, three packs</h6>' +
               '<a href="privacypal-pro.html"><b><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></b><small>Protection for you across the AI chat apps</small></a>' +
-              '<a href="family/index.html"><b><i class="pk family"></i>Family pack</b><small>Guardrails for your kids&rsquo; AI and Roblox</small></a>' +
+              '<a href="family/index.html"><b><i class="pk family"></i>Family pack</b><small>Guardrails for the AI your kids use</small></a>' +
+              '<a href="family/roblox.html"><b><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></b><small>In the Family pack: chat, friends, voice and spending</small></a>' +
               '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack</b><small>Privacy and governance for every AI at work</small></a>' +
               '<a href="pricing.html"><b>Compare packs</b><small>Personal, Family and Max side by side</small></a>' +
             '</div>' +
@@ -421,7 +422,6 @@
               '<a href="news.html"><b>Newsroom</b><small>News, press and happenings</small></a>' +
               '<a href="events.html"><b>Events</b><small>Where to find us next</small></a>' +
               '<a href="live/"><b>PrivacyPal Live</b><small>Webinars and events, free to join</small></a>' +
-              '<a href="webinars/"><b>Live demos</b><small>Every Tuesday and Thursday</small></a>' +
             '</div>' +
             '<a class="nav-feature nav-feature--note" href="careers.html">' +
               '<span class="nf-kicker">Careers</span>' +
@@ -455,6 +455,7 @@
       '<h6>One app, three packs</h6>' +
       '<a href="privacypal-pro.html"><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></a>' +
       '<a href="family/index.html"><i class="pk family"></i>Family pack</a>' +
+      '<a href="family/roblox.html"><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></a>' +
       '<a href="privacypal-max.html"><i class="pk business"></i>Max pack</a>' +
       '<a href="pricing.html">Compare packs</a>' +
       '<h6>Access</h6>' +
@@ -499,7 +500,6 @@
       '<a href="news.html">Newsroom</a>' +
       '<a href="events.html">Events</a>' +
       '<a href="live/">PrivacyPal Live</a>' +
-      '<a href="webinars/">Live demos</a>' +
     '</div></details>' +
     '<div class="mm-signin">' +
       '<a href="' + FAMILY_LOGIN + '"><b>Parent HQ</b><small>Family pack sign-in</small></a>' +
@@ -552,6 +552,7 @@
             '<h6>One app, three packs</h6>' +
             '<a href="privacypal-pro.html">Personal <small>FREE</small></a>' +
             '<a href="family/index.html">Family pack</a>' +
+            '<a href="family/roblox.html">Roblox protection <small>NEW</small></a>' +
             '<a href="privacypal-max.html">Max pack</a>' +
             '<a href="pricing.html">Compare packs</a>' +
             '<h6>Access</h6>' +
@@ -607,7 +608,6 @@
             '<a href="family/guidebook.html">The Guidebook</a>' +
             '<a href="events.html">Events</a>' +
             '<a href="live/">PrivacyPal Live</a>' +
-            '<a href="webinars/">Live demos</a>' +
             '<a href="download.html#install">Install guide</a>' +
             '<a href="' + BUSINESS_PORTAL + '" target="_blank" rel="noopener">PrivacyPal portal</a>' +
             '<a href="' + FAMILY_LOGIN + '">Parent HQ</a>' +
@@ -639,7 +639,6 @@
       '<div class="pp-modal-head"><h3>Book a demo</h3>' +
       '<button class="pp-modal-close" type="button" data-modal-close aria-label="Close">&times;</button></div>' +
       '<div class="pp-modal-body">' +
-        '<p class="pp-modal-alt">Prefer to see it with a group first? <a href="webinars/business/">Join the live demo</a>, every Tuesday and Thursday at noon ET.</p>' +
         '<div class="pp-modal-loading" id="ppDemoLoading"><div class="pp-spinner"></div>Loading…</div>' +
         '<iframe id="ppDemoFrame" title="Book a demo" data-src="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0en3ttxqL4LChfrMDCbYeqxtKuKXOR4YRnGz0Sfg0RIwh7nO51zW3MqxBnQzAVcSkQoy3_6UJZ?gv=true" style="display:none"></iframe>' +
       '</div>' +

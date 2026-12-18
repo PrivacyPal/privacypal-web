@@ -88,8 +88,9 @@ h2,h3,.section-head .lede{text-wrap:balance}
 
 /* ================= HERO ================= */
 .fhero.lp{padding:44px 0 64px}
-/* The hero holds only the promise and the offer. The demo and the live
-   session sit in their own band below it, on the same two columns. */
+/* The hero holds only the promise and the offer. The demo and the card
+   beside it (what the demo shows) sit in their own band below it, on the
+   same two columns. */
 .lp-grid,.lp-show{display:grid;grid-template-columns:1.16fr .84fr;gap:48px}
 .lp-grid{align-items:center}
 .lp-grid > *,.lp-show > *{min-width:0}
@@ -332,51 +333,33 @@ h2,h3,.section-head .lede{text-wrap:balance}
 .offer .guarantee span{display:inline-flex;align-items:center;gap:5px}
 .offer .guarantee svg{width:12px;height:12px;color:var(--sage-deep)}
 
-/* ================= SEE IT WORK: demo and live session, below the hero ================= */
+/* ================= SEE IT WORK: the demo and what it shows, below the hero ================= */
 .lp-showband{padding:56px 0;border-top:1px solid var(--line)}
 .lp-show{align-items:stretch}
+/* "Watch it work" links land on the demo below the sticky header */
+#demo{scroll-margin-top:96px}
 
-/* ---------- Live family demo box ---------- */
-.live{
-  display:grid;grid-template-columns:160px 1fr;overflow:hidden;
+/* ---------- What the demo shows: the card beside it ---------- */
+.see{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:28px 30px;
   background:linear-gradient(135deg,#ffffff 0%,#fdf4e3 100%);
   border:1px solid #f1e2c2;border-radius:var(--r-xl);box-shadow:var(--shadow-card);
 }
-.live-thumb{
-  position:relative;display:block;min-height:100%;
-  background:url('../assets/photos/homework-boy.jpg') 24% 40%/cover;
+.see h3{font-size:1.3rem;line-height:1.2;margin:10px 0 0}
+.see-list{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.see-list li{display:flex;gap:13px;align-items:flex-start}
+.see-ic{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);color:var(--ink);
 }
-.live-thumb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,32,78,.08) 20%,rgba(1,32,78,.7))}
-.live-badge{
-  position:absolute;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--font-mono);font-size:.62rem;font-weight:600;letter-spacing:.1em;color:#fff;
-  background:#e5484d;border-radius:6px;padding:3px 8px;
-}
-.live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
-.live-play{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:52px;height:52px;border-radius:50%;background:#fff;color:var(--teal);
-  display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px -6px rgba(0,0,0,.45);
-  transition:transform .15s ease;
-}
-.live-play svg{width:20px;height:20px;margin-left:3px}
-.live-thumb:hover .live-play{transform:translate(-50%,-50%) scale(1.08)}
-.live-dur{
-  position:absolute;left:12px;bottom:10px;font-family:var(--font-mono);font-size:.64rem;color:#fff;
-}
-.live-body{padding:20px 22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.live-body > .btn,.live-body > .tiny{align-self:stretch}
-.live-body h3{font-size:1.2rem;line-height:1.2;margin:8px 0 6px}
-.live-body p{font-size:.9rem;line-height:1.5;color:var(--muted)}
-.live-when{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 14px}
-.live-when > span{
-  display:inline-flex;align-items:center;gap:6px;
-  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;
-  font-size:.8rem;font-weight:600;color:var(--ink);
-}
-.live-when svg{width:14px;height:14px;flex:none;color:var(--teal-ink)}
-.live-body .btn{width:100%}
-.live-body .tiny{display:block;margin-top:9px;font-family:var(--font-mono);font-size:.64rem;color:var(--muted);text-align:center}
+.see-ic img{width:18px;height:18px}
+.see-ic svg{width:19px;height:19px}
+.see-ic.rbx{background:var(--rbx-0);border-color:var(--rbx-0);color:#fff}
+.see-ic.hq{background:var(--sage-tint);border-color:var(--sage-tint);color:var(--sage-deep)}
+.see-list b{display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.25;color:var(--ink)}
+.see-list small{display:block;margin-top:3px;font-size:.88rem;line-height:1.5;color:var(--muted)}
 
 /* ================= TRUST BAND ================= */
 .tband{background:var(--cream);border-bottom:1px solid var(--line);padding:34px 0 30px}
@@ -645,8 +628,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
   .demo-tabs{margin-left:0;width:100%}
   .demo-tab{flex:1;justify-content:center;padding:0 10px}
   .demo-scene{padding:16px 14px}
-  .live{grid-template-columns:1fr}
-  .live-thumb{min-height:150px}
+  .see{padding:24px 20px}
   .offer{padding:22px 20px 20px}
   .stat{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
   .stat .em{width:44px;height:44px;font-size:1.3rem}
@@ -656,7 +638,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
   .lpf a{margin-left:0;margin-right:16px}
 }
 @media(prefers-reduced-motion:reduce){
-  .demo-label::before,.live-badge::before,.caret::after{animation:none}
+  .demo-label::before,.caret::after{animation:none}
   [data-phase] .dm-out mark,[data-phase] .rb-msg.held,[data-phase] .rb-note,[data-phase] .dm-in mark{animation:none}
 }
 </style>
@@ -674,8 +656,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
     <!-- Line icons for chips, stat tiles and avatars (24px grid, 1.8 stroke). The penguin is the only emoji on the page. -->
     <symbol id="i-l-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.75 7.5-9.4V5.3L12 2.5 4.5 5.3v6.8c0 5.65 7.5 9.4 7.5 9.4z"/><polyline points="8.8 12 11 14.2 15.2 10"/></symbol>
     <symbol id="i-l-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11.5" rx="1.6"/><path d="M2 19.5h20"/></symbol>
-    <symbol id="i-l-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M16 2.5v4M8 2.5v4M3.5 10h17"/></symbol>
-    <symbol id="i-l-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
     <symbol id="i-l-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6.05.88-4.38 4.27 1.03 6.03L12 16.84l-5.4 2.84 1.03-6.03-4.38-4.27 6.05-.88z"/></symbol>
     <symbol id="i-l-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="1.6"/><path d="M10 21v-4h4v4M8.5 7h1M14.5 7h1M8.5 11h1M14.5 11h1"/></symbol>
     <symbol id="i-l-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
@@ -752,7 +732,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
   </div>
 </section>
 
-<!-- ================= SEE IT WORK: product demo and live session, side by side ================= -->
+<!-- ================= SEE IT WORK: product demo and what it shows, side by side ================= -->
 <section class="lp-showband wash-teal" aria-label="See PrivacyPal work">
   <div class="container">
     <div class="lp-show">
@@ -806,27 +786,18 @@ h2,h3,.section-head .lede{text-wrap:balance}
         </div>
       </div>
 
-      <!-- Live family demo: the softer yes for parents who want to see it first.
-           The next real session comes from the webinar API (same source as
-           /webinars/family/); the static text is the fallback. -->
-      <div class="live" data-live>
-        <a class="live-thumb" href="../../webinars/family/" data-webinar data-standin="assets/photos/hero-home.jpg" aria-label="Watch the live family demo">
-          <span class="live-badge">LIVE</span>
-          <span class="live-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
-          <span class="live-dur">45 min · free</span>
-        </a>
-        <div class="live-body">
-          <span class="eyebrow orange">Not sure yet?</span>
-          <h3>See it live before you decide</h3>
-          <p>Join our free family demo. Watch PrivacyPal work in real AI chats, then ask anything about your own kids.</p>
-          <div class="live-when">
-            <span><svg aria-hidden="true"><use href="#i-l-calendar"/></svg><span data-next-day>Tuesdays and Thursdays</span></span>
-            <span><svg aria-hidden="true"><use href="#i-l-clock"/></svg><span data-next-time>1:00 PM ET</span></span>
-          </div>
-          <a class="btn btn-line" href="../../webinars/family/" data-webinar>Save my free seat</a>
-          <span class="tiny">On YouTube · no camera · bring your questions</span>
-        </div>
-      </div>
+      <!-- What the demo shows, beside it. Each line restates what this page
+           already says: the demo itself, and the Roblox and "spyware" answers
+           in the FAQ. -->
+      <aside class="see" aria-label="What PrivacyPal does in the demo">
+        <span class="eyebrow orange">What you&rsquo;re watching</span>
+        <h3>Protection that runs on your kid&rsquo;s device</h3>
+        <ul class="see-list">
+          <li><span class="see-ic"><img src="../../assets/glyph-chatgpt.png" alt=""/></span><span><b>In AI chats</b><small>Their real name, school and city become Privacy Twins before the message leaves the device. ChatGPT, Gemini and Claude still help.</small></span></li>
+          <li><span class="see-ic rbx"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span><span><b>On Roblox</b><small>On Mac and Windows computers, anything on your never-share list is held before it sends, and your kid is told why.</small></span></li>
+          <li><span class="see-ic hq"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>In Parent HQ</b><small>You see signals and wellbeing trends. Your kid can open their own view and see exactly what you see.</small></span></li>
+        </ul>
+      </aside>
     </div>
   </div>
 </section>
@@ -1134,7 +1105,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       <div><span class="ic" style="background:var(--sage)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg></span><span><b>30-day money-back</b><p>Paid and changed your mind? You're covered for 30 days.</p></span></div>
       <div><span class="ic" style="background:var(--gold);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg></span><span><b>Cancel anytime</b><p>From Parent HQ. Everything keeps running until the month you paid for is up.</p></span></div>
     </div>
-    <p class="still">Still deciding? <a href="../../webinars/family/" data-webinar>Watch a free live family demo first</a>.</p>
+    <p class="still">Still deciding? <a href="#demo">Watch it work on the device first</a>.</p>
   </div>
 </section>
 
@@ -1172,7 +1143,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       </details>
       <details>
         <summary>Can I see it before I sign up?</summary>
-        <div class="a">Yes. We run a free live family demo every Tuesday and Thursday at 1 PM ET. It takes about 45 minutes, you watch on privacypal.ai or YouTube with no camera, and you can ask questions in the chat. <a href="../../webinars/family/" data-webinar style="color:var(--teal-ink);font-weight:600">Pick a date</a>.</div>
+        <div class="a">Yes. The demo near the top of this page shows it at work: a message to ChatGPT with the real details swapped on the device, and a Roblox message held before it sends. Then see it on your own family&rsquo;s devices: your first 5 days are free, and we remind you before the trial ends. <a href="#demo" style="color:var(--teal-ink);font-weight:600">Watch the demo</a>.</div>
       </details>
       <details>
         <summary>What if it is not for us?</summary>
@@ -1192,7 +1163,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       <div class="btn-row">
         <a class="btn btn-sun btn-lg" href="https://family.privacypal.ai/signup?promo=FOUNDINGFAMILY-0926-496" data-signup>Start my free trial</a>
       </div>
-      <span class="alt">or <a href="../../webinars/family/" data-webinar>join a free live demo</a> first</span>
+      <span class="alt">5 days free · 30-day money-back · Cancel anytime</span>
     </div>
   </div>
 </section>
@@ -1257,48 +1228,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
   if (typeof fbq === 'function'){
     fbq('track', 'ViewContent', { content_name: 'Founding Families landing', content_category: 'family' });
   }
-})();
-
-/* Live family demo: show the next real session, in the viewer's own time, and
-   deep-link to it (?s= preselects that date on /webinars/family/). Same API as
-   webinars/webinars.js. Any failure leaves the static "Tuesdays and Thursdays,
-   1:00 PM ET" text and the plain series link in place. */
-(function(){
-  'use strict';
-  var WEBINAR = '../../webinars/family/';
-  var links = document.querySelectorAll('a[data-webinar]');
-  Array.prototype.forEach.call(links, function(a){
-    a.addEventListener('click', function(){
-      try { if (window.gtag) window.gtag('event', 'select_content', { content_type: 'webinar', item_id: 'family', origin: 'founding' }); } catch (e) {}
-    });
-  });
-
-  var box = document.querySelector('[data-live]');
-  if (!box || !window.fetch) return;
-  function fmt(iso, opts){ try { return new Intl.DateTimeFormat('en-US', opts).format(new Date(iso)); } catch (e) { return ''; } }
-  fetch('https://automate.privacypal.ai/webhook/webinars?series=family', { cache: 'no-store' })
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var s = (d.series || []).filter(function(x){ return x.id === 'family'; })[0];
-      if (!s) return;
-      var now = Date.now();
-      var next = (s.sessions || []).filter(function(x){
-        if (x.status === 'cancelled') return false;
-        var live = Date.parse(x.start) <= now && now < Date.parse(x.end);
-        return live || (x.registrationOpen && Date.parse(x.start) > now);
-      }).sort(function(a, b){ return Date.parse(a.start) - Date.parse(b.start); })[0];
-      if (!next) return;
-      var isLive = Date.parse(next.start) <= now;
-      var day = isLive ? 'Live now' : 'Next: ' + fmt(next.start, { weekday: 'long', month: 'short', day: 'numeric' });
-      var time = fmt(next.start, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-      var dayEl = box.querySelector('[data-next-day]');
-      var timeEl = box.querySelector('[data-next-time]');
-      if (dayEl && day) dayEl.textContent = day;
-      if (timeEl && time) timeEl.textContent = time;
-      var url = WEBINAR + '?s=' + encodeURIComponent(next.id);
-      Array.prototype.forEach.call(box.querySelectorAll('a[data-webinar]'), function(a){ a.href = url; });
-    })
-    .catch(function(){});
 })();
 
 /* Product demo (the band under the hero): type the child's line, flag the real details, show what the AI

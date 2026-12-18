@@ -1,20 +1,22 @@
-/* PrivacyPal Webinars: page logic for the live demo pages.
-     /webinars/                hub: both standing series and their next session
-     /webinars/business/       PrivacyPal for business: live group demo (Tue + Thu, 12:00 ET)
-     /webinars/family/         PrivacyPal for families: live demo (Tue + Thu, 1:00 PM ET)
+/* PrivacyPal Webinars: page logic for PrivacyPal Live and its shared pages.
+     /live/                    every upcoming event, then the recordings (the list)
+     /live/<id>                one event: details, registration, countdown
      /webinars/watch.html      live room, opened from each registrant's personal link
      /webinars/cancel.html     cancel a registration
      /webinars/verify.html     confirm the email address of a sign-up (link in the confirmation email)
-   <body data-wb="hub|series|watch|cancel|verify" data-series="business|family" data-wb-base="./|../">
-   data-wb-base is the path from the page to the /webinars/ folder.
+   <body data-wb="event|watch|cancel|verify">
+
+   The twice-weekly live demo series (business and family) were retired on
+   2026-12-18; PrivacyPal Live is the one webinar program. The room, cancel and
+   verify pages still serve a series registration made before then, and send
+   its holder to /live/ for what comes next.
 
    Everything dynamic comes from n8n at automate.privacypal.ai (source:
-   PrivacyPal-GTM-System/WEBINARS). Series schedules and dated sessions live in
-   the "PrivacyPal Webinars" Google Sheet; this file never sees a YouTube link
+   PrivacyPal-GTM-System/WEBINARS). Events and dated sessions live in the
+   "PrivacyPal Webinars" Google Sheet; this file never sees a YouTube link
    except through /webinar-join for a registered token.
 
-     GET  /webhook/webinars[?series=&s=]         series with their upcoming sessions
-                                                  ?e=<id> one event; ?events=1 the events live/ lists
+     GET  /webhook/webinars?e=<id>                one event; ?events=1 the events live/ lists
      POST /webhook/webinar-register               form-encoded: s + details, or s + r (one-click rebook)
                                                   details: { ok, check: 'verify'|'invite', session }, never a token;
                                                   rebook: { ok, token, watchUrl, session }
@@ -34,10 +36,8 @@
   }
   var B = document.body;
   var PAGE = B.getAttribute('data-wb');
-  var SERIES = B.getAttribute('data-series') || '';
-  var BASE = B.getAttribute('data-wb-base') || './';
+  var LIVE = '../live/'; // the PrivacyPal Live list, from /webinars/* and /live/* alike
   var VIEWER_TZ = (function () { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } })();
-  var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   /* ------------------------------------------------------------ helpers */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -50,8 +50,6 @@
   }
   function param(name) { try { return new URLSearchParams(location.search).get(name) || ''; } catch (e) { return ''; } }
   function show(node, on) { if (node) node.hidden = !on; }
-  function setText(sel, text) { $$(sel).forEach(function (n) { n.textContent = text; }); }
-  function seriesUrl(id, query) { return BASE + encodeURIComponent(id) + '/' + (query || ''); }
 
   function request(url, opts, timeoutMs) {
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
@@ -93,17 +91,6 @@
     if (h > 0) return h + 'h ' + m + 'm';
     return Math.max(1, m) + ' min';
   }
-  /* "Tuesdays and Thursdays at 12:00 PM ET", from the series rule; the time is
-     shown as the sheet states it (in the series zone) plus the viewer's own time
-     when that differs, taken from the next real session. */
-  function scheduleLabel(s) {
-    var days = (s.days || []).map(function (d) { return DAY_NAMES[d] + 's'; });
-    var dayText = days.length > 1 ? days.slice(0, -1).join(', ') + ' and ' + days[days.length - 1] : (days[0] || '');
-    var next = (s.sessions || [])[0];
-    var hostTime = next ? timeIn(next.start, s.timezone) : s.time;
-    var mine = next ? timeIn(next.start, VIEWER_TZ) : '';
-    return { days: dayText, time: hostTime, local: mine && mine !== hostTime ? mine + ' your time' : '' };
-  }
   function track(name, params) { try { if (window.gtag) window.gtag('event', name, params || {}); } catch (e) { /* never blocks */ } }
   function pixel(name, params) { try { if (window.fbq) window.fbq('track', name, params || {}); } catch (e) { /* never blocks */ } }
 
@@ -133,246 +120,6 @@
   }
 
   function catalog(query) { return getJSON(API + '/webinars' + (query ? '?' + query : '')); }
-
-  /* ==================================================================== HUB */
-  /* the doors to the two standing series (the hub, and the weekly demos on live/): their
-     schedule from the Series rows and their next open date */
-  function fillDoors(cat) {
-    (cat && cat.series || []).forEach(function (s) {
-      var door = $('[data-door="' + s.id + '"]');
-      if (!door) return;
-      var lbl = scheduleLabel(s);
-      setText('[data-door="' + s.id + '"] [data-sched]', lbl.days + ' at ' + lbl.time);
-      var next = (s.sessions || []).filter(function (x) { return x.registrationOpen; })[0];
-      var when = $('[data-next]', door);
-      if (next && when) {
-        var live = liveState(next) === 'live';
-        when.textContent = (live ? 'Live now: ' : 'Next: ') + fmt(next.start, VIEWER_TZ, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-        show(when, true);
-      }
-    });
-  }
-  function hub() {
-    catalog().then(fillDoors).catch(function () { /* the doors work without dates */ });
-  }
-
-  /* ================================================================= SERIES */
-  function series() {
-    var root = $('#wb-root');
-    var form = $('#wb-form');
-    var err = $('#wb-error');
-    var chips = $('#wb-sessions');
-    var rebook = param('r');
-    var wantS = param('s').toLowerCase();
-    var started = Date.now();
-    var sessions = [];
-    var selected = null;
-    var seriesData = null;
-
-    function setMode(rebookMode) {
-      $$('[data-form-field]', form).forEach(function (n) { show(n, !rebookMode); });
-      $$('[data-form-field] input[required]', form).forEach(function (n) { n.required = !rebookMode; });
-      show($('#wb-rebook-note'), rebookMode);
-      $('#wb-submit').textContent = rebookMode ? 'Save my seat' : 'Register free';
-      $('#wb-card-title').textContent = rebookMode ? 'Welcome back' : 'Save your seat';
-      if (!rebookMode) rebook = '';
-    }
-
-    function select(id) {
-      selected = sessions.filter(function (x) { return x.id === id; })[0] || null;
-      $$('.wb-chip', chips).forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-id') === id); c.setAttribute('aria-pressed', c.getAttribute('data-id') === id ? 'true' : 'false'); });
-      $('#wb-s').value = selected ? selected.id : '';
-      var btn = $('#wb-submit');
-      btn.disabled = !selected;
-      if (selected && liveState(selected) === 'live') btn.textContent = rebook ? 'Join now' : 'Register and join now';
-      else btn.textContent = rebook ? 'Save my seat' : 'Register free';
-    }
-
-    function renderChips() {
-      chips.innerHTML = '';
-      var open = sessions.filter(function (x) { return x.registrationOpen || x.status === 'closed'; }).slice(0, 6);
-      if (!open.length) {
-        chips.appendChild(el('div', { 'class': 'wb-none' }, 'No dates are open right now. New sessions go up every week, so check back soon.'));
-        $('#wb-submit').disabled = true;
-        return;
-      }
-      open.forEach(function (x) {
-        var live = liveState(x) === 'live';
-        var b = el('button', { type: 'button', 'class': 'wb-chip', 'data-id': x.id, 'aria-pressed': 'false' });
-        if (!x.registrationOpen) b.disabled = true;
-        b.appendChild(el('b', null, fmt(x.start, VIEWER_TZ, { weekday: 'short', month: 'short', day: 'numeric' })));
-        b.appendChild(el('small', null, timeIn(x.start, VIEWER_TZ)));
-        if (live) b.appendChild(el('span', { 'class': 'tag' }, 'LIVE'));
-        else if (!x.registrationOpen) b.appendChild(el('span', { 'class': 'tag' }, 'FULL'));
-        b.addEventListener('click', function () { select(x.id); });
-        chips.appendChild(b);
-      });
-      var pick = open.filter(function (x) { return x.id === wantS && x.registrationOpen; })[0] || open.filter(function (x) { return x.registrationOpen; })[0];
-      if (pick) select(pick.id);
-    }
-
-    function renderSeries(s) {
-      seriesData = s;
-      var lbl = scheduleLabel(s);
-      setText('[data-sched-days]', lbl.days);
-      setText('[data-sched-time]', lbl.time + (lbl.local ? ' (' + lbl.local + ')' : ''));
-      setText('[data-duration]', String(s.durationMin));
-      var hosts = $('#wb-hosts');
-      if (hosts && s.hosts && s.hosts.length) {
-        hosts.innerHTML = '';
-        hosts.appendChild(el('span', { 'class': 'lbl' }, s.hosts.length > 1 ? 'Hosts' : 'Host'));
-        s.hosts.forEach(function (h) { hosts.appendChild(el('div', null, h)); });
-        show(hosts, true);
-      }
-      var live = (s.sessions || []).filter(function (x) { return liveState(x) === 'live'; })[0];
-      if (live) { $('#wb-badge').textContent = 'Live now'; $('#wb-badge').className = 'wb-badge live'; }
-    }
-
-    function doneState(res, firstName) {
-      show(form, false);
-      var done = $('#wb-done');
-      show(done, true);
-      if (done.getBoundingClientRect().top < 80) done.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var w = res.session;
-      var live = liveState(w) === 'live';
-      $('#wb-done-name').textContent = (firstName ? firstName + ', you\u2019re in.' : 'You\u2019re in.');
-      $('#wb-done-when').textContent = fmt(w.start, VIEWER_TZ, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + timeIn(w.start, VIEWER_TZ);
-      $('#wb-done-mail').textContent = live
-        ? 'We are live right now. Your room is open, and your calendar invite with the same link is on its way.'
-        : res.inviteSent === false
-          ? 'Your seat is saved. Your calendar invite is running late; it will arrive within a few minutes. You can also add it yourself:'
-          : 'Your calendar invite is on its way from ops@privacypal.ai. Accept it and your personal join link lands in your calendar. Not in your inbox? Check spam, or add it yourself:';
-      var links = calendarLinks(w, res.token, res.watchUrl);
-      $('#wb-cal-google').href = links.google;
-      $('#wb-cal-outlook').href = links.outlook;
-      $('#wb-cal-ics').href = links.ics;
-      $('#wb-cal-ics').setAttribute('download', w.id + '.ics');
-      var room = $('#wb-room-link');
-      room.href = res.watchUrl;
-      room.textContent = live ? 'Open the live room now' : 'Your live room link';
-      room.className = live ? 'btn btn-primary' : 'link-arrow';
-      show($('#wb-cal-wrap'), !live);
-      if (live) setTimeout(function () { location.href = res.watchUrl; }, 1500);
-    }
-
-    /* A form sign-up: the address is confirmed by email before the invite goes out. */
-    function inboxState(res, email) {
-      show(form, false);
-      show($('#wb-done'), false);
-      var box = $('#wb-inbox');
-      show(box, true);
-      if (box.getBoundingClientRect().top < 80) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var t = $('#wb-inbox-text');
-      t.textContent = '';
-      var to = email ? el('b', null, email) : null;
-      if (res.check === 'invite') {
-        $('#wb-inbox-title').textContent = 'You\u2019re already registered';
-        t.appendChild(document.createTextNode('This email already has a seat on this date. ' + (res.emailSent === false ? 'Your calendar invite is on its way again' : 'We sent your calendar invite again') + (to ? ' to ' : '')));
-        if (to) t.appendChild(to);
-        t.appendChild(document.createTextNode('.'));
-      } else {
-        $('#wb-inbox-title').textContent = 'Check your inbox';
-        t.appendChild(document.createTextNode(res.emailSent === false ? 'Your confirmation email is running a little late and arrives within a few minutes' : 'We sent a confirmation email'));
-        if (to) { t.appendChild(document.createTextNode(' to ')); t.appendChild(to); }
-        t.appendChild(document.createTextNode('. Press '));
-        t.appendChild(el('b', null, 'Confirm my seat'));
-        t.appendChild(document.createTextNode(' in it and your calendar invite with your personal join link follows straight after.'));
-      }
-      var when = $('#wb-inbox-when');
-      if (res.session && res.session.start) {
-        when.textContent = fmt(res.session.start, VIEWER_TZ, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + timeIn(res.session.start, VIEWER_TZ);
-        show(when, true);
-      }
-    }
-
-    var MESSAGES = {
-      email: 'Check your email address.',
-      first_name: 'Add your first name, letters only.',
-      session: 'Pick a date first.',
-      not_found: 'That session could not be found. Reload the page and pick a date.',
-      closed: 'Registration for that date has closed. Pick another date.',
-      rebook_not_found: 'We could not find your earlier registration. Fill in your details to register.',
-      rate_limited: 'Too many sign-ups from this network in a short time. Wait a few minutes and try again.',
-    };
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      err.classList.remove('on');
-      if (!selected) { err.textContent = MESSAGES.session; err.classList.add('on'); return; }
-      if (!rebook && !form.reportValidity()) return;
-      var btn = $('#wb-submit');
-      var label = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Saving your seat\u2026';
-      var data = { s: selected.id, tz: VIEWER_TZ, _e: String(Date.now() - started) };
-      if (rebook) data.r = rebook;
-      else {
-        new FormData(form).forEach(function (v, k) { if (k !== '_html' && k !== 's') data[k] = v; });
-        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { var v = param(k); if (v) data[k] = v; });
-        var ref = param('ref') || (window.PPReferral && window.PPReferral.get && window.PPReferral.get()) || '';
-        if (ref) data.ref = ref;
-      }
-      postForm(API + '/webinar-register', data).then(function (res) {
-        if (res && res.ok && res.check && res.session) {
-          inboxState(res, data.email || '');
-          track('sign_up', { method: 'webinar', series: SERIES, session_id: res.session.id, rebook: false, check: res.check });
-          pixel('CompleteRegistration', { content_name: res.session.title, content_category: SERIES });
-          return;
-        }
-        if (res && res.ok && res.token && res.session) {
-          doneState(res, rebook ? '' : data.first_name);
-          track('sign_up', { method: 'webinar', series: SERIES, session_id: res.session.id, rebook: !!rebook });
-          pixel('CompleteRegistration', { content_name: res.session.title, content_category: SERIES });
-          return;
-        }
-        if (res && res.error === 'rebook_not_found') setMode(false);
-        throw new Error((res && res.error) || 'unknown');
-      }).catch(function (ex) {
-        var key = ex && ex.message;
-        err.textContent = MESSAGES[key] || 'Something went wrong on our side. Try again in a minute, or email hi@privacypal.ai and we will add you by hand.';
-        err.classList.add('on');
-        btn.disabled = false;
-        btn.textContent = label;
-      });
-    });
-    var retry = $('#wb-inbox-retry');
-    if (retry) retry.addEventListener('click', function () {
-      show($('#wb-inbox'), false);
-      show(form, true);
-      setMode(false);
-      if (selected) select(selected.id);
-      var btn = $('#wb-submit');
-      btn.disabled = !selected;
-      var em = $('#wb-email');
-      if (em) { em.value = ''; em.focus(); }
-    });
-    var other = $('#wb-not-me');
-    if (other) other.addEventListener('click', function () { setMode(false); select(selected ? selected.id : ''); });
-
-    setMode(!!rebook);
-    var checkParam = param('check');
-    if (checkParam === 'verify' || checkParam === 'invite') inboxState({ check: checkParam }, '');
-    else if (param('registered') === '1') { show(form, false); show($('#wb-done'), true); show($('#wb-cal-wrap'), false); show($('#wb-room-link'), false); $('#wb-done-mail').textContent = 'Your calendar invite is on its way from ops@privacypal.ai.'; }
-
-    catalog('series=' + encodeURIComponent(SERIES) + (wantS ? '&s=' + encodeURIComponent(wantS) : '')).then(function (cat) {
-      root.classList.remove('loading');
-      var s = cat && cat.ok && (cat.series || []).filter(function (x) { return x.id === SERIES; })[0];
-      if (!s) throw new Error('no series');
-      sessions = (s.sessions || []).slice();
-      // a one-off or unlisted session reached by its link joins the list
-      if (cat.requested && cat.requested.series === SERIES && !sessions.some(function (x) { return x.id === cat.requested.id; })) {
-        if (cat.requested.registrationOpen) sessions.unshift(cat.requested);
-      }
-      sessions.sort(function (a, b) { return Date.parse(a.start) - Date.parse(b.start); });
-      renderSeries(s);
-      renderChips();
-    }).catch(function () {
-      root.classList.remove('loading');
-      chips.innerHTML = '';
-      chips.appendChild(el('div', { 'class': 'wb-none' }, 'Dates are not loading right now. Try again in a minute, or email hi@privacypal.ai and we will add you by hand.'));
-      $('#wb-submit').disabled = true;
-    });
-  }
 
   /* ============================================================ LIVE ROOM */
   function watch() {
@@ -442,10 +189,6 @@
       var a = $('#wr-msg-register');
       show(a, !!linkLabel);
       if (linkLabel) { a.textContent = linkLabel; a.href = href; }
-    }
-    function nextLine() {
-      if (!res || !res.next) return '';
-      return 'Next session: ' + fmt(res.next.start, VIEWER_TZ, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + timeIn(res.next.start, VIEWER_TZ) + '.';
     }
     function showCta() {
       $$('[data-cta-series]').forEach(function (n) { show(n, !isEv() && n.getAttribute('data-cta-series') === seriesOf()); });
@@ -542,9 +285,9 @@
         var done = el('div', { 'class': 'wr-wait' });
         done.appendChild(el('span', { 'class': 'eyebrow' }, 'Session ended'));
         done.appendChild(el('div', { 'class': 'count' }, 'Thanks for joining'));
-        done.appendChild(el('p', null, (res.replay ? 'The recording is ready. ' : '') + (nextLine() || 'We run this session every week.')));
+        done.appendChild(el('p', null, res.replay ? 'The recording is ready.' : 'See what is coming up next on PrivacyPal Live.'));
         if (res.replay) done.appendChild(el('a', { 'class': 'btn btn-primary', href: res.replay, target: '_blank', rel: 'noopener' }, 'Watch the recording'));
-        if (res.next) done.appendChild(el('a', { 'class': 'btn btn-ghost', href: seriesUrl(seriesOf(), '?r=' + encodeURIComponent(token) + '&s=' + encodeURIComponent(res.next.id)) }, 'Save a seat at the next one'));
+        done.appendChild(el('a', { 'class': 'btn ' + (res.replay ? 'btn-ghost' : 'btn-primary'), href: LIVE }, 'See upcoming sessions'));
         video.appendChild(done);
         stage.classList.remove('with-chat');
         show(chat, false);
@@ -558,12 +301,11 @@
     function load() {
       return getJSON(API + '/webinar-join?s=' + encodeURIComponent(id) + '&r=' + encodeURIComponent(token)).then(function (r) {
         res = r;
-        var sid = seriesOf();
         var ev = !!(r && r.event);
         document.body.classList.toggle('wr-theater', ev);
-        var reg = ev ? evPage() : sid ? seriesUrl(sid, r && r.next ? '?s=' + encodeURIComponent(r.next.id) : '') : BASE;
+        var reg = ev ? evPage() : LIVE;
         if (!r || (!r.ok && !r.session)) {
-          if (r && r.error === 'not_found') return message('Live room', 'We could not find this session', 'The link may be incomplete. Open the join link from your calendar invite or email.', 'See upcoming sessions', BASE);
+          if (r && r.error === 'not_found') return message('Live room', 'We could not find this session', 'The link may be incomplete. Open the join link from your calendar invite or email.', 'See upcoming sessions', LIVE);
           return message('Live room', 'The live room is not loading', 'Try again in a minute. The stream link is also in the email we send when we go live.', '', '');
         }
         w = r.session;
@@ -571,9 +313,10 @@
           // a registration seconds old can be newer than the server's snapshot: retry once
           if (r.error === 'not_registered' && !retried && token) { retried = true; return new Promise(function (ok) { setTimeout(ok, 11000); }).then(load); }
           if (r.error === 'not_verified') return message('One step left', w.title, 'Confirm your email first: press Confirm my seat in the email we sent you, and this room opens with your calendar invite.', '', '');
-          if (r.error === 'cancelled') return message('Registration canceled', w.title, 'This registration was canceled. ' + (nextLine() || ''), ev ? 'Register again' : 'Pick another date', reg);
+          if (r.error === 'cancelled') return message('Registration canceled', w.title, 'This registration was canceled.', ev ? 'Register again' : 'See upcoming sessions', reg);
           if (r.error === 'session_cancelled' && ev) return message('Event canceled', w.title, 'This event was canceled. We are sorry for the change of plans.', 'Event page', reg);
-          if (r.error === 'session_cancelled') return message('Session canceled', w.title, 'This session was canceled. ' + (nextLine() || 'We run it every week.'), 'Save a seat at the next one', token ? seriesUrl(sid, '?r=' + encodeURIComponent(token)) : reg);
+          if (r.error === 'session_cancelled') return message('Session canceled', w.title, 'This session was canceled. We are sorry for the change of plans. See what is coming up on PrivacyPal Live.', 'See upcoming sessions', LIVE);
+          if (!ev) return message('Registered guests only', w.title, 'The live room opens with the personal link in your calendar invite.', 'See upcoming sessions', LIVE);
           return message('Registered guests only', w.title, 'The live room opens with the personal link in your calendar invite. Not registered yet? It takes ten seconds.', 'Register free', reg);
         }
         show($('#wr-msg'), false);
@@ -600,7 +343,7 @@
     }
 
     if (!id || !token) {
-      message('Registered guests only', 'This is the live room', 'It opens with the personal link in your calendar invite. Not registered yet? It takes ten seconds.', 'See upcoming sessions', BASE);
+      message('Registered guests only', 'This is the live room', 'It opens with the personal link in your calendar invite. Not registered yet? It takes ten seconds.', 'See upcoming sessions', LIVE);
       return;
     }
     track('webinar_join', { session_id: id });
@@ -625,16 +368,14 @@
         show($('#wc-ask'), false);
         if (res && res.ok) {
           $('#wc-done-title').textContent = res.already ? 'Already canceled' : 'Registration canceled';
-          var t = res.already ? 'This registration was already canceled.' : 'You will get one last email that removes the session from your calendar.';
-          if (res.next) t += ' The next session is ' + fmt(res.next.start, VIEWER_TZ, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + timeIn(res.next.start, VIEWER_TZ) + '.';
-          $('#wc-done-text').textContent = t;
+          $('#wc-done-text').textContent = res.already ? 'This registration was already canceled.' : 'You will get one last email that removes the session from your calendar.';
           var again = $('#wc-again');
           if (res.session && res.session.kind === 'event') {
             $('#wc-done-text').textContent = res.already ? 'This registration was already canceled.' : 'You will get one last email that removes the event from your calendar.';
             again.href = '../live/' + encodeURIComponent(res.session.id);
             again.textContent = 'Event page';
             show(again, true);
-          } else if (res.series) { again.href = seriesUrl(res.series, '?r=' + encodeURIComponent(token) + (res.next ? '&s=' + encodeURIComponent(res.next.id) : '')); show(again, true); }
+          } else { again.href = LIVE; again.textContent = 'See upcoming sessions'; show(again, true); }
           show($('#wc-done'), true);
         } else {
           out.textContent = res && res.error === 'not_found'
@@ -659,9 +400,6 @@
     var out = $('#wv-result');
     function fail(text) { show($('#wv-ask'), false); out.textContent = text; show(out, true); }
     if (!token) { fail('This link is incomplete. Open the Confirm my seat button in your confirmation email.'); return; }
-    function nextLine(res) {
-      return res && res.next ? ' The next session is ' + fmt(res.next.start, VIEWER_TZ, { weekday: 'long', month: 'long', day: 'numeric' }) + ' at ' + timeIn(res.next.start, VIEWER_TZ) + '.' : '';
-    }
     function done(res) {
       if (res.session && res.session.kind === 'event') return doneEvent(res);
       show($('#wv-ask'), false);
@@ -737,9 +475,9 @@
       show($('#wv-ask'), false);
       var cancelled = res.error === 'cancelled';
       $('#wv-closed-title').textContent = cancelled ? 'This registration was canceled' : 'That date has closed';
-      $('#wv-closed-text').textContent = (cancelled
+      $('#wv-closed-text').textContent = cancelled
         ? 'This sign-up was canceled, so there is nothing to confirm.'
-        : 'Your email is confirmed, but registration for that date has closed.') + (nextLine(res) || ' New dates go up every week.');
+        : 'Your email is confirmed, but registration for that date has closed. See what is coming up on PrivacyPal Live.';
       var a = $('#wv-closed-next');
       if (res.session && res.session.kind === 'event') {
         $('#wv-closed-title').textContent = cancelled ? 'This registration was canceled' : 'Registration has closed';
@@ -747,10 +485,9 @@
         a.href = '../live/' + encodeURIComponent(res.session.id);
         a.textContent = 'Event page';
         show(a, true);
-      } else if (res.series) {
-        // a confirmed address rebooks in one click; a canceled sign-up picks a date and fills in the form
-        a.href = seriesUrl(res.series, !cancelled && res.next ? '?r=' + encodeURIComponent(token) + '&s=' + encodeURIComponent(res.next.id) : '');
-        a.textContent = !cancelled && res.next ? 'Save my seat at the next one' : 'Pick another date';
+      } else {
+        a.href = LIVE;
+        a.textContent = 'See upcoming sessions';
         show(a, true);
       }
       show($('#wv-closed'), true);
@@ -761,7 +498,7 @@
       postForm(API + '/webinar-verify', { r: token }).then(function (res) {
         if (res && res.ok && res.token && res.session) return done(res);
         if (res && (res.error === 'closed' || res.error === 'cancelled')) return closed(res);
-        if (res && (res.error === 'not_found' || res.error === 'token')) return fail('We could not find this sign-up. It may be from an older email: register again from the live demo page and use the newest email.');
+        if (res && (res.error === 'not_found' || res.error === 'token')) return fail('We could not find this sign-up. It may be from an older email: register again from the event page and use the newest email.');
         throw new Error((res && res.error) || 'unknown');
       }).catch(function () {
         btn.disabled = false;
@@ -1356,10 +1093,9 @@
   /* =================================================================== LIST */
   /* live/ with no event: what is on PrivacyPal Live, from GET /webhook/webinars?events=1 (every
      published event that has not ended, soonest first, then the recordings still open). The
-     next event is featured on the hero, the rest follow as an agenda, then the recordings, then
-     the two standing weekly demos (the series in the same answer). Each card links to the
-     event's own page, /live/<id>. Without the events list (an older API) the page shows its
-     empty state and the weekly demos. */
+     next event is featured on the hero, the rest follow as an agenda, then the recordings.
+     Each card links to the event's own page, /live/<id>. Without the events list (an older
+     API) the page shows its empty state. */
   var PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
   function liveList() {
     var root = $('#lv-root');
@@ -1522,13 +1258,14 @@
       a.appendChild(body);
       return a;
     }
-    function emptyCard(title, text) {
+    /* action: the button under the text */
+    function emptyCard(title, text, action) {
       var d = el('div', { 'class': 'lv-empty' });
       d.appendChild(el('img', { 'class': 'wb-guide', src: '../assets/brand/penguin.svg', alt: '', width: '72', height: '72' }));
       d.appendChild(el('h2', null, title));
       d.appendChild(el('p', null, text));
       var btns = el('div', { 'class': 'btn-row' });
-      btns.appendChild(el('a', { 'class': 'btn btn-primary', href: '#lv-weekly' }, 'See the weekly demos'));
+      btns.appendChild(action);
       d.appendChild(btns);
       return d;
     }
@@ -1547,7 +1284,9 @@
       var next = $('#lv-next');
       next.innerHTML = '';
       if (list.length) next.appendChild(feature(list[0]));
-      else next.appendChild(emptyCard('The next session is on its way', 'PrivacyPal Live sessions appear here as soon as they are announced. Until then, see PrivacyPal in a free live demo, every Tuesday and Thursday.'));
+      // the demo modal (assets/v3.js) opens from any [data-cta="demo"], including this one
+      else next.appendChild(emptyCard('The next session is on its way', 'PrivacyPal Live sessions appear here as soon as they are announced. Until then, book a demo and our team will walk you through PrivacyPal.',
+        el('a', { 'class': 'btn btn-primary', href: '#', 'data-cta': 'demo' }, 'Book a demo')));
       var rows = $('#lv-rows');
       rows.innerHTML = '';
       list.slice(1).forEach(function (e) { rows.appendChild(row(e)); });
@@ -1584,20 +1323,18 @@
 
     catalog('events=1').then(function (cat) {
       if (!cat || !cat.ok) throw new Error('unavailable');
-      fillDoors(cat);
       all = (cat.events || []).filter(function (e) { return e && EVENT_ID_RE.test(e.id || '') && e.start && e.end; });
       render();
       setInterval(tick, 30000);
     }).catch(function () {
       var next = $('#lv-next');
       next.innerHTML = '';
-      next.appendChild(emptyCard('The sessions are not loading', 'Check your connection and reload the page. The weekly live demos are below.'));
+      next.appendChild(emptyCard('The sessions are not loading', 'Check your connection and reload the page.',
+        el('a', { 'class': 'btn btn-primary', href: '' }, 'Reload the page'))); // an empty href reloads this page
     });
   }
 
-  if (PAGE === 'hub') hub();
-  else if (PAGE === 'event') { if (document.documentElement.getAttribute('data-live') === 'event') eventPage(); else liveList(); }
-  else if (PAGE === 'series') series();
+  if (PAGE === 'event') { if (document.documentElement.getAttribute('data-live') === 'event') eventPage(); else liveList(); }
   else if (PAGE === 'watch') watch();
   else if (PAGE === 'cancel') cancel();
   else if (PAGE === 'verify') verify();

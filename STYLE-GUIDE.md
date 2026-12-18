@@ -17,9 +17,8 @@ engineering side of the same rules.
 **Canonical corporate example: `business.html`. Read it before building any
 standard page.** One brand everywhere: every root page, the homepage included, is in
 the corporate system below. Fredoka (the Family display face) appears only inside
-Family content sections: the `/family/` pages and the live family demo page
-`webinars/family/` (`body.wb-family` in `webinars/webinars.css`), always with the
-corporate nav and footer. The homepage sets `body.cinema`, which v3.css uses to render
+Family content sections: the `/family/` pages, always with the corporate nav and
+footer. The homepage sets `body.cinema`, which v3.css uses to render
 the shared nav transparent over the hero photo until scroll (the nav swaps to the white
 logo file for that state); do not reuse that class elsewhere.
 
