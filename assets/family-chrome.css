@@ -40,11 +40,11 @@
   --tangerine:#f0914d;
   --amber:#f6dcac;
   --ivory:#f0ecc9;
-  --gold:#ffac33;
-  --gold-deep:#e8941a;
+  --gold:#ffe014;
+  --gold-deep:#eec501;
   --gold-ink:#8a5a00;
-  --gold-tint:#fff4e0;
-  --gold-soft:#ffe3b3;
+  --gold-tint:#fdf9de;
+  --gold-soft:#fbefac;
   --ok:#358a7c;
   --r-sm:8px;
   --r-md:12px;
@@ -227,7 +227,7 @@
   padding:16px 16px 0;justify-content:space-between;
   background:
     radial-gradient(90% 60% at 100% 0%, rgba(2,131,145,.38), transparent 70%),
-    radial-gradient(80% 50% at 0% 100%, rgba(255,172,51,.14), transparent 70%),
+    radial-gradient(80% 50% at 0% 100%, rgba(255,224,20,.14), transparent 70%),
     var(--ink);
 }
 .nav-feature--note .cap{padding:0 0 14px}

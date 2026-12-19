@@ -1,7 +1,7 @@
 /* ============================================================
    Homepage (index.html only), November 2026 rebrand.
    One brand: the corporate system (Overused Grotesk, IBM Plex Mono,
-   navy, teal, a little Penguin Gold). Loads after assets/v3.css and
+   navy, teal, a little Lumen Yellow). Loads after assets/v3.css and
    uses its tokens and shared components (.pack-chip, .pack-grid,
    .stack-app, .platform-grid, .feature-card, .marquee).
 
@@ -106,7 +106,7 @@
 .oc-lede b{color:#fff;font-weight:500}
 .oc-ctas{margin-top:28px}
 .oc-ctas .btn-lg{padding:15px 26px;border-radius:12px}
-.oc-ctas .btn-gold{box-shadow:0 12px 30px -14px rgba(255,172,51,.7)}
+.oc-ctas .btn-gold{box-shadow:0 12px 30px -14px rgba(255,224,20,.7)}
 .oc-ctas .btn-gold svg{width:17px;height:17px}
 .oc-glass{
   color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.36);
@@ -221,7 +221,7 @@
 .tok .scan{position:absolute;top:-4px;bottom:-4px;left:0;width:100%;opacity:0;pointer-events:none;transform:translateX(0)}
 .tok .scan::before{
   content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;border-radius:2px;
-  background:var(--gold);box-shadow:0 0 10px 1px rgba(255,172,51,.75);
+  background:var(--gold);box-shadow:0 0 10px 1px rgba(255,224,20,.75);
 }
 .oc-panel.is-on .tok .o{animation:tk-o .85s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(1.45s + var(--d,0s))}
 .oc-panel.is-on .tok .t{animation:tk-t .85s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(1.45s + var(--d,0s))}
@@ -319,7 +319,7 @@
   padding:76px max(24px, calc((100% - var(--maxw-wide)) / 2 + 24px)) 104px;
   border-top:1px solid var(--line-soft);
   background:
-    radial-gradient(52% 46% at 88% 100%, rgba(255,172,51,.07), transparent 72%),
+    radial-gradient(52% 46% at 88% 100%, rgba(255,224,20,.07), transparent 72%),
     radial-gradient(46% 42% at 6% 100%, rgba(2,131,145,.06), transparent 72%),
     linear-gradient(180deg,#fff 0%,var(--panel-2) 100%);
 }
@@ -407,7 +407,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
   border-radius:26px;overflow:hidden;color:#fff;
   background:
     radial-gradient(80% 46% at 100% 0%, rgba(2,131,145,.24), transparent 70%),
-    radial-gradient(60% 40% at 100% 100%, rgba(255,172,51,.09), transparent 72%),
+    radial-gradient(60% 40% at 100% 100%, rgba(255,224,20,.09), transparent 72%),
     linear-gradient(180deg,#062a5c 0%,#01204e 48%,#011839 100%);
   box-shadow:0 60px 160px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08);
   transform:translateY(18px) scale(.975);transition:transform .4s cubic-bezier(.2,.8,.25,1);
@@ -500,7 +500,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
 .tm-replay{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff}
 .tm-replay:hover{background:rgba(255,255,255,.2)}
 .tm-next{border:0;background:var(--gold);color:var(--ink)}
-.tm-next:hover{background:#ffbd5c}
+.tm-next:hover{background:#ffe86c}
 .tm-next .lbl{font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;opacity:.72}
 .tm-replay svg,.tm-next svg{width:18px;height:18px;flex:none}
 
@@ -725,13 +725,13 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
 .lf-filter{
   position:absolute;top:-22px;bottom:-22px;left:0;width:2px;margin-left:-1px;z-index:3;pointer-events:none;
   background:linear-gradient(180deg,transparent,var(--gold) 8%,var(--gold) 92%,transparent);
-  box-shadow:0 0 14px 1px rgba(255,172,51,.7),0 0 46px 6px rgba(255,172,51,.18);
+  box-shadow:0 0 14px 1px rgba(255,224,20,.7),0 0 46px 6px rgba(255,224,20,.18);
   opacity:0;transition:opacity .6s;will-change:transform;
 }
 .lf-filter.live{opacity:1}
 .lf-filter::after{
   content:"";position:absolute;left:50%;top:8px;width:9px;height:9px;margin-left:-4.5px;
-  border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,172,51,.22);
+  border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(255,224,20,.22);
 }
 .lf-filter b{
   position:absolute;left:12px;top:2px;white-space:nowrap;
@@ -743,7 +743,7 @@ html.tm-lock,html.tm-lock body{overflow:hidden}
   padding:24px 2px 0;font-family:var(--font-mono);font-size:.72rem;color:rgba(222,230,244,.78);
 }
 .lf-legend .key{display:inline-flex;align-items:center;gap:10px}
-.lf-legend .key::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(255,172,51,.7)}
+.lf-legend .key::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px rgba(255,224,20,.7)}
 /* reduced motion: no sweep and no blink; the markup's finished frame
    (every twin shown, every chip "Protected") stays */
 @media (prefers-reduced-motion:reduce){
@@ -913,7 +913,7 @@ section.rbx{
   border-radius:32px;padding:76px 64px 56px;color:#fff;
   background:
     radial-gradient(52% 58% at 92% 4%, rgba(51,95,255,.34), transparent 70%),
-    radial-gradient(42% 52% at 0% 100%, rgba(255,172,51,.1), transparent 70%),
+    radial-gradient(42% 52% at 0% 100%, rgba(255,224,20,.1), transparent 70%),
     linear-gradient(160deg,#07214f 0%,#041737 55%,#03122c 100%);
   box-shadow:0 50px 100px -50px rgba(1,32,78,.55);
 }
@@ -933,7 +933,7 @@ section.rbx{
 .rbx h2{margin-top:20px;color:#fff;font-size:clamp(2.3rem,4vw,3.4rem);line-height:1.04;letter-spacing:-.03em}
 .rbx-lede{margin-top:18px;font-size:1.08rem;line-height:1.62;color:rgba(232,238,248,.86);max-width:50ch}
 .rbx-ctas{margin-top:30px}
-.rbx-ctas .btn-gold{box-shadow:0 12px 30px -14px rgba(255,172,51,.6)}
+.rbx-ctas .btn-gold{box-shadow:0 12px 30px -14px rgba(255,224,20,.6)}
 .rbx-ctas .btn-gold:focus-visible,.rbx-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rbx-ghost{color:#fff;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.32)}
 .rbx-ghost:hover{background:rgba(255,255,255,.14);border-color:#fff}
@@ -1013,7 +1013,7 @@ section.rbx{
 /* the friendly opener: only the school-name bubble keeps the gold ring */
 .rc-me.rc-plain{box-shadow:none}
 .rc-note{
-  margin-top:9px;padding:9px 11px;border-radius:10px;background:rgba(255,172,51,.1);
+  margin-top:9px;padding:9px 11px;border-radius:10px;background:rgba(255,224,20,.1);
   font-size:.76rem;line-height:1.45;color:#eceef3;
 }
 .rc-note b{display:block;margin-bottom:2px;font-family:var(--font-mono);font-size:.6rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
@@ -1102,7 +1102,7 @@ section.rbx{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
     radial-gradient(42% 52% at 14% 8%, rgba(2,131,145,.22), transparent 70%),
-    radial-gradient(40% 48% at 88% 24%, rgba(255,172,51,.08), transparent 70%);
+    radial-gradient(40% 48% at 88% 24%, rgba(255,224,20,.08), transparent 70%);
 }
 .film-band .container{position:relative}
 .film-band .section-head{margin-bottom:44px}
@@ -1206,7 +1206,7 @@ section.rbx{
 }
 .so-card::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(40% 50% at 50% 0%, rgba(255,172,51,.12), transparent 70%);
+  background:radial-gradient(40% 50% at 50% 0%, rgba(255,224,20,.12), transparent 70%);
 }
 .so-card > *{position:relative}
 .so-penguin{position:absolute;left:50%;top:-66px;width:132px;height:132px;transform:translateX(-50%)}

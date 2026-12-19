@@ -149,7 +149,7 @@ footer carries it in its own markup: keep the `<p class="footer-credit">` line f
 `lp-template.html`.
 
 **Color.** Deep Navy `#01204E` for text and dark sections, Signal Teal `#028391` for actions,
-Penguin Gold `#ffac33` as the accent. Gold rules:
+Lumen Yellow `#ffe014` (token `--gold`) as the accent. Gold rules:
 
 1. About 10% of a surface at most; one gold moment per section is usually right.
 2. Allowed: eyebrow dots, the underline under one or two words of a headline (`<em>` in a hero

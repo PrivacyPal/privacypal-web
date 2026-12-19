@@ -31,16 +31,21 @@ Three core colors. Tokens live in `:root` in `assets/v3.css` (mirrored in
 |---|---|---|---|
 | `--ink` | `#01204E` | Deep Navy | Text, dark sections, authority |
 | `--teal` | `#028391` | Signal Teal | Actions: buttons, links, anything interactive |
-| `--gold` | `#FFAC33` | Penguin Gold | The accent: the exact color of the emoji's beak and feet |
+| `--gold` | `#FFE014` | Lumen Yellow | The accent: an electric yellow just short of neon, rgb(255, 224, 20) |
+
+Lumen Yellow replaced Penguin Gold `#FFAC33` on 2026-12-18 (Jason Melo). Token and class
+names keep `gold` (`--gold`, `.btn-gold`, `.mark-gold`, `.eyebrow.gold`) so no page markup
+changed; in this guide "gold" names the token family and the color is Lumen Yellow.
+`#FFAC33` now appears only in the penguin's own beak and feet, which are never recolored.
 
 Gold support tokens:
 
 | Token | Hex | Use |
 |---|---|---|
-| `--gold-deep` | `#E8941A` | Pressed state of gold fills, gold shading |
+| `--gold-deep` | `#EEC501` | Pressed state of gold fills, gold shading |
 | `--gold-ink` | `#8A5A00` | The only gold allowed as text on white or light (5.9:1) |
-| `--gold-tint` | `#FFF4E0` | Soft background wash for a callout or panel |
-| `--gold-soft` | `#FFE3B3` | Highlighter behind a word, chip fills |
+| `--gold-tint` | `#FDF9DE` | Soft background wash for a callout or panel |
+| `--gold-soft` | `#FBEFAC` | Highlighter behind a word, chip fills |
 
 Supporting colors (small amounts, for meaning and warmth): `--sage` `#4DA394`
 (trust, success), `--coral` `#D54751` (risk, one per section), `--ivory` `#F0ECC9`
@@ -52,21 +57,21 @@ The legacy accent class and token names are kept but remapped: `blue`≙teal,
 
 **The gold rules (gold is a slight accent, never a theme):**
 1. About 10% of any surface at most. One gold moment per section is usually right.
-2. Where gold belongs: the penguin's own beak and feet, eyebrow dots, a highlighter
+2. Where gold belongs: eyebrow dots, a highlighter
    behind one or two words, an underline under a key number, small badges ("Free",
    "New"), icon accent strokes or dots, focus rings, the active tab or toggle, thin
    rules, the stat number on a navy band.
-3. Gold as text only on navy or dark photography (8.5:1 on navy). On white, never gold
+3. Gold as text only on navy or dark photography (12.1:1 on navy). On white, never gold
    text; use `--gold-ink` for a small gold-family label.
 4. The primary button is teal (`.btn-primary`) on white and light grounds. On navy or
    a dark photo it may be gold with navy text (`.btn-gold`).
 5. Never gold with coral in the same element. Never a gold gradient on text.
 
-Contrast, measured (WCAG 2.1): navy on white 15.9:1, navy on `--gold-soft` 12.8:1, body
-text on white 9.3:1, gold on navy and navy on gold 8.5:1, navy on `--gold-deep` 6.6:1,
+Contrast, measured (WCAG 2.1): navy on white 15.9:1, navy on `--gold-soft` 13.7:1, gold
+on navy and navy on gold 12.1:1, navy on `--gold-deep` 9.6:1, body text on white 9.3:1,
 `--gold-ink` on white 5.9:1, `--teal-ink` on white 5.8:1, `--gold-ink` on `--gold-tint`
-5.4:1, muted on white 4.6:1, white on teal 4.5:1. Gold on white is 1.9:1: marks, dots
-and fills only, never text.
+5.6:1, muted on white 4.6:1, white on teal 4.5:1. Gold on white is 1.3:1: marks, dots
+and fills only, never text. Teal on gold is 3.4:1: text on a gold fill is always navy.
 
 ## The logo and the penguin
 
@@ -122,7 +127,7 @@ Rules:
   (`filter:brightness(0) invert(1)` erases the penguin). Never redraw, trace, recolor,
   flip, tilt, outline, shadow, stretch or animate the penguin, and never build the logo
   from an emoji and a typeface: where the logo goes, place the file.
-- **No gold tile.** On gold the penguin's beak and feet disappear. The white tile
+- **No gold tile.** On Lumen Yellow the penguin's gold beak and feet fade into the ground. The white tile
   (`app-icon.svg`) is the app icon and the avatar.
 - One penguin per view. It is a signature, not wallpaper: never a pattern, never props
   (no padlock, shield, key or badge), and no new poses: the penguin is exactly as

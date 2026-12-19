@@ -107,7 +107,7 @@ needs no code and is linked directly.
   mechanism-first (every claim names its mechanism). Short sentence-case headlines,
   imperative CTAs, affirmative copy, no em dashes.
 - **Color:** the PrivacyPal core (Deep Navy `#01204E` ink, Signal Teal `#028391`
-  actions, Penguin Gold `#ffac33` accent) with sage trust and ivory washes. Gold is
+  actions, Lumen Yellow `#ffe014` accent, token `--gold`) with sage trust and ivory washes. Gold is
   a slight accent (about 10% of a surface): eyebrow dots, the highlighter mark
   (`.hl-tang` / `.mark-gold`), one icon tile or number per section, the gold CTA on
   navy (`.btn-sun` / `.btn-gold`, always navy text). Never gold text on light

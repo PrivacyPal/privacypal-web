@@ -75,12 +75,12 @@
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font-family:var(--rbx-display);font-weight:600;font-size:1.04rem;
   padding:14px 28px;border-radius:999px;border:0;color:var(--ink,#01204e);
-  background:var(--gold,#ffac33);box-shadow:0 4px 0 var(--gold-deep,#e8941a);
+  background:var(--gold,#ffe014);box-shadow:0 4px 0 var(--gold-deep,#eec501);
   transition:transform .12s ease,box-shadow .12s ease,background .15s ease;
   white-space:nowrap;text-decoration:none;
 }
-.rbx-btn:hover{background:#ffbd5c;transform:translateY(-1px);box-shadow:0 5px 0 var(--gold-deep,#e8941a)}
-.rbx-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-deep,#e8941a)}
+.rbx-btn:hover{background:#ffe86c;transform:translateY(-1px);box-shadow:0 5px 0 var(--gold-deep,#eec501)}
+.rbx-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gold-deep,#eec501)}
 .rbx-btn.ghost{
   background:transparent;color:#fff;
   border:1.5px solid rgba(255,255,255,.34);box-shadow:none;

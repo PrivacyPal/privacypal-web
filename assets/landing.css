@@ -8,7 +8,7 @@
    buttons, gold utilities and pack components; this file only
    adds the lp-* layer.
 
-   Gold (Penguin Gold) rules, enforced here:
+   Gold (Lumen Yellow) rules, enforced here:
    - gold is an accent: eyebrow dots, the underline under one or
      two words in a headline, stat numbers on a navy band, focus
      rings on dark, and the primary CTA on navy or dark photos only
@@ -59,7 +59,7 @@ body.lp{background:var(--bg)}
 .lp-header.navy{background:rgba(1,32,78,.94);border-bottom-color:rgba(255,255,255,.08)}
 .lp-header.navy .lp-header-note{color:rgba(236,242,250,.72)}
 .lp-header.navy .btn-primary{background:var(--gold);color:var(--ink)}
-.lp-header.navy .btn-primary:hover{background:#ffbd5c}
+.lp-header.navy .btn-primary:hover{background:#ffe86c}
 .lp-header.navy :focus-visible{outline-color:var(--gold)}
 @media (max-width:640px){
   .lp-header-note{display:none}
@@ -153,7 +153,7 @@ body.lp{background:var(--bg)}
 .lp-hero.on-dark::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(42% 60% at 86% -6%, rgba(255,172,51,.16), transparent 70%),
+    radial-gradient(42% 60% at 86% -6%, rgba(255,224,20,.16), transparent 70%),
     radial-gradient(50% 62% at 12% 112%, rgba(2,131,145,.42), transparent 70%),
     radial-gradient(40% 50% at 64% 120%, rgba(77,163,148,.22), transparent 72%),
     linear-gradient(180deg,#01204e 0%,#021a40 100%);
@@ -178,7 +178,7 @@ body.lp{background:var(--bg)}
 .lp-hero.on-dark .lp-h2 em{color:#8fdcc9}
 /* on navy the primary CTA is gold (navy text, 8.4:1); the second is glass */
 .lp-hero.on-dark .btn-primary{background:var(--gold);color:var(--ink)}
-.lp-hero.on-dark .btn-primary:hover{background:#ffbd5c}
+.lp-hero.on-dark .btn-primary:hover{background:#ffe86c}
 .lp-hero.on-dark .btn-primary:active{background:var(--gold-deep)}
 .lp-hero.on-dark .btn-ghost{
   background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.34);
@@ -224,7 +224,7 @@ body.lp{background:var(--bg)}
 .lp-hero.on-dark.lp-hero--photo::before{
   z-index:1;
   background:
-    radial-gradient(56% 64% at 88% 12%, rgba(255,172,51,.14), transparent 62%),
+    radial-gradient(56% 64% at 88% 12%, rgba(255,224,20,.14), transparent 62%),
     linear-gradient(90deg, rgba(2,16,42,.95) 0%, rgba(2,20,50,.88) 28%, rgba(2,24,58,.56) 48%, rgba(2,26,62,.18) 68%, rgba(2,26,62,.08) 84%, rgba(2,22,54,.26) 100%),
     linear-gradient(180deg, rgba(2,14,38,.82) 0%, rgba(2,14,38,.3) 12%, rgba(2,14,38,0) 24%, rgba(2,14,38,0) 58%, rgba(2,12,34,.8) 100%);
 }
@@ -392,7 +392,7 @@ body.lp{background:var(--bg)}
 .lp-final-card::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(40% 70% at 92% -10%, rgba(255,172,51,.16), transparent 70%),
+    radial-gradient(40% 70% at 92% -10%, rgba(255,224,20,.16), transparent 70%),
     radial-gradient(46% 62% at 18% 112%, rgba(2,131,145,.42), transparent 70%),
     radial-gradient(36% 48% at 62% 120%, rgba(77,163,148,.2), transparent 72%);
 }
@@ -406,7 +406,7 @@ body.lp{background:var(--bg)}
 .lp-final-card h2{font-size:clamp(2rem,4vw,3rem);font-weight:500;letter-spacing:-.025em;line-height:1.05;max-width:20ch;margin:0 auto 16px;color:#fff;text-wrap:balance}
 .lp-final-card p{color:#c3cee0;font-size:1.06rem;line-height:1.6;max-width:54ch;margin:0 auto 30px}
 .lp-final-card .btn-primary{background:var(--gold);color:var(--ink)}
-.lp-final-card .btn-primary:hover{background:#ffbd5c}
+.lp-final-card .btn-primary:hover{background:#ffe86c}
 .lp-final-card .btn-primary:active{background:var(--gold-deep)}
 .lp-final-card .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.32)}
 .lp-final-card .btn-ghost:hover{border-color:#fff;color:#fff}

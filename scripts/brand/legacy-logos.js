@@ -160,7 +160,7 @@ function buildPack() {
     '3. Below 120px wide on screen, use the penguin alone (penguin.svg) or the app icon.',
     '4. On navy or dark photography use logo-white: the penguin keeps its colors, the wordmark turns',
     '   white. Never whiten the logo with a filter. No gold tile.',
-    '5. Colors: Deep Navy #01204E, Signal Teal #028391, Penguin Gold #FFAC33.',
+    '5. Colors: Deep Navy #01204E, Signal Teal #028391, Lumen Yellow #FFE014.',
     '6. Packs: Personal (free), Family and Max. The product is PrivacyPal.',
     '',
     'Questions: press@privacypal.ai',
