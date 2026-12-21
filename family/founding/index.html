@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Founding Families · 50% off your first year · PrivacyPal</title>
-<meta name="description" content="Founding Families get the Family pack at half price for a whole year. Choose the AI your kids use, protected today on Mac, Windows, iPhone, iPad and Android, now with Roblox protection on Mac and Windows computers, keep their real identity away from AI providers, and see how they are doing. Signals, never transcripts. Rated 5 stars on Google." />
+<meta name="description" content="Founding Families get the Family pack at half price for a whole year. Choose the AI your kids use, protected today on Mac, Windows, iPhone, iPad and Android, keep their real identity away from AI providers, and see how they are doing. Signals, never transcripts. Rated 5 stars on Google." />
 <!-- Campaign landing page for ads and social posts, and since the launch also the
      public Founding Families offer page: linked from the Family pages' announcement
      bar, from page copy across the site and from the sitemap, and indexable. It keeps its own minimal header and legal-only footer. -->
@@ -17,7 +17,6 @@
 <link href="../../assets/fonts/ibm-plex-mono.css" rel="stylesheet">
 <link rel="preconnect" href="https://automate.privacypal.ai" crossorigin>
 <link rel="stylesheet" href="../family.css"/>
-<link rel="stylesheet" href="../../assets/roblox.css"/>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PrivacyPal" />
 <meta property="og:url" content="https://privacypal.ai/family/founding/" />
@@ -47,7 +46,7 @@
      so it loads this itself, before its CTA script reads window.PPReferral. -->
 <script src="../../assets/referral.js"></script>
 <style>
-/* ---------- Landing-only layer (on top of family.css and roblox.css) ---------- */
+/* ---------- Landing-only layer (on top of family.css) ---------- */
 body{padding-bottom:0}
 h2,h3,.section-head .lede{text-wrap:balance}
 .btn{min-height:48px}
@@ -159,33 +158,18 @@ h2,h3,.section-head .lede{text-wrap:balance}
   content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);
   box-shadow:0 0 0 3px rgba(77,163,148,.2);animation:pulse 1.6s infinite;
 }
-.demo-tabs{
-  display:flex;gap:4px;margin-left:auto;padding:4px;
-  background:#fff;border:1px solid var(--line);border-radius:999px;
-}
-.demo-tab{
-  display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;
-  border:0;border-radius:999px;background:transparent;color:var(--muted);
+/* the AI app the demo runs in */
+.demo-app{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-left:auto;padding:0 16px 0 10px;
+  border-radius:999px;background:var(--ink);color:#fff;
   font-family:var(--font-display);font-weight:600;font-size:.92rem;
-  transition:background .15s ease,color .15s ease;
 }
-.demo-tab:hover{color:var(--ink)}
-.demo-tab[aria-selected="true"]{background:var(--ink);color:#fff}
-.demo-tab:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.demo-tab .ti{
+.demo-app .ti{
   width:26px;height:26px;border-radius:8px;flex:none;background:#fff;
   display:flex;align-items:center;justify-content:center;border:1px solid var(--line-soft);
 }
-.demo-tab .ti img{width:16px;height:16px}
-.demo-tab .ti.rbx{background:var(--rbx-0);border-color:var(--rbx-0);color:#fff}
-.demo-tab .ti.rbx svg{width:17px;height:17px}
-.demo-tab .nw{
-  font-family:var(--font-mono);font-size:.55rem;font-weight:600;letter-spacing:.08em;
-  background:var(--rbx-blue);color:#fff;border-radius:5px;padding:2px 5px;
-}
-.demo-scenes{display:grid}
-.demo-scene{grid-area:1/1;padding:18px 20px 18px;transition:opacity .25s ease}
-.demo-scene.off{opacity:0;visibility:hidden}
+.demo-app .ti img{width:16px;height:16px}
+.demo-scene{padding:18px 20px 18px}
 .demo-replay{
   display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;
   border:0;background:none;font-family:var(--font-mono);font-size:.7rem;color:var(--muted);
@@ -237,55 +221,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
   background:currentColor;animation:blink 1s steps(1) infinite;
 }
 
-/* Roblox scene (Roblox palette from roblox.css) */
-.rb{background:var(--rbx-0);border-radius:18px;overflow:hidden;color:var(--rbx-text);font-size:.9rem}
-.rb-head{
-  display:flex;align-items:center;gap:10px;padding:10px 14px;
-  background:var(--rbx-2);border-bottom:1px solid var(--rbx-line);
-}
-.rb-av{width:30px;height:30px;border-radius:8px;flex:none;position:relative;background:#a766f5;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
-.rb-av::before,.rb-av::after{content:"";position:absolute;top:10px;width:4px;height:6px;border-radius:2px;background:var(--rbx-0)}
-.rb-av::before{left:8px}
-.rb-av::after{right:8px}
-.rb-head b{display:block;font-size:.86rem;font-weight:600;color:#fff;line-height:1.2}
-.rb-head small{display:block;font-size:.68rem;color:var(--rbx-dim)}
-.rb-head .on{width:8px;height:8px;border-radius:50%;background:var(--rbx-green);margin-left:auto;box-shadow:0 0 0 3px rgba(57,197,130,.18)}
-.rb-body{padding:14px 14px 10px;display:flex;flex-direction:column;gap:9px;min-height:172px}
-.rb-msg{max-width:80%;padding:9px 13px;border-radius:15px;font-size:.88rem;line-height:1.4}
-.rb-msg.them{background:var(--rbx-3);color:var(--rbx-soft);border-bottom-left-radius:5px}
-.rb-msg.held{
-  margin-left:auto;background:transparent;color:var(--rbx-dim);
-  border:1.5px dashed rgba(242,186,42,.6);border-bottom-right-radius:5px;
-  text-decoration:line-through;text-decoration-color:rgba(242,186,42,.85);
-}
-.rb-note{
-  display:flex;gap:10px;align-items:flex-start;
-  background:rgba(242,186,42,.1);border:1px solid rgba(242,186,42,.34);
-  border-radius:13px;padding:10px 12px;
-}
-.rb-note .i{
-  width:28px;height:28px;border-radius:9px;flex:none;background:var(--rbx-yellow);color:var(--rbx-0);
-  display:flex;align-items:center;justify-content:center;
-}
-.rb-note .i svg{width:15px;height:15px}
-.rb-note b{display:block;font-size:.82rem;color:#fff;font-weight:600;line-height:1.3}
-.rb-note small{display:block;font-size:.76rem;color:var(--rbx-muted);line-height:1.4;margin-top:2px}
-.rb-input{
-  display:flex;align-items:center;gap:10px;margin:0 12px 12px;min-height:46px;
-  background:var(--rbx-2);border:1px solid var(--rbx-line);border-radius:12px;
-  padding:7px 8px 7px 13px;font-size:.88rem;color:var(--rbx-soft);
-}
-.rb-input .ph{color:var(--rbx-dim)}
-.rb-input .send{
-  margin-left:auto;width:30px;height:30px;border-radius:50%;flex:none;
-  background:var(--rbx-blue);color:#fff;display:flex;align-items:center;justify-content:center;
-}
-.rb-input .send svg{width:13px;height:13px}
-[data-phase="type"] .rb-msg.held,[data-phase="type"] .rb-note,[data-phase="type"] .rb-input .ph{display:none}
-[data-phase="held"] .rb-input [data-type]{display:none}
-[data-phase="held"] .rb-msg.held{animation:pop .4s ease both}
-[data-phase="held"] .rb-note{animation:pop .45s .3s ease both}
-
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes flag{0%{box-shadow:0 0 0 0 rgba(213,71,81,.45)}100%{box-shadow:0 0 0 7px rgba(213,71,81,0)}}
 @keyframes blink{50%{opacity:0}}
@@ -319,11 +254,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
 .offer ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin:14px 0 18px}
 .offer li{display:flex;gap:10px;font-size:.94rem;align-items:flex-start}
 .offer li svg{width:18px;height:18px;color:var(--sage-deep);flex:none;margin-top:3px}
-.offer li .rbx-tag{
-  display:inline-block;vertical-align:1px;margin-left:4px;
-  font-family:var(--font-mono);font-size:.56rem;font-weight:600;letter-spacing:.08em;
-  background:var(--rbx-blue);color:#fff;border-radius:5px;padding:2px 6px;
-}
 .offer .btn{width:100%}
 .offer .fine{font-size:.78rem;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5}
 .offer .guarantee{
@@ -356,7 +286,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
 }
 .see-ic img{width:18px;height:18px}
 .see-ic svg{width:19px;height:19px}
-.see-ic.rbx{background:var(--rbx-0);border-color:var(--rbx-0);color:#fff}
 .see-ic.hq{background:var(--sage-tint);border-color:var(--sage-tint);color:var(--sage-deep)}
 .see-list b{display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.25;color:var(--ink)}
 .see-list small{display:block;margin-top:3px;font-size:.88rem;line-height:1.5;color:var(--muted)}
@@ -396,7 +325,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
 .badges .p svg{width:15px;height:15px;color:var(--teal)}
 .badges i{width:4px;height:4px;border-radius:50%;background:var(--faint)}
 
-/* ================= COVERAGE + ROBLOX ================= */
+/* ================= COVERAGE ================= */
 /* every device the plan covers */
 .devrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:-18px auto 36px}
 .dev{
@@ -414,95 +343,11 @@ h2,h3,.section-head .lede{text-wrap:balance}
   border-radius:999px;padding:2px 8px;
 }
 @media(max-width:640px){.devrow{gap:8px;margin-top:-22px}.dev{font-size:.88rem;padding:5px 9px 5px 10px}}
-/* eight cards: keep them on one row at desktop width */
+/* the AI cards: keep them on one row at desktop width */
 @media(min-width:1000px){
   .ai-pals .pal-shelf{gap:14px}
   .ai-pals .pal-card{min-width:118px;padding:18px 16px 14px}
 }
-.rbx-box{
-  position:relative;overflow:hidden;isolation:isolate;
-  display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;
-  margin-top:46px;padding:46px 46px 40px;border-radius:30px;color:var(--rbx-text);
-  background:
-    radial-gradient(55% 75% at 88% 18%,rgba(51,95,255,.38),transparent 62%),
-    radial-gradient(45% 60% at 4% 104%,rgba(167,102,245,.2),transparent 70%),
-    var(--rbx-0);
-  box-shadow:0 40px 100px -40px rgba(1,16,42,.55);
-}
-.rbx-box::before{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68'%3E%3Crect x='22' y='22' width='24' height='24' rx='3' fill='none' stroke='%23d0d9fb' stroke-opacity='.075' stroke-width='2' transform='rotate(15 34 34)'/%3E%3C/svg%3E");
-  -webkit-mask-image:linear-gradient(115deg,transparent 18%,#000 70%);
-  mask-image:linear-gradient(115deg,transparent 18%,#000 70%);
-}
-.rbx-box h3{
-  font-family:var(--rbx-display);font-weight:600;color:#fff;
-  font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.1;letter-spacing:-.01em;margin:14px 0 12px;
-}
-.rbx-box .lead{font-size:1.04rem;line-height:1.6;color:var(--rbx-muted);max-width:54ch}
-.rl{list-style:none;margin:24px 0 0;display:flex;flex-direction:column;gap:15px}
-.rl li{display:flex;gap:13px;align-items:flex-start;font-size:.94rem;line-height:1.55;color:var(--rbx-soft)}
-.rl li b{color:#fff;font-weight:600}
-.rl-ico{
-  width:34px;height:34px;border-radius:11px;flex:none;margin-top:1px;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-}
-.rl-ico svg{width:17px;height:17px}
-.rl-ico.blue{background:var(--rbx-blue);box-shadow:0 3px 0 var(--rbx-blue-deep)}
-.rl-ico.green{background:var(--rbx-green-deep);box-shadow:0 3px 0 #015f35}
-.rl-ico.yellow{background:#c49315;box-shadow:0 3px 0 #815d00}
-.rl-ico.purple{background:#8b4fdc;box-shadow:0 3px 0 #5b2aa0}
-.rbx-box .rbx-actions{margin-top:28px}
-
-/* Parent HQ Roblox card (Family skin: it is the parent's side). Interactive. */
-.rhq{
-  background:#fffdf8;color:var(--ink);border-radius:24px;padding:18px 18px 16px;
-  box-shadow:0 34px 80px -26px rgba(0,0,0,.75);
-}
-.rhq-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.rhq-top .t{
-  width:34px;height:34px;border-radius:10px;flex:none;background:var(--rbx-0);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-}
-.rhq-top .t svg{width:20px;height:20px}
-.rhq-top b{display:block;font-family:var(--font-display);font-weight:600;font-size:1rem;line-height:1.2}
-.rhq-top small{display:block;font-family:var(--font-mono);font-size:.62rem;color:var(--muted);letter-spacing:.03em}
-.rhq-top .kid{
-  margin-left:auto;width:34px;height:34px;border-radius:11px;background:var(--gold);color:var(--ink);
-  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:.9rem;
-}
-.rsw{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
-  min-height:48px;padding:6px 2px;border:0;border-top:1px dashed var(--line);background:none;
-  font-family:var(--font-primary);font-size:.92rem;font-weight:500;color:var(--text);text-align:left;
-}
-.rsw small{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
-.rsw i{
-  position:relative;width:40px;height:24px;border-radius:999px;flex:none;
-  background:#d5d7dd;transition:background .2s ease;
-}
-.rsw i::after{
-  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s ease;
-}
-.rsw[aria-checked="true"] i{background:var(--rbx-green-deep)}
-.rsw[aria-checked="true"] i::after{left:19px}
-.rsw:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
-.rreq{
-  margin-top:8px;border-radius:16px;padding:12px 13px;
-  background:var(--navy-tint);border:1px solid #d9e1ee;
-}
-.rreq p{font-size:.86rem;line-height:1.4;color:var(--ink);font-weight:600}
-.rreq p small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
-.rreq-btns{display:flex;gap:8px;margin-top:10px}
-.rreq-btns button{
-  flex:1;min-height:44px;border-radius:12px;font-family:var(--font-display);font-weight:600;font-size:.9rem;
-}
-.rreq-btns .yes{background:var(--teal);color:#fff;border:0;box-shadow:0 3px 0 var(--teal-deep)}
-.rreq-btns .no{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
-.rreq-done{font-size:.84rem;color:var(--sage-deep);font-weight:600;margin-top:8px}
-.rhq-cap{margin-top:12px;text-align:center;font-family:var(--font-mono);font-size:.64rem;color:var(--rbx-dim)}
-.rbx-tm{max-width:760px;margin:16px auto 0;text-align:center;font-family:var(--font-mono);font-size:.66rem;line-height:1.7;color:var(--muted)}
 
 /* ================= REVIEWS ================= */
 .rv-grid{display:grid;grid-template-columns:1.05fr 1fr 1fr 1fr;gap:18px;align-items:stretch}
@@ -601,8 +446,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
 @media(max-width:1100px){
   .rv-grid{grid-template-columns:1fr 1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .rbx-box{grid-template-columns:1fr;gap:34px}
-  .rhq{max-width:440px;width:100%;margin:0 auto}
 }
 @media(max-width:960px){
   .lp-grid,.lp-show{grid-template-columns:1fr;gap:28px}
@@ -622,11 +465,9 @@ h2,h3,.section-head .lede{text-wrap:balance}
   .plabels{gap:8px;margin-top:20px}
   .plabel{font-size:.84rem}
   .rv-grid{grid-template-columns:1fr}
-  .rbx-box{padding:34px 20px 26px;border-radius:24px;margin-top:36px}
   .demo-top{padding:10px}
   .demo-label{display:none}
-  .demo-tabs{margin-left:0;width:100%}
-  .demo-tab{flex:1;justify-content:center;padding:0 10px}
+  .demo-app{margin-left:0}
   .demo-scene{padding:16px 14px}
   .see{padding:24px 20px}
   .offer{padding:22px 20px 20px}
@@ -639,7 +480,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
 }
 @media(prefers-reduced-motion:reduce){
   .demo-label::before,.caret::after{animation:none}
-  [data-phase] .dm-out mark,[data-phase] .rb-msg.held,[data-phase] .rb-note,[data-phase] .dm-in mark{animation:none}
+  [data-phase] .dm-out mark,[data-phase] .dm-in mark{animation:none}
 }
 </style>
 </head>
@@ -651,7 +492,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6 6.6.95-4.78 4.65 1.13 6.57L12 17.47l-5.9 3.1 1.13-6.57L2.45 9.35l6.6-.95z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-gmark" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
-    <symbol id="i-rbx" viewBox="0 0 32 32"><path fill="currentColor" fill-rule="evenodd" transform="rotate(15 16 16)" d="M8.6 6.5h14.8c1.16 0 2.1.94 2.1 2.1v14.8c0 1.16-.94 2.1-2.1 2.1H8.6a2.1 2.1 0 0 1-2.1-2.1V8.6c0-1.16.94-2.1 2.1-2.1zM13.4 13.4v5.2h5.2v-5.2z"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <!-- Line icons for chips, stat tiles and avatars (24px grid, 1.8 stroke). The penguin is the only emoji on the page. -->
     <symbol id="i-l-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.75 7.5-9.4V5.3L12 2.5 4.5 5.3v6.8c0 5.65 7.5 9.4 7.5 9.4z"/><polyline points="8.8 12 11 14.2 15.2 10"/></symbol>
@@ -691,7 +531,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
           <span class="eyebrow orange">Founding Families · half price for a whole year</span>
         </div>
         <h1>Their world is full of AI. <span class="hl-teal">You hold the keys.</span></h1>
-        <p class="lede">With the Family pack, PrivacyPal puts your guardrails on every AI your kids use, and now on Roblox. You choose what they can use, their real name, school and address never reach the AI, and you see how they are doing without reading their chats.</p>
+        <p class="lede">With the Family pack, PrivacyPal puts your guardrails on every AI your kids use. You choose what they can use, their real name, school and address never reach the AI, and you see how they are doing without reading their chats.</p>
         <div class="plabels">
           <span class="plabel big"><span class="em"><svg aria-hidden="true"><use href="#i-l-shield"/></svg></span><span><b>Tens of millions</b> of <span class="pl-long">sensitive </span>details protected</span></span>
           <span class="plabel teal pl-dev"><span class="em"><svg aria-hidden="true"><use href="#i-l-laptop"/></svg></span><span><b>Computers and phones</b> today</span></span>
@@ -716,7 +556,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
         <ul>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Up to 5 family members on Mac, Windows, iPhone, iPad and Android</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT, Claude, Gemini, Grok and Perplexity</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Roblox on Mac and Windows computers<span class="rbx-tag">NEW</span></span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Guardrails, Privacy Twins and Family Memory included</span></li>
         </ul>
 
@@ -736,65 +575,39 @@ h2,h3,.section-head .lede{text-wrap:balance}
 <section class="lp-showband wash-teal" aria-label="See PrivacyPal work">
   <div class="container">
     <div class="lp-show">
-      <!-- Product in action: plays itself once in view, tabs replay it. The final
-           state is in the markup, so it reads correctly without JavaScript. -->
+      <!-- Product in action: plays itself once in view, Replay restarts it. The
+           final state is in the markup, so it reads correctly without JavaScript. -->
       <div class="lp-demo">
         <div class="demo" id="demo">
           <div class="demo-top">
             <span class="demo-label">Watch it work, on the device</span>
-            <div class="demo-tabs" role="tablist" aria-label="Choose a demo">
-              <button class="demo-tab" role="tab" id="tab-ai" aria-selected="true" aria-controls="scene-ai" data-scene="ai"><span class="ti"><img src="../../assets/glyph-chatgpt.png" alt=""/></span>ChatGPT</button>
-              <button class="demo-tab" role="tab" id="tab-rbx" aria-selected="false" aria-controls="scene-rbx" data-scene="rbx" tabindex="-1"><span class="ti rbx"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span>Roblox<span class="nw">NEW</span></button>
-            </div>
+            <span class="demo-app"><span class="ti"><img src="../../assets/glyph-chatgpt.png" alt=""/></span>ChatGPT</span>
           </div>
-          <div class="demo-scenes">
-            <div class="demo-scene" id="scene-ai" role="tabpanel" aria-labelledby="tab-ai" data-phase="swap">
-              <div class="dm-in">
-                <div class="dm-cap">Your child types</div>
-                <p class="dm-line" data-type>Help me write a speech about me, <mark>Maya Lopez</mark>. I'm in 6th grade at <mark>Lincoln Middle School</mark> in <mark>Austin</mark>.</p>
-              </div>
-              <div class="dm-mid"><span class="sh"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Swapped on the device, before anything is sent</div>
-              <div class="dm-out">
-                <div class="dm-cap"><img src="../../assets/glyph-chatgpt.png" alt=""/>What ChatGPT receives</div>
-                <p class="dm-line">Help me write a speech about me, <mark>Alex Rivera</mark>. I'm in 6th grade at <mark>Washington Middle School</mark> in <mark>Denver</mark>.</p>
-              </div>
-              <div class="demo-foot">
-                <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT still helps with the speech. Maya's real name, school and city never reached ChatGPT.</span></p>
-                <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
-              </div>
+          <div class="demo-scene" id="scene-ai" data-phase="swap">
+            <div class="dm-in">
+              <div class="dm-cap">Your child types</div>
+              <p class="dm-line" data-type>Help me write a speech about me, <mark>Maya Lopez</mark>. I'm in 6th grade at <mark>Lincoln Middle School</mark> in <mark>Austin</mark>.</p>
             </div>
-
-            <div class="demo-scene off" id="scene-rbx" role="tabpanel" aria-labelledby="tab-rbx" data-phase="held">
-              <div class="rb">
-                <div class="rb-head"><span class="rb-av" aria-hidden="true"></span><span><b>BlockBuilder77</b><small>Roblox message</small></span><span class="on" aria-hidden="true"></span></div>
-                <div class="rb-body">
-                  <div class="rb-msg them">gg!! what school do u go to?</div>
-                  <div class="rb-msg held">Lincoln Middle, 6th grade</div>
-                  <div class="rb-note">
-                    <span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-                    <span><b>Not sent. PrivacyPal held this message.</b><small>Your school is on your family's never-share list. Ask a parent if you think it should go.</small></span>
-                  </div>
-                </div>
-                <div class="rb-input"><span data-type>Lincoln Middle, 6th grade</span><span class="ph">Message…</span><span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
-              </div>
-              <div class="demo-foot">
-                <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>On Mac and Windows computers, Roblox messages are checked before they send. Held, never rewritten, and nothing is stored.</span></p>
-                <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
-              </div>
+            <div class="dm-mid"><span class="sh"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>Swapped on the device, before anything is sent</div>
+            <div class="dm-out">
+              <div class="dm-cap"><img src="../../assets/glyph-chatgpt.png" alt=""/>What ChatGPT receives</div>
+              <p class="dm-line">Help me write a speech about me, <mark>Alex Rivera</mark>. I'm in 6th grade at <mark>Washington Middle School</mark> in <mark>Denver</mark>.</p>
+            </div>
+            <div class="demo-foot">
+              <p><svg aria-hidden="true"><use href="#i-check"/></svg><span>ChatGPT still helps with the speech. Maya's real name, school and city never reached ChatGPT.</span></p>
+              <button class="demo-replay" type="button" data-replay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>Replay</button>
             </div>
           </div>
         </div>
       </div>
 
       <!-- What the demo shows, beside it. Each line restates what this page
-           already says: the demo itself, and the Roblox and "spyware" answers
-           in the FAQ. -->
+           already says: the demo itself, and the "spyware" answer in the FAQ. -->
       <aside class="see" aria-label="What PrivacyPal does in the demo">
         <span class="eyebrow orange">What you&rsquo;re watching</span>
         <h3>Protection that runs on your kid&rsquo;s device</h3>
         <ul class="see-list">
           <li><span class="see-ic"><img src="../../assets/glyph-chatgpt.png" alt=""/></span><span><b>In AI chats</b><small>Their real name, school and city become Privacy Twins before the message leaves the device. ChatGPT, Gemini and Claude still help.</small></span></li>
-          <li><span class="see-ic rbx"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span><span><b>On Roblox</b><small>On Mac and Windows computers, anything on your never-share list is held before it sends, and your kid is told why.</small></span></li>
           <li><span class="see-ic hq"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>In Parent HQ</b><small>You see signals and wellbeing trends. Your kid can open their own view and see exactly what you see.</small></span></li>
         </ul>
       </aside>
@@ -825,13 +638,13 @@ h2,h3,.section-head .lede{text-wrap:balance}
   </div>
 </section>
 
-<!-- ================= COVERED EVERYWHERE: every AI, plus Roblox ================= -->
-<section class="section ai-pals" aria-label="Apps PrivacyPal protects for families">
+<!-- ================= COVERED EVERYWHERE: every AI, on every device the plan covers ================= -->
+<section class="section ai-pals" aria-label="AI apps PrivacyPal protects for families">
   <div class="container">
     <div class="section-head center reveal">
-      <span class="eyebrow">One app, their whole digital world</span>
-      <h2>Every AI they use. <span class="hl-teal">Now Roblox too.</span></h2>
-      <p class="lede">Kids don't live in one app or on one screen. Your guardrails follow them into the AI they already love, protected today on Mac, Windows, iPhone, iPad and Android, and now into Roblox, all from one Parent HQ.</p>
+      <span class="eyebrow">Nothing to ban</span>
+      <h2>Every AI they use. <span class="hl-teal">All protected.</span></h2>
+      <p class="lede">Kids don't live in one app or on one screen. Your guardrails follow them into the AI they already love, protected today on Mac, Windows, iPhone, iPad and Android, all from one Parent HQ.</p>
     </div>
     <div class="devrow reveal" role="list" aria-label="Devices covered">
       <span class="dev" role="listitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>Mac<span class="ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span></span>
@@ -861,49 +674,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
         <span class="pal-tile"><svg viewBox="0 0 32 32" fill="none" stroke="#01204e" stroke-width="2.7" stroke-linecap="round" aria-hidden="true"><path d="M16 5v22"/><path d="M6.5 10.5l19 11"/><path d="M25.5 10.5l-19 11"/></svg><span class="pal-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span>
         <b>Perplexity</b><small>protected</small>
       </div>
-      <div class="pal-card pal-rbx" role="listitem"><span class="pal-new">NEW</span><span class="pal-tile"><svg class="rbx-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" transform="rotate(15 16 16)" d="M8.6 6.5h14.8c1.16 0 2.1.94 2.1 2.1v14.8c0 1.16-.94 2.1-2.1 2.1H8.6a2.1 2.1 0 0 1-2.1-2.1V8.6c0-1.16.94-2.1 2.1-2.1zM13.4 13.4v5.2h5.2v-5.2z"/></svg><span class="pal-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></span><b>Roblox</b><small>protected</small></div>
     </div>
-
-    <!-- Roblox highlight. Claims follow family/roblox.html: shipping on Mac and
-         Windows computers, danger alerts early access, Roblox never twinned. -->
-    <div class="rbx-box reveal">
-      <div>
-        <span class="rbx-eyebrow">New · Roblox support is here</span>
-        <h3>Roblox, with <span class="rbx-hl">you holding the keys</span></h3>
-        <p class="lead">Kids don't stop at AI. The Family pack now carries your guardrails into Roblox, from the same Parent HQ, with the same promise: guardrails, not surveillance.</p>
-        <ul class="rl">
-          <li><span class="rl-ico blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><b>You decide who they talk to.</b> Play stays on. Chat, friend requests, voice and spending start off. Your kid asks, you decide.</span></li>
-          <li><span class="rl-ico green"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><span><b>Their details are held back.</b> On Mac and Windows computers, messages, profile text and group posts are checked before they send. Anything on your never-share list is held, never rewritten, and your kid is told why.</span></li>
-          <li><span class="rl-ico yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span><span><b>Trust, not spying.</b> We never ask for their Roblox password, never show you their messages, and never send their Roblox text to a server or an AI.</span></li>
-          <li><span class="rl-ico purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span><b>Danger alerts</b><span class="rbx-ea">EARLY ACCESS</span> A heads-up on grooming patterns, secrecy pressure, and pushes to move to another app or meet up.</span></li>
-        </ul>
-        <div class="rbx-actions">
-          <a class="rbx-btn" href="../roblox.html">See how Roblox protection works</a>
-        </div>
-        <p class="rbx-fine">Roblox protection runs on Mac and Windows computers today.</p>
-      </div>
-
-      <div>
-        <div class="rhq" aria-label="Parent HQ Roblox controls, a design preview you can try">
-          <div class="rhq-top">
-            <span class="t"><svg aria-hidden="true"><use href="#i-rbx"/></svg></span>
-            <span><b>Roblox · Maya</b><small>PARENT HQ · NAVIGATOR 10 TO 13</small></span>
-            <span class="kid" aria-hidden="true">M</span>
-          </div>
-          <button class="rsw" type="button" role="switch" aria-checked="true"><span>Play<small>Games and worlds</small></span><i aria-hidden="true"></i></button>
-          <button class="rsw" type="button" role="switch" aria-checked="false" data-sw="chat"><span>Chat<small>Messages with other players</small></span><i aria-hidden="true"></i></button>
-          <button class="rsw" type="button" role="switch" aria-checked="false"><span>Friend requests</span><i aria-hidden="true"></i></button>
-          <button class="rsw" type="button" role="switch" aria-checked="false"><span>Voice</span><i aria-hidden="true"></i></button>
-          <button class="rsw" type="button" role="switch" aria-checked="false"><span>Spending</span><i aria-hidden="true"></i></button>
-          <div class="rreq" data-req>
-            <p>Maya asked to turn on chat<small>Just now · from her own view</small></p>
-            <div class="rreq-btns"><button type="button" class="yes" data-req-yes>Allow</button><button type="button" class="no" data-req-no>Not now</button></div>
-          </div>
-        </div>
-        <p class="rhq-cap">Design preview · tap the switches</p>
-      </div>
-    </div>
-    <p class="rbx-tm">Roblox is a trademark of Roblox Corporation. PrivacyPal is not affiliated with, sponsored by or endorsed by Roblox.</p>
   </div>
 </section>
 
@@ -943,7 +714,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       </figure>
 
       <figure class="tcard reveal reveal-delay-3">
-        <span class="t-out">AI and Roblox covered</span>
+        <span class="t-out">All three covered</span>
         <blockquote>My three kids are on AI and Roblox every day. Now they're protected across all of it, and I didn't have to become the bad guy to do it.</blockquote>
         <figcaption><span class="av" style="background:var(--sage-tint);color:var(--sage-deep)"><svg aria-hidden="true"><use href="#i-l-user"/></svg></span><span><b>Dad of 3</b><small>Commercial banker</small></span></figcaption>
       </figure>
@@ -974,7 +745,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       <div class="fstep reveal reveal-delay-3">
         <div class="num">3</div><span class="mins">~5 min</span>
         <h4>Put a Pal on their devices</h4>
-        <p>Install on each Mac, Windows PC, iPhone, iPad or Android device your kids use; phones and tablets install by invitation, sent by email. They keep using their AI exactly as before. Using Roblox on a Mac or Windows PC? Its own setup step walks you through Roblox's parent settings too.</p>
+        <p>Install on each Mac, Windows PC, iPhone, iPad or Android device your kids use; phones and tablets install by invitation, sent by email. They keep using their AI exactly as before.</p>
       </div>
     </div>
   </div>
@@ -1029,7 +800,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
         <div class="deep-list">
           <div class="deep-item">
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span><b>You never see transcripts</b><p>Parent HQ shows which tools they used, what identity details were protected, and wellbeing trends. Never their words, in AI or in Roblox.</p></span>
+            <span><b>You never see transcripts</b><p>Parent HQ shows which tools they used, what identity details were protected, and wellbeing trends. Never their words.</p></span>
           </div>
           <div class="deep-item">
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -1065,7 +836,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
           </div>
           <div class="deep-item">
             <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span><b>The devices they use</b><p>Protected today on Mac, Windows, iPhone, iPad and Android, with phones and tablets installed by invitation. Up to 5 family members on one plan, plus Roblox on Mac and Windows computers.</p></span>
+            <span><b>The devices they use</b><p>Protected today on Mac, Windows, iPhone, iPad and Android, with phones and tablets installed by invitation. Up to 5 family members on one plan.</p></span>
           </div>
         </div>
       </div>
@@ -1093,7 +864,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Privacy Twins identity protection, on-device</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Family Memory with one-tap erase</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Works with ChatGPT, Gemini, Claude, Grok &amp; Perplexity</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Roblox switches and protection on Mac and Windows computers</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>Your Founding Family code, applied automatically</li>
       </ul>
       <a class="btn btn-key btn-lg" style="width:100%" href="https://family.privacypal.ai/signup?promo=FOUNDINGFAMILY-0926-496" data-signup>Start my free trial</a>
@@ -1123,11 +893,7 @@ h2,h3,.section-head .lede{text-wrap:balance}
       </details>
       <details>
         <summary>Is this spyware on my kid?</summary>
-        <div class="a">No, and we built it to be the opposite. PrivacyPal never shows you transcripts of what your child says to an AI or writes on Roblox. You see signals: which tools they used, what identity details we protected, and wellbeing trends. Your child can open their own view and see exactly what you see. Kids who know the deal don't need to hide.</div>
-      </details>
-      <details>
-        <summary>Does it work with Roblox?</summary>
-        <div class="a">Yes. Roblox gets its own switches in Parent HQ: play, chat, friend requests, voice and spending, with everything social starting off. On Mac and Windows computers, messages, profile text and group posts are checked before they send, and anything on your never-share list is held, never rewritten, with your kid told why. Their Roblox password stays theirs, and their messages stay private to them. Danger alerts for in-game chat are in early access. Roblox protection runs on Mac and Windows computers today. <a href="../roblox.html" style="color:var(--teal-ink);font-weight:600">More about Roblox protection</a>.</div>
+        <div class="a">No, and we built it to be the opposite. PrivacyPal never shows you transcripts of what your child says to an AI. You see signals: which tools they used, what identity details we protected, and wellbeing trends. Your child can open their own view and see exactly what you see. Kids who know the deal don't need to hide.</div>
       </details>
       <details>
         <summary>What exactly gets protected?</summary>
@@ -1139,11 +905,11 @@ h2,h3,.section-head .lede{text-wrap:balance}
       </details>
       <details>
         <summary>Which devices are covered today?</summary>
-        <div class="a">Mac and Windows computers, iPhone and iPad, and Android phones and tablets are all protected today, for up to 5 family members on one plan. Phones and tablets install by invitation, sent to you by email, through Apple TestFlight and Google Play testing. Roblox protection runs on Mac and Windows computers today.</div>
+        <div class="a">Mac and Windows computers, iPhone and iPad, and Android phones and tablets are all protected today, for up to 5 family members on one plan. Phones and tablets install by invitation, sent to you by email, through Apple TestFlight and Google Play testing.</div>
       </details>
       <details>
         <summary>Can I see it before I sign up?</summary>
-        <div class="a">Yes. The demo near the top of this page shows it at work: a message to ChatGPT with the real details swapped on the device, and a Roblox message held before it sends. Then see it on your own family&rsquo;s devices: your first 5 days are free, and we remind you before the trial ends. <a href="#demo" style="color:var(--teal-ink);font-weight:600">Watch the demo</a>.</div>
+        <div class="a">Yes. The demo near the top of this page shows it at work: a message to ChatGPT with the real details swapped on the device. Then see it on your own family&rsquo;s devices: your first 5 days are free, and we remind you before the trial ends. <a href="#demo" style="color:var(--teal-ink);font-weight:600">Watch the demo</a>.</div>
       </details>
       <details>
         <summary>What if it is not for us?</summary>
@@ -1173,7 +939,6 @@ h2,h3,.section-head .lede{text-wrap:balance}
     <span>© 2026 PrivacyPal. Guardrails, not surveillance.</span>
     <span><a href="../index.html" rel="nofollow">PrivacyPal for families</a><a href="../../privacy-policy.html" rel="nofollow">Privacy</a><a href="../../terms-of-service.html" rel="nofollow">Terms</a><a href="../../cookies.html" rel="nofollow" data-pp-consent-open>Cookie settings</a><a href="mailto:hi@privacypal.ai">hi@privacypal.ai</a></span>
     <address class="lpf-addr">PrivacyPal · 1601 Belvedere Rd, Suite E-300 · West Palm Beach, FL 33406 · United States</address>
-    <span class="lpf-addr">Roblox is a trademark of Roblox Corporation. PrivacyPal is not affiliated with, sponsored by or endorsed by Roblox.</span>
     <span class="lpf-addr lpf-credit">Penguin emoji graphic licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
   </div>
 </footer>
@@ -1230,24 +995,22 @@ h2,h3,.section-head .lede{text-wrap:balance}
   }
 })();
 
-/* Product demo (the band under the hero): type the child's line, flag the real details, show what the AI
-   (or Roblox) actually gets. Plays once in view and alternates scenes a few
-   times until the visitor takes over; tabs and Replay restart a scene. With
-   reduced motion it simply shows each scene's finished state. */
+/* Product demo (the band under the hero): type the child's line, flag the real
+   details, show what the AI actually gets. Plays once in view; Replay restarts
+   it. With reduced motion it simply shows the finished state. */
 (function(){
   'use strict';
   var demo = document.getElementById('demo');
-  if (!demo) return;
+  var scene = document.getElementById('scene-ai');
+  if (!demo || !scene) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var tabs = demo.querySelectorAll('.demo-tab');
-  var scenes = { ai: document.getElementById('scene-ai'), rbx: document.getElementById('scene-rbx') };
-  var FINAL = { ai: 'swap', rbx: 'held' };
-  var current = 'ai', touched = false, plays = 0, timers = [];
+  var line = scene.querySelector('[data-type]');
+  var timers = [];
 
   function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
   function stop(){ timers.forEach(clearTimeout); timers = []; }
 
-  // Each typed line is kept as text + <mark> segments so it can be re-typed.
+  // The typed line is kept as text + <mark> segments so it can be re-typed.
   function segs(el){
     if (!el._segs){
       el._segs = Array.prototype.map.call(el.childNodes, function(n){
@@ -1278,95 +1041,37 @@ h2,h3,.section-head .lede{text-wrap:balance}
       later(step, speed);
     })();
   }
-  Array.prototype.forEach.call(demo.querySelectorAll('[data-type]'), segs);
+  segs(line);
 
-  function select(name){
-    current = name;
-    Array.prototype.forEach.call(tabs, function(t){
-      var on = t.getAttribute('data-scene') === name;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    Object.keys(scenes).forEach(function(k){ scenes[k].classList.toggle('off', k !== name); });
-  }
-  function finish(name){
-    var line = scenes[name].querySelector('[data-type]');
-    render(line, 1e6);
-    line.classList.remove('caret');
-    scenes[name].setAttribute('data-phase', FINAL[name]);
-  }
-  function auto(){
-    if (touched || plays >= 4) return;
-    play(current === 'ai' ? 'rbx' : 'ai');
-  }
-  function play(name){
+  function play(){
     stop();
-    select(name);
-    var scene = scenes[name];
-    if (reduce){ finish(name); return; }
-    plays += 1;
-    var line = scene.querySelector('[data-type]');
+    if (reduce){
+      render(line, 1e6);
+      line.classList.remove('caret');
+      scene.setAttribute('data-phase', 'swap');
+      return;
+    }
     scene.setAttribute('data-phase', 'type');
     render(line, 0);
-    if (name === 'ai'){
-      typeLine(line, 26, function(){
-        later(function(){ scene.setAttribute('data-phase', 'flag'); }, 250);
-        later(function(){ scene.setAttribute('data-phase', 'swap'); }, 1350);
-        later(auto, 5200);
-      });
-    } else {
-      typeLine(line, 55, function(){
-        later(function(){ scene.setAttribute('data-phase', 'held'); }, 450);
-        later(auto, 5600);
-      });
-    }
+    typeLine(line, 26, function(){
+      later(function(){ scene.setAttribute('data-phase', 'flag'); }, 250);
+      later(function(){ scene.setAttribute('data-phase', 'swap'); }, 1350);
+    });
   }
 
-  Array.prototype.forEach.call(tabs, function(t, i){
-    t.addEventListener('click', function(){ touched = true; play(t.getAttribute('data-scene')); });
-    t.addEventListener('keydown', function(e){
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      next.focus();
-      touched = true;
-      play(next.getAttribute('data-scene'));
-    });
-  });
   Array.prototype.forEach.call(demo.querySelectorAll('[data-replay]'), function(b){
-    b.addEventListener('click', function(){ touched = true; play(current); });
+    b.addEventListener('click', play);
   });
 
   if (reduce) return;
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      if (entries[0].isIntersecting){ io.disconnect(); play('ai'); }
+      if (entries[0].isIntersecting){ io.disconnect(); play(); }
     }, { threshold: .35 });
     io.observe(demo);
   } else {
-    play('ai');
+    play();
   }
-})();
-
-/* Parent HQ Roblox card: a design preview the visitor can poke at. */
-(function(){
-  'use strict';
-  Array.prototype.forEach.call(document.querySelectorAll('.rsw'), function(sw){
-    sw.addEventListener('click', function(){
-      sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') === 'true' ? 'false' : 'true');
-    });
-  });
-  var req = document.querySelector('[data-req]');
-  if (!req) return;
-  function answer(text, chatOn){
-    if (chatOn){ var chat = document.querySelector('.rsw[data-sw="chat"]'); if (chat) chat.setAttribute('aria-checked', 'true'); }
-    req.innerHTML = '';
-    var p = document.createElement('p');
-    p.className = 'rreq-done';
-    p.textContent = text;
-    req.appendChild(p);
-  }
-  req.querySelector('[data-req-yes]').addEventListener('click', function(){ answer('Chat is on. Maya sees that you said yes.', true); });
-  req.querySelector('[data-req-no]').addEventListener('click', function(){ answer('Maya sees "not now". She can ask again anytime.', false); });
 })();
 </script>
 </body>
