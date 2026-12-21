@@ -1,6 +1,7 @@
 /* PrivacyPal homepage behaviors (index.html only).
 
-   1. The hero console. Three scenes (Family, Business, You) cross through
+   1. The hero console. Three scenes in two lanes, Business first (Business;
+      then Consumer: Family, You), cross through
       navy behind one headline: the outgoing photo is gone before the
       incoming one starts, so two faces never overlap. The tabs are the
       progress indicator; the pause control sits outside the tablist. Each
@@ -61,15 +62,15 @@
        renders at least as wide as its real value, so the finished swap
        hugs its text. */
     var PROMPTS = [
-      [ /* Family */
-        { ai:'gemini', to:'To Gemini · family laptop', p:["Make up a story about me, ",["Mia Thompson","Ava Richardson"],", and my dog at ",["14 Alder Lane","22 Birch Lane"],"."], foot:'Her real name and address never reach Gemini.' },
-        { ai:'chatgpt', to:'To ChatGPT · family computer', p:["My school is ",["Lincoln Elementary","Brookfield Academy"],". Quiz me on my spelling words."], foot:'The real school name never reaches ChatGPT.' },
-        { ai:'gemini', to:"To Gemini · kid's tablet", p:["My birthday is ",["June 3, 2017","April 9, 2017"],". Plan a party for my class."], foot:'The real birthday never reaches Gemini.' }
-      ],
       [ /* Business */
         { ai:'copilot', to:'To Copilot · work laptop', p:["Summarize 90 days of wires for ",["Dana Whitfield","Grace Holloway"],", account ",["0047 8821 9360","0093 4586 2737"],"."], foot:"The client's real name and account never reach Copilot." },
         { ai:'chatgpt', to:'To ChatGPT · work laptop', p:["Draft a reply to ",["Priya Raman","Laura Haynes"]," about her new loan terms."], foot:"The client's real name never reaches ChatGPT." },
         { ai:'claude', to:'To Claude · work laptop', p:["Review the term sheet for ",["Harbor Point Capital","Westbrook Lane Group"]," before Friday."], foot:'The real company name never reaches Claude.' }
+      ],
+      [ /* Family */
+        { ai:'gemini', to:'To Gemini · family laptop', p:["Make up a story about me, ",["Mia Thompson","Ava Richardson"],", and my dog at ",["14 Alder Lane","22 Birch Lane"],"."], foot:'Her real name and address never reach Gemini.' },
+        { ai:'chatgpt', to:'To ChatGPT · family computer', p:["My school is ",["Lincoln Elementary","Brookfield Academy"],". Quiz me on my spelling words."], foot:'The real school name never reaches ChatGPT.' },
+        { ai:'gemini', to:"To Gemini · kid's tablet", p:["My birthday is ",["June 3, 2017","April 9, 2017"],". Plan a party for my class."], foot:'The real birthday never reaches Gemini.' }
       ],
       [ /* You */
         { ai:'chatgpt', to:'To ChatGPT · your laptop', p:["Write a dispute letter for the $412 charge on my card ",["4539 2210 8841 7720","4716 0093 5512 3348"],"."], foot:'Your real card number never reaches ChatGPT.' },
@@ -213,15 +214,15 @@
        list is the static markup (the no-JS and reduced-motion frame). The
        Family examples follow the 7-to-17 casting (REBRAND-SPEC section 17). */
     var DATA = [
-      [ /* Family */
-        ["I'm ",["Maya Chen","Ella Brooks"]," and I go to ",["Lakeview Middle","Westbrook Middle"],". Help me plan my science fair project."],
-        ["My little brother ",["Noah Chen","Owen Brooks"]," is turning nine. Write him a birthday poem."],
-        ["We live at ",["14 Harbor Lane","22 Willow Lane"],". What can I build for the science fair?"]
-      ],
       [ /* Business */
         ["Draft a discharge note for ",["Robert Alvarez","Thomas Kendall"],", born ",["04/12/1961","09/27/1958"],"."],
         ["Summarize last month's wires on account ",["4417 2093 8816","7302 5518 0094"]," for the audit."],
         ["Review the term sheet for ",["Harbor Point Capital","Westbrook Lane Group"]," before Friday."]
+      ],
+      [ /* Family */
+        ["I'm ",["Maya Chen","Ella Brooks"]," and I go to ",["Lakeview Middle","Westbrook Middle"],". Help me plan my science fair project."],
+        ["My little brother ",["Noah Chen","Owen Brooks"]," is turning nine. Write him a birthday poem."],
+        ["We live at ",["14 Harbor Lane","22 Willow Lane"],". What can I build for the science fair?"]
       ],
       [ /* You */
         ["Is this charge on my card ",["4532 7781 0926 3318","4916 2045 8873 1150"]," a scam?"],

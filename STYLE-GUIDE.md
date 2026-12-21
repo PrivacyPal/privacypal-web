@@ -188,15 +188,22 @@ Rules:
 
 2. **Never** hand-write a nav or footer; the slots and `assets/v3.js` inject them (the
    announcement bar, nav with mega menus, mobile menu, footer, the one download modal and
-   the demo modal). The menus are Product (One app, three packs; Access; Use cases),
-   Platform (Identify, Protect, Govern), Pricing and Company, and the footer mirrors
-   them. The slot reserves the chrome's height so nothing jumps. The footer
+   the demo modal). The menus are Product, Platform (Identify, Protect, Govern), Pricing
+   and Company. Product shows PrivacyPal's two lanes, and **Business always comes
+   first**: Business on navy (the Max pack, Cloud, the SDK, the industries) and Consumer
+   on warm cream (the Family pack with Roblox protection, then Personal), each under a
+   photo from `assets/lanes/` (built by `scripts/home/home_lanes.py`), with one row for
+   both under them. The mobile menu stacks the same two lanes, and the footer leads its
+   link area with them. "Business" and "Consumer" are audiences, never pack names. The
+   homepage follows the same order (hero tabs, One filter, packs, then the Business
+   chapter before the Consumer chapter). The lane styles are the "Two lanes" block in
+   `assets/v3.css`. The slot reserves the chrome's height so nothing jumps. The footer
    carries the company address (`.footer-addr`). The same address appears in the
    Headquarters card on `contact.html` and in the one-line footers of the `lp-*` landing
    pages, `family/founding/` and `partners/`. If it ever changes, change all of them,
    plus the `PostalAddress` JSON-LD in `contact.html`. Edits to the Announcement, Nav,
-   Footer or Modal sections of `assets/v3.css` (and to the tokens) are mirrored in
-   `assets/family-chrome.css` in the same change.
+   Two lanes, Footer or Modal sections of `assets/v3.css` (and to the tokens) are
+   mirrored in `assets/family-chrome.css` in the same change.
 3. Assets are referenced from the site root: `assets/...` on root pages, `../assets/...`
    from a subdirectory (`v3.js` derives its own prefix for the chrome).
 4. Links between pages are plain relative (`business.html`, `pricing.html`).

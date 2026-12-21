@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PrivacyPal: protect your family, your business and yourself from AI</title>
+<title>PrivacyPal: protect your business, your family and yourself from AI</title>
 <meta name="description" content="PrivacyPal is the filter between your data and every AI. On your device." />
 <link rel="icon" href="assets/favicon.ico" sizes="any"/>
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"/>
@@ -12,24 +12,24 @@
 <link rel="canonical" href="https://privacypal.ai/"/>
 <link href="assets/fonts/ibm-plex-mono.css" rel="stylesheet">
 <link rel="preload" href="assets/fonts/OverusedGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
-<!-- The opening scene (Family) is the largest paint: fetch the right crop first -->
-<link rel="preload" as="image" type="image/webp" href="assets/home/scene-family-m.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="assets/home/scene-family-960.webp" media="(min-width: 761px) and (max-width: 980px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/webp" href="assets/home/scene-family-1600.webp" media="(min-width: 981px)" fetchpriority="high">
+<!-- The opening scene (Business) is the largest paint: fetch the right crop first -->
+<link rel="preload" as="image" type="image/webp" href="assets/home/scene-business-m.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/home/scene-business-960.webp" media="(min-width: 761px) and (max-width: 980px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/home/scene-business-2000.webp" media="(min-width: 981px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/v3.css"/>
 <link rel="stylesheet" href="assets/home/home.css"/>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="PrivacyPal" />
 <meta property="og:url" content="https://privacypal.ai/" />
-<meta property="og:title" content="PrivacyPal: protect your family, your business and yourself from AI" />
-<meta property="og:description" content="One app between your data and every AI. On your device, PrivacyPal swaps names, numbers and secrets for Privacy Twins. Personal is free; add the Family or Max pack. The same technology that protects 140+ companies." />
+<meta property="og:title" content="PrivacyPal: protect your business, your family and yourself from AI" />
+<meta property="og:description" content="One app between your data and every AI. On your device, PrivacyPal swaps names, numbers and secrets for Privacy Twins. Max for your business, Family for your household, and Personal is free. The same technology that protects 140+ companies." />
 <meta property="og:image" content="https://privacypal.ai/assets/brand/og/og-home.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="PrivacyPal: protect your family, your business and yourself from AI." />
+<meta property="og:image:alt" content="PrivacyPal: one app for your business, your family and you." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="PrivacyPal: protect your family, your business and yourself from AI" />
-<meta name="twitter:description" content="One app between your data and every AI. Personal is free; add the Family or Max pack. The same technology that protects 140+ companies." />
+<meta name="twitter:title" content="PrivacyPal: protect your business, your family and yourself from AI" />
+<meta name="twitter:description" content="One app between your data and every AI. Max for your business, Family for your household, and Personal is free. The same technology that protects 140+ companies." />
 <meta name="twitter:image" content="https://privacypal.ai/assets/brand/og/og-home.png" />
 <!-- The customer stories under the logo marquee, for video search -->
 <script type="application/ld+json">
@@ -51,32 +51,34 @@
 
 <div id="site-nav-slot"></div>
 
-<!-- ================= HERO · THREE LIVES, ONE FILTER =================
-     Three scenes (Family, Business, You) cross through navy behind one
-     headline. The console shows the Privacy Twin swap for each scene and
-     which pack is doing the work. Scenes 2 and 3 load after the first paint
+<!-- ================= HERO · TWO LANES, ONE FILTER =================
+     PrivacyPal's two lanes, Business first: Business (Max) and Consumer
+     (Family, then Personal). Three scenes (Business, Family, You) cross
+     through navy behind one headline; the tabs are grouped under their
+     lane. The console shows the Privacy Twin swap for each scene and which
+     pack is doing the work. Scenes 2 and 3 load after the first paint
      (assets/home/home.js). Photos are stand-ins: see data-standin. -->
 <header class="oc-hero" id="oc-hero" aria-labelledby="oc-title">
 
   <div class="oc-stage" aria-hidden="true">
-    <figure class="oc-shot s-family is-on" data-scene="0">
+    <figure class="oc-shot s-business is-on" data-scene="0">
       <picture>
-        <source media="(max-width: 760px)" type="image/webp" srcset="assets/home/scene-family-m.webp">
-        <source media="(max-width: 760px)" srcset="assets/home/scene-family-m.jpg">
-        <source media="(max-width: 980px)" type="image/webp" srcset="assets/home/scene-family-960.webp">
-        <source media="(max-width: 980px)" srcset="assets/home/scene-family-960.jpg">
-        <source type="image/webp" srcset="assets/home/scene-family-1600.webp">
-        <img src="assets/home/scene-family-1600.jpg" data-source="homework-boy.jpg" data-standin="assets/photos/hero-home.jpg" alt="" width="1600" height="1000" fetchpriority="high" decoding="async">
+        <source media="(max-width: 760px)" type="image/webp" srcset="assets/home/scene-business-m.webp">
+        <source media="(max-width: 760px)" srcset="assets/home/scene-business-m.jpg">
+        <source media="(max-width: 980px)" type="image/webp" srcset="assets/home/scene-business-960.webp">
+        <source media="(max-width: 980px)" srcset="assets/home/scene-business-960.jpg">
+        <source type="image/webp" srcset="assets/home/scene-business-2000.webp">
+        <img src="assets/home/scene-business-2000.jpg" data-standin="assets/photos/hero-work.jpg" alt="" width="2000" height="1180" fetchpriority="high" decoding="async">
       </picture>
     </figure>
-    <figure class="oc-shot s-business" data-scene="1">
+    <figure class="oc-shot s-family" data-scene="1">
       <picture>
-        <source media="(max-width: 760px)" type="image/webp" data-srcset="assets/home/scene-business-m.webp">
-        <source media="(max-width: 760px)" data-srcset="assets/home/scene-business-m.jpg">
-        <source media="(max-width: 980px)" type="image/webp" data-srcset="assets/home/scene-business-960.webp">
-        <source media="(max-width: 980px)" data-srcset="assets/home/scene-business-960.jpg">
-        <source type="image/webp" data-srcset="assets/home/scene-business-2000.webp">
-        <img data-src="assets/home/scene-business-2000.jpg" data-standin="assets/photos/hero-work.jpg" alt="" width="2000" height="1180" decoding="async">
+        <source media="(max-width: 760px)" type="image/webp" data-srcset="assets/home/scene-family-m.webp">
+        <source media="(max-width: 760px)" data-srcset="assets/home/scene-family-m.jpg">
+        <source media="(max-width: 980px)" type="image/webp" data-srcset="assets/home/scene-family-960.webp">
+        <source media="(max-width: 980px)" data-srcset="assets/home/scene-family-960.jpg">
+        <source type="image/webp" data-srcset="assets/home/scene-family-1600.webp">
+        <img data-src="assets/home/scene-family-1600.jpg" data-source="homework-boy.jpg" data-standin="assets/photos/hero-home.jpg" alt="" width="1600" height="1000" decoding="async">
       </picture>
     </figure>
     <figure class="oc-shot s-you" data-scene="2">
@@ -94,8 +96,8 @@
 
   <div class="oc-in">
     <div class="oc-copy">
-      <span class="eyebrow">One app · Every AI · Home and work</span>
-      <h1 id="oc-title">Protect <span class="oc-k is-on" data-k="0">your family</span>,<br class="oc-br"> <span class="oc-k" data-k="1">your business</span> and<br class="oc-br"> <span class="oc-k" data-k="2">yourself</span> from AI.</h1>
+      <span class="eyebrow">One app · Every AI · Work and home</span>
+      <h1 id="oc-title">Protect <span class="oc-k is-on" data-k="0">your business</span>,<br class="oc-br"> <span class="oc-k" data-k="1">your family</span> and<br class="oc-br"> <span class="oc-k" data-k="2">yourself</span> from AI.</h1>
       <p class="oc-lede">PrivacyPal is the filter between your data and every AI. On your device.</p>
       <div class="btn-row oc-ctas">
         <a class="btn btn-gold btn-lg" href="download.html" data-cta="download">
@@ -106,30 +108,37 @@
       </div>
       <div class="oc-packline on-dark">
         <ul class="oc-chips" aria-label="Packs and prices">
-          <li><a class="pack-chip personal" href="pricing.html#personal">Personal · Free</a></li>
-          <li><a class="pack-chip family" href="pricing.html#family">Family · $9.99/mo</a></li>
           <li><a class="pack-chip business" href="pricing.html#business">Max · $34/user/mo</a></li>
+          <li><a class="pack-chip family" href="pricing.html#family">Family · $9.99/mo</a></li>
+          <li><a class="pack-chip personal" href="pricing.html#personal">Personal · Free</a></li>
         </ul>
         <p class="oc-fine">Personal is free on Mac and Windows · no card, no trial clock</p>
       </div>
 
       <div class="oc-nav">
-        <div class="oc-tabs" role="tablist" aria-label="Who PrivacyPal protects">
-          <button class="oc-tab is-on" type="button" role="tab" id="oc-t0" aria-controls="oc-p0" aria-selected="true">
-            <span class="oc-bar" aria-hidden="true"><i></i></span>
-            <img class="oc-th" src="assets/home/thumb-family.webp" data-source="homework-boy.jpg" data-standin="assets/photos/hero-home.jpg" alt="" width="40" height="40">
-            <span class="oc-tl"><b><span class="lg">Your family</span><span class="sh">Family</span></b><small><span class="lg">Family · </span>$9.99/mo</small></span>
-          </button>
-          <button class="oc-tab" type="button" role="tab" id="oc-t1" aria-controls="oc-p1" aria-selected="false" tabindex="-1">
-            <span class="oc-bar" aria-hidden="true"><i></i></span>
-            <img class="oc-th" src="assets/home/thumb-business.webp" data-standin="assets/photos/hero-work.jpg" alt="" width="40" height="40">
-            <span class="oc-tl"><b><span class="lg">Your business</span><span class="sh">Work</span></b><small><span class="lg">Max · </span>$34/user/mo</small></span>
-          </button>
-          <button class="oc-tab" type="button" role="tab" id="oc-t2" aria-controls="oc-p2" aria-selected="false" tabindex="-1">
-            <span class="oc-bar" aria-hidden="true"><i></i></span>
-            <img class="oc-th" src="assets/home/thumb-emperor.webp" alt="" width="40" height="40">
-            <span class="oc-tl"><b>You</b><small><span class="lg">Personal · </span>Free</small></span>
-          </button>
+        <div class="oc-lanes-wrap">
+          <!-- the two lanes over their tabs: Business, then Consumer -->
+          <div class="oc-lanes" aria-hidden="true">
+            <span class="oc-lane biz">Business</span>
+            <span class="oc-lane con">Consumer</span>
+          </div>
+          <div class="oc-tabs" role="tablist" aria-label="Who PrivacyPal protects">
+            <button class="oc-tab biz is-on" type="button" role="tab" id="oc-t0" aria-controls="oc-p0" aria-selected="true">
+              <span class="oc-bar" aria-hidden="true"><i></i></span>
+              <img class="oc-th" src="assets/home/thumb-business.webp" data-standin="assets/photos/hero-work.jpg" alt="" width="40" height="40">
+              <span class="oc-tl"><b><span class="sr">Business: </span><span class="lg">Your business</span><span class="sh">Work</span></b><small><span class="lg">Max · </span>$34/user/mo</small></span>
+            </button>
+            <button class="oc-tab con" type="button" role="tab" id="oc-t1" aria-controls="oc-p1" aria-selected="false" tabindex="-1">
+              <span class="oc-bar" aria-hidden="true"><i></i></span>
+              <img class="oc-th" src="assets/home/thumb-family.webp" data-source="homework-boy.jpg" data-standin="assets/photos/hero-home.jpg" alt="" width="40" height="40">
+              <span class="oc-tl"><b><span class="sr">Consumer: </span><span class="lg">Your family</span><span class="sh">Family</span></b><small><span class="lg">Family · </span>$9.99/mo</small></span>
+            </button>
+            <button class="oc-tab con" type="button" role="tab" id="oc-t2" aria-controls="oc-p2" aria-selected="false" tabindex="-1">
+              <span class="oc-bar" aria-hidden="true"><i></i></span>
+              <img class="oc-th" src="assets/home/thumb-emperor.webp" alt="" width="40" height="40">
+              <span class="oc-tl"><b><span class="sr">Consumer: </span>You</b><small><span class="lg">Personal · </span>Free</small></span>
+            </button>
+          </div>
         </div>
         <button class="oc-pause" type="button" aria-label="Pause the scenes" aria-pressed="false">
           <svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".8"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".8"/></svg>
@@ -150,18 +159,6 @@
 
           <div class="oc-panel is-on" id="oc-p0" role="tabpanel" aria-labelledby="oc-t0">
             <div class="oc-ctx">
-              <span class="pack-chip family">Family pack</span>
-              <span class="oc-state"><span class="s1">Checking prompt</span><span class="s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="n">2 Privacy Twins</span></span></span>
-            </div>
-            <div class="oc-prompt">
-              <span class="oc-to"><img src="assets/glyph-gemini.png" alt="" width="14" height="14">To Gemini · family laptop</span>
-              <p>Make up a story about me, <span class="tok"><span class="o">Mia Thompson</span><span class="t"><span class="sr"> becomes </span>Ava Richardson</span><i class="scan" aria-hidden="true"></i></span>, and my dog at <span class="tok" style="--d:.45s"><span class="o">14 Alder Lane</span><span class="t"><span class="sr"> becomes </span>22 Birch Lane</span><i class="scan" aria-hidden="true"></i></span>.</p>
-            </div>
-            <div class="oc-foot"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="ft"><b>Swapped on this device.</b> Her real name and address never reach Gemini.</span></div>
-          </div>
-
-          <div class="oc-panel" id="oc-p1" role="tabpanel" aria-labelledby="oc-t1" aria-hidden="true">
-            <div class="oc-ctx">
               <span class="pack-chip business">Max pack</span>
               <span class="oc-state"><span class="s1">Checking prompt</span><span class="s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="n">2 Privacy Twins</span></span></span>
             </div>
@@ -170,6 +167,18 @@
               <p>Summarize 90 days of wires for <span class="tok"><span class="o">Dana Whitfield</span><span class="t"><span class="sr"> becomes </span>Grace Holloway</span><i class="scan" aria-hidden="true"></i></span>, account <span class="tok" style="--d:.45s"><span class="o">0047 8821 9360</span><span class="t"><span class="sr"> becomes </span>0093 4586 2737</span><i class="scan" aria-hidden="true"></i></span>.</p>
             </div>
             <div class="oc-foot"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="ft"><b>Swapped on this device.</b> The client's real name and account never reach Copilot.</span></div>
+          </div>
+
+          <div class="oc-panel" id="oc-p1" role="tabpanel" aria-labelledby="oc-t1" aria-hidden="true">
+            <div class="oc-ctx">
+              <span class="pack-chip family">Family pack</span>
+              <span class="oc-state"><span class="s1">Checking prompt</span><span class="s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="n">2 Privacy Twins</span></span></span>
+            </div>
+            <div class="oc-prompt">
+              <span class="oc-to"><img src="assets/glyph-gemini.png" alt="" width="14" height="14">To Gemini · family laptop</span>
+              <p>Make up a story about me, <span class="tok"><span class="o">Mia Thompson</span><span class="t"><span class="sr"> becomes </span>Ava Richardson</span><i class="scan" aria-hidden="true"></i></span>, and my dog at <span class="tok" style="--d:.45s"><span class="o">14 Alder Lane</span><span class="t"><span class="sr"> becomes </span>22 Birch Lane</span><i class="scan" aria-hidden="true"></i></span>.</p>
+            </div>
+            <div class="oc-foot"><span class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="ft"><b>Swapped on this device.</b> Her real name and address never reach Gemini.</span></div>
           </div>
 
           <div class="oc-panel" id="oc-p2" role="tabpanel" aria-labelledby="oc-t2" aria-hidden="true">
@@ -186,11 +195,11 @@
 
         </div>
         <!-- The packs that stack in the one app; the scene's pack lights up (home.js) -->
-        <div class="oc-packs" role="img" aria-label="Your packs: Family, Max and Personal, all switched on in one app">
+        <div class="oc-packs" role="img" aria-label="Your packs: Max, Family and Personal, all switched on in one app">
           <div class="oc-packs-top"><span>Your packs</span><span>3 on · one app</span></div>
           <div class="oc-packs-row">
-            <span class="oc-pk family is-on"><i class="sw"></i><b>Family</b><small>3 kids · Roblox</small></span>
-            <span class="oc-pk business"><i class="sw"></i><b>Max</b><small>Company license</small></span>
+            <span class="oc-pk business is-on"><i class="sw"></i><b>Max</b><small>Company license</small></span>
+            <span class="oc-pk family"><i class="sw"></i><b>Family</b><small>3 kids · Roblox</small></span>
             <span class="oc-pk personal"><i class="sw"></i><b>Personal</b><small>Free</small></span>
           </div>
         </div>
@@ -313,23 +322,15 @@
         <span class="eyebrow">One filter</span>
         <h2 id="lf-title">One filter.<br> Every part of your life.</h2>
       </div>
-      <p class="lf-lede">Your kid's homework, your patients' records, your own card number. One PrivacyPal filter sits between each of them and every AI, and swaps each sensitive detail for a Privacy Twin before it is sent.</p>
+      <p class="lf-lede">Your patients' records, your kid's homework, your own card number. One PrivacyPal filter sits between each of them and every AI, and swaps each sensitive detail for a Privacy Twin before it is sent.</p>
     </div>
 
+    <!-- the two lanes over the three lives: Business, then Consumer -->
+    <div class="lf-lanes" aria-hidden="true">
+      <span class="oc-lane biz">Business</span>
+      <span class="oc-lane con">Consumer</span>
+    </div>
     <div class="lf-tri" id="lfTri">
-      <article class="lf-panel fam">
-        <picture>
-          <source type="image/webp" srcset="assets/home/life-family-780.webp">
-          <img src="assets/home/life-family-780.jpg" data-source="teens-sunset.jpg" data-standin="assets/photos/life-family.jpg" alt="Three teenage girls raising their arms at sunset" width="780" height="1040" loading="lazy" decoding="async">
-        </picture>
-        <div class="lf-lab"><small><i style="--d:var(--gold)"></i>Family pack</small><h3>Your family</h3></div>
-        <div class="lf-chip">
-          <div class="hd"><img src="assets/glyph-gemini.png" alt="" width="16" height="16">Gemini <span class="who">· homework help</span>
-            <span class="st"><i aria-hidden="true"></i><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="t1">Checking</span><span class="t2">Protected</span></span>
-          </div>
-          <p class="lf-q">I'm <span class="tok"><span class="o">Maya Chen</span><span class="t"><span class="sr"> becomes </span>Ella Brooks</span></span> and I go to <span class="tok"><span class="o">Lakeview Middle</span><span class="t"><span class="sr"> becomes </span>Westbrook Middle</span></span>. Help me plan my science fair project.</p>
-        </div>
-      </article>
       <article class="lf-panel biz">
         <picture>
           <source type="image/webp" srcset="assets/home/life-business-780.webp">
@@ -341,6 +342,19 @@
             <span class="st"><i aria-hidden="true"></i><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="t1">Checking</span><span class="t2">Protected</span></span>
           </div>
           <p class="lf-q">Draft a discharge note for <span class="tok"><span class="o">Robert Alvarez</span><span class="t"><span class="sr"> becomes </span>Thomas Kendall</span></span>, born <span class="tok"><span class="o">04/12/1961</span><span class="t"><span class="sr"> becomes </span>09/27/1958</span></span>.</p>
+        </div>
+      </article>
+      <article class="lf-panel fam">
+        <picture>
+          <source type="image/webp" srcset="assets/home/life-family-780.webp">
+          <img src="assets/home/life-family-780.jpg" data-source="teens-sunset.jpg" data-standin="assets/photos/life-family.jpg" alt="Three teenage girls raising their arms at sunset" width="780" height="1040" loading="lazy" decoding="async">
+        </picture>
+        <div class="lf-lab"><small><i style="--d:var(--gold)"></i>Family pack</small><h3>Your family</h3></div>
+        <div class="lf-chip">
+          <div class="hd"><img src="assets/glyph-gemini.png" alt="" width="16" height="16">Gemini <span class="who">· homework help</span>
+            <span class="st"><i aria-hidden="true"></i><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span class="t1">Checking</span><span class="t2">Protected</span></span>
+          </div>
+          <p class="lf-q">I'm <span class="tok"><span class="o">Maya Chen</span><span class="t"><span class="sr"> becomes </span>Ella Brooks</span></span> and I go to <span class="tok"><span class="o">Lakeview Middle</span><span class="t"><span class="sr"> becomes </span>Westbrook Middle</span></span>. Help me plan my science fair project.</p>
         </div>
       </article>
       <article class="lf-panel you">
@@ -370,12 +384,65 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow">One app, three packs</span>
-      <h2 id="packs-title">Free for you. Add your family, your business, or both.</h2>
-      <p class="lede">Download PrivacyPal and Personal is on, free. The Family and Max packs switch on in the same app, and they stack.</p>
+      <h2 id="packs-title"><span class="pb">Max at work.</span> <span class="pb">Family and Personal at home.</span></h2>
+      <p class="lede">Download PrivacyPal and Personal is on, free. The Max and Family packs switch on in the same app, and they stack.</p>
     </div>
 
-    <div class="pack-grid">
-      <article class="pack-card personal reveal reveal-delay-1">
+    <!-- the two lanes over the packs: Business (Max), then Consumer (Family,
+         Personal). On one column each lane's chip sits above its own cards. -->
+    <div class="pack-grid has-lanes">
+      <span class="lane-chip biz pl-biz" aria-hidden="true">Business<span class="lc-s">At work</span></span>
+      <span class="lane-chip con pl-con" aria-hidden="true">Consumer<span class="lc-s">At home</span></span>
+      <article class="pack-card business dark reveal reveal-delay-1">
+        <div class="pack-head">
+          <div>
+            <h3 class="pack-name">Max</h3>
+            <div class="pack-for">For teams and organizations</div>
+          </div>
+          <span class="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="1.5"/><path d="M8.5 7h1.5M14 7h1.5M8.5 11h1.5M14 11h1.5M8.5 15h1.5M14 15h1.5"/><path d="M10.5 21v-3h3v3"/></svg></span>
+        </div>
+        <div class="pack-price"><span class="big">$34</span><small>/user/month</small></div>
+        <p class="pack-desc">Everything in Personal, plus privacy and governance for every AI at work.</p>
+        <ul>
+          <li>Claude Code, Cowork, Codex and Copilot, plus the OpenAI and xAI APIs</li>
+          <li>IP Protection that learns from Salesforce, Slack, Notion and more</li>
+          <li>Governance Policies and Private Memory on every device</li>
+          <li>Hosted Private MCP, shadow-AI discovery and on-device DSPM</li>
+          <li>SSO, team admin and full usage history</li>
+          <li>Mac, Windows and Linux, plus iPhone, iPad and Android today, installed by invitation</li>
+        </ul>
+        <div class="pack-cta">
+          <a class="btn btn-gold" href="pricing.html#business">Get Max</a>
+          <a class="btn pk-ghost" href="#" data-cta="demo">Talk to sales</a>
+          <div class="pack-fine">Volume pricing from 10 users · paid from day one · $17 per user per month at 1,000+ users, billed annually</div>
+        </div>
+      </article>
+
+      <article class="pack-card family reveal reveal-delay-2">
+        <div class="pack-head">
+          <div>
+            <h3 class="pack-name">Family</h3>
+            <div class="pack-for">For parents · the whole household</div>
+          </div>
+          <span class="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
+        </div>
+        <div class="pack-price"><span class="big">$9.99</span><small>/month per household</small></div>
+        <p class="pack-desc">Guardrails for the AI your kids use and for games like Roblox, for up to 5 family members.</p>
+        <ul>
+          <li>You approve the AI tools and apps each child can use</li>
+          <li>Privacy Twins stand in for their real name, school and address</li>
+          <li>Parent HQ shows signals, not transcripts</li>
+          <li>The OpenAI and xAI APIs, protected for parents</li>
+          <li>Roblox switches for play, chat, friends, voice and spending, on Mac and Windows computers</li>
+          <li>Mac and Windows, plus iPhone, iPad and Android today, installed by invitation</li>
+        </ul>
+        <div class="pack-cta">
+          <a class="btn btn-primary" href="family/founding/index.html">Start Family free</a>
+          <div class="pack-fine">5-day free trial · 30-day money-back guarantee · cancel anytime</div>
+        </div>
+      </article>
+
+      <article class="pack-card personal reveal reveal-delay-3">
         <div class="pack-head">
           <div>
             <h3 class="pack-name">Personal</h3>
@@ -407,70 +474,21 @@
           <div class="pack-fine">One individual account: your login, your devices</div>
         </div>
       </article>
-
-      <article class="pack-card family reveal reveal-delay-2">
-        <div class="pack-head">
-          <div>
-            <h3 class="pack-name">Family</h3>
-            <div class="pack-for">For parents · the whole household</div>
-          </div>
-          <span class="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
-        </div>
-        <div class="pack-price"><span class="big">$9.99</span><small>/month per household</small></div>
-        <p class="pack-desc">Guardrails for the AI your kids use and for games like Roblox, for up to 5 family members.</p>
-        <ul>
-          <li>You approve the AI tools and apps each child can use</li>
-          <li>Privacy Twins stand in for their real name, school and address</li>
-          <li>Parent HQ shows signals, not transcripts</li>
-          <li>The OpenAI and xAI APIs, protected for parents</li>
-          <li>Roblox switches for play, chat, friends, voice and spending, on Mac and Windows computers</li>
-          <li>Mac and Windows, plus iPhone, iPad and Android today, installed by invitation</li>
-        </ul>
-        <div class="pack-cta">
-          <a class="btn btn-primary" href="family/founding/index.html">Start Family free</a>
-          <div class="pack-fine">5-day free trial · 30-day money-back guarantee · cancel anytime</div>
-        </div>
-      </article>
-
-      <article class="pack-card business dark reveal reveal-delay-3">
-        <div class="pack-head">
-          <div>
-            <h3 class="pack-name">Max</h3>
-            <div class="pack-for">For teams and organizations</div>
-          </div>
-          <span class="pk-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="1.5"/><path d="M8.5 7h1.5M14 7h1.5M8.5 11h1.5M14 11h1.5M8.5 15h1.5M14 15h1.5"/><path d="M10.5 21v-3h3v3"/></svg></span>
-        </div>
-        <div class="pack-price"><span class="big">$34</span><small>/user/month</small></div>
-        <p class="pack-desc">Everything in Personal, plus privacy and governance for every AI at work.</p>
-        <ul>
-          <li>Claude Code, Cowork, Codex and Copilot, plus the OpenAI and xAI APIs</li>
-          <li>IP Protection that learns from Salesforce, Slack, Notion and more</li>
-          <li>Governance Policies and Private Memory on every device</li>
-          <li>Hosted Private MCP, shadow-AI discovery and on-device DSPM</li>
-          <li>SSO, team admin and full usage history</li>
-          <li>Mac, Windows and Linux, plus iPhone, iPad and Android today, installed by invitation</li>
-        </ul>
-        <div class="pack-cta">
-          <a class="btn btn-gold" href="pricing.html#business">Get Max</a>
-          <a class="btn pk-ghost" href="#" data-cta="demo">Talk to sales</a>
-          <div class="pack-fine">Volume pricing from 10 users · paid from day one · $17 per user per month at 1,000+ users, billed annually</div>
-        </div>
-      </article>
     </div>
 
     <!-- Packs stack: the "Your packs" app window and the three ways a pack arrives -->
     <div class="stack-row">
       <figure class="stack-fig reveal">
-        <div class="stack-app" role="img" aria-label="Illustration: the PrivacyPal app with three packs switched on, Personal, Family and Max">
+        <div class="stack-app" role="img" aria-label="Illustration: the PrivacyPal app with three packs switched on, Max, Family and Personal">
           <div class="bar">
             <span class="dots"><i></i><i></i><i></i></span>
             <span class="title"><img class="pp-penguin" src="assets/brand/penguin.svg" alt="" width="18" height="18">PrivacyPal</span>
             <span class="meta">Your packs</span>
           </div>
           <div class="row">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.9 3.9-6.3 7.5-6.3s6.7 2.4 7.5 6.3"/></svg></span>
-            <div><b>Personal</b><small>Included with your download</small></div>
-            <span class="toggle on"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="1.5"/><path d="M8.5 7h1.5M14 7h1.5M8.5 11h1.5M14 11h1.5M8.5 15h1.5M14 15h1.5"/></svg></span>
+            <div><b>Max</b><small>Company license · from your employer</small></div>
+            <span class="toggle on ink"></span>
           </div>
           <div class="row">
             <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
@@ -478,9 +496,9 @@
             <span class="toggle on gold"></span>
           </div>
           <div class="row">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="15" height="18" rx="1.5"/><path d="M8.5 7h1.5M14 7h1.5M8.5 11h1.5M14 11h1.5M8.5 15h1.5M14 15h1.5"/></svg></span>
-            <div><b>Max</b><small>Company license · from your employer</small></div>
-            <span class="toggle on ink"></span>
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-3.9 3.9-6.3 7.5-6.3s6.7 2.4 7.5 6.3"/></svg></span>
+            <div><b>Personal</b><small>Included with your download</small></div>
+            <span class="toggle on"></span>
           </div>
           <div class="stack-foot"><span>3 packs on · one app</span><span class="ok"><i></i>Protected</span></div>
         </div>
@@ -490,7 +508,7 @@
         <h3>Packs stack, whoever provides them.</h3>
         <p>One person can hold Max from work and Family for their kids in the same app. A pack reaches your account one of three ways.</p>
         <ol class="sources">
-          <li><span class="n">01</span><div><b>You subscribe</b><p>Add Family for your household or Max for your company from your account.</p></div></li>
+          <li><span class="n">01</span><div><b>You subscribe</b><p>Add Max for your company or Family for your household from your account.</p></div></li>
           <li><span class="n">02</span><div><b>Your employer provides it</b><p>Your company can add Max to your PrivacyPal account. Accept the invitation and its policies switch on.</p></div></li>
           <li><span class="n">03</span><div><b>A partner provides it</b><p>Associations and other partners can provide Family or Max under their own license. It switches on the same way.</p></div></li>
         </ol>
@@ -552,7 +570,86 @@
   </div>
 </section>
 
-<!-- ================= FOR FAMILIES ================= -->
+<!-- ================= BUSINESS LANE: FOR BUSINESS =================
+     Business comes first: this chapter (the Max pack) leads, and the
+     Consumer chapter (Families, Roblox, the launch film) follows. -->
+<section class="section biz" id="business" aria-labelledby="biz-title">
+  <div class="container">
+    <div class="biz-top">
+      <div class="biz-copy">
+        <span class="lane-chip biz reveal">Business<span class="lc-s">Max pack</span></span>
+        <h2 id="biz-title" class="reveal">Govern every AI at work.</h2>
+        <p class="lede reveal">The Max pack protects the agents, copilots and APIs your teams already run, at 20 people or 2,000. One policy plane for all of it turns whoever owns risk from blocker into enabler.</p>
+        <div class="btn-row reveal">
+          <a class="btn btn-primary btn-lg" href="#" data-cta="demo">Book a demo</a>
+          <a class="btn btn-ghost btn-lg" href="business.html">PrivacyPal for business</a>
+        </div>
+        <p class="biz-fine reveal">$34 per user per month · volume pricing from 10 users · <a href="pricing.html#business">See Max pricing</a></p>
+      </div>
+
+      <div class="biz-cover reveal reveal-delay-1" role="group" aria-labelledby="cover-title">
+        <div class="bc-head">
+          <span class="bc-t" id="cover-title">Max pack coverage</span>
+          <span class="bc-s">Everything in Personal, plus</span>
+        </div>
+        <ul class="bc-list">
+          <li><span class="bc-g"><img src="assets/glyph-claude.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Claude Code</b><small>Prompts and tool calls, before they leave the laptop</small></div></li>
+          <li><span class="bc-g"><img src="assets/glyph-claude.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Claude Cowork</b><small>Typed messages and attachments</small></div></li>
+          <li><span class="bc-g"><img src="assets/glyph-chatgpt.png" alt="" width="18" height="18" loading="lazy"></span><div><b>OpenAI Codex</b><small>Prompts, file reads and command output</small></div></li>
+          <li><span class="bc-g"><img src="assets/glyph-copilot.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Microsoft Copilot</b><small>Chat twinned, agent actions controlled</small></div></li>
+          <li><span class="bc-g t">API</span><div><b>OpenAI and xAI APIs</b><small>Prompts your apps and scripts send</small></div></li>
+          <li><span class="bc-g t">MCP</span><div><b>Private MCP</b><small>Internal tools over MCP, on a private host</small></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3 biz-feats">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></div>
+        <h4>Shadow-AI discovery and on-device DSPM</h4>
+        <p>Every laptop becomes its own sensor: PrivacyPal finds sensitive IP, PII, PHI and PCI where it lives, and surfaces every unsanctioned AI tool.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.6 8.4-8 9-4.4-.6-8-4-8-9V7z"/><path d="M8.5 12h7M12 8.5v7"/></svg></div>
+        <h4>Governance Policies</h4>
+        <p>Policies enforced on the device: block models, gate access behind training, intercept and steer prompts, redact at the wire.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M16 5.5h5M16 9h5M17.5 12.5H21"/></svg></div>
+        <h4>Admin and identity</h4>
+        <p>SSO sign-in, central seat management and org-wide policy, with every interception in one activity feed and full usage history.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></div>
+        <h4>IP Protection</h4>
+        <p>Connects to Salesforce, Slack, Notion, Workday and more, and learns what is sensitive where it actually lives.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a6.5 6.5 0 0 1 6.5 6.5c0 2.8-1.8 4.2-1.8 6.6H7.3c0-2.4-1.8-3.8-1.8-6.6A6.5 6.5 0 0 1 12 2.5z"/><path d="M9 19h6M10 22h4"/></svg></div>
+        <h4>Private Memory</h4>
+        <p>One governed memory across every AI, with team and org scopes. Promotion to team memory is always explicit.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a5 5 0 0 1 2-9.6A7 7 0 0 1 19 9.4 4.5 4.5 0 0 1 18 18H7a4 4 0 0 1-3-2z"/></svg></div>
+        <h4>Deploy and build</h4>
+        <p><a href="privacypal-cloud.html">PrivacyPal Cloud</a> runs the same governance in your own VPC. The <a href="developers.html">PrivacyPal SDK</a> builds Privacy Twins into your software.</p>
+      </div>
+    </div>
+
+    <div class="biz-ind reveal">
+      <span class="bi-lbl">By industry</span>
+      <div class="bi-row">
+        <a href="banking.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>Banking</a>
+        <a href="legal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>Legal</a>
+        <a href="healthcare.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M8 12h2.2l1.3-2.5 1.8 5 1.3-2.5H16"/></svg>Healthcare</a>
+        <a href="accounting.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18"/></svg>Accounting</a>
+        <a href="technology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>Technology</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONSUMER LANE: FOR FAMILIES ================= -->
 <section class="section fam" id="families" aria-labelledby="fam-title">
   <div class="container">
     <div class="fam-grid">
@@ -579,7 +676,7 @@
       </figure>
 
       <div class="fam-copy">
-        <span class="eyebrow gold reveal">For families</span>
+        <span class="lane-chip con reveal">Consumer<span class="lc-s">Family pack</span></span>
         <h2 class="reveal">Guardrails for the AI your kids use.</h2>
         <p class="lede reveal">Their world is full of AI. The Family pack lets you choose the AI they use, keeps who they are out of every conversation, and shows you how they are doing. You see signals, never their words.</p>
         <ul class="fam-list">
@@ -695,83 +792,6 @@
       </div>
     </div>
     <p class="fine-legal">Roblox is a trademark of Roblox Corporation. PrivacyPal is not affiliated with, sponsored by or endorsed by Roblox. The chat and Parent HQ panels are design previews, not Roblox's own interface.</p>
-  </div>
-</section>
-
-<!-- ================= FOR BUSINESS ================= -->
-<section class="section biz" id="business" aria-labelledby="biz-title">
-  <div class="container">
-    <div class="biz-top">
-      <div class="biz-copy">
-        <span class="eyebrow reveal">For business</span>
-        <h2 id="biz-title" class="reveal">Govern every AI at work.</h2>
-        <p class="lede reveal">The Max pack protects the agents, copilots and APIs your teams already run, at 20 people or 2,000. One policy plane for all of it turns whoever owns risk from blocker into enabler.</p>
-        <div class="btn-row reveal">
-          <a class="btn btn-primary btn-lg" href="#" data-cta="demo">Book a demo</a>
-          <a class="btn btn-ghost btn-lg" href="business.html">PrivacyPal for business</a>
-        </div>
-        <p class="biz-fine reveal">$34 per user per month · volume pricing from 10 users · <a href="pricing.html#business">See Max pricing</a></p>
-      </div>
-
-      <div class="biz-cover reveal reveal-delay-1" role="group" aria-labelledby="cover-title">
-        <div class="bc-head">
-          <span class="bc-t" id="cover-title">Max pack coverage</span>
-          <span class="bc-s">Everything in Personal, plus</span>
-        </div>
-        <ul class="bc-list">
-          <li><span class="bc-g"><img src="assets/glyph-claude.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Claude Code</b><small>Prompts and tool calls, before they leave the laptop</small></div></li>
-          <li><span class="bc-g"><img src="assets/glyph-claude.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Claude Cowork</b><small>Typed messages and attachments</small></div></li>
-          <li><span class="bc-g"><img src="assets/glyph-chatgpt.png" alt="" width="18" height="18" loading="lazy"></span><div><b>OpenAI Codex</b><small>Prompts, file reads and command output</small></div></li>
-          <li><span class="bc-g"><img src="assets/glyph-copilot.png" alt="" width="18" height="18" loading="lazy"></span><div><b>Microsoft Copilot</b><small>Chat twinned, agent actions controlled</small></div></li>
-          <li><span class="bc-g t">API</span><div><b>OpenAI and xAI APIs</b><small>Prompts your apps and scripts send</small></div></li>
-          <li><span class="bc-g t">MCP</span><div><b>Private MCP</b><small>Internal tools over MCP, on a private host</small></div></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card-grid cols-3 biz-feats">
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2.2"/></svg></div>
-        <h4>Shadow-AI discovery and on-device DSPM</h4>
-        <p>Every laptop becomes its own sensor: PrivacyPal finds sensitive IP, PII, PHI and PCI where it lives, and surfaces every unsanctioned AI tool.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.6 8.4-8 9-4.4-.6-8-4-8-9V7z"/><path d="M8.5 12h7M12 8.5v7"/></svg></div>
-        <h4>Governance Policies</h4>
-        <p>Policies enforced on the device: block models, gate access behind training, intercept and steer prompts, redact at the wire.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/><path d="M16 5.5h5M16 9h5M17.5 12.5H21"/></svg></div>
-        <h4>Admin and identity</h4>
-        <p>SSO sign-in, central seat management and org-wide policy, with every interception in one activity feed and full usage history.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg></div>
-        <h4>IP Protection</h4>
-        <p>Connects to Salesforce, Slack, Notion, Workday and more, and learns what is sensitive where it actually lives.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5a6.5 6.5 0 0 1 6.5 6.5c0 2.8-1.8 4.2-1.8 6.6H7.3c0-2.4-1.8-3.8-1.8-6.6A6.5 6.5 0 0 1 12 2.5z"/><path d="M9 19h6M10 22h4"/></svg></div>
-        <h4>Private Memory</h4>
-        <p>One governed memory across every AI, with team and org scopes. Promotion to team memory is always explicit.</p>
-      </div>
-      <div class="feature-card reveal reveal-delay-3">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a5 5 0 0 1 2-9.6A7 7 0 0 1 19 9.4 4.5 4.5 0 0 1 18 18H7a4 4 0 0 1-3-2z"/></svg></div>
-        <h4>Deploy and build</h4>
-        <p><a href="privacypal-cloud.html">PrivacyPal Cloud</a> runs the same governance in your own VPC. The <a href="developers.html">PrivacyPal SDK</a> builds Privacy Twins into your software.</p>
-      </div>
-    </div>
-
-    <div class="biz-ind reveal">
-      <span class="bi-lbl">By industry</span>
-      <div class="bi-row">
-        <a href="banking.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>Banking</a>
-        <a href="legal.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/></svg>Legal</a>
-        <a href="healthcare.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z"/><path d="M8 12h2.2l1.3-2.5 1.8 5 1.3-2.5H16"/></svg>Healthcare</a>
-        <a href="accounting.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 11h1M12 11h1M15.5 11h0M8.5 14.5h1M12 14.5h1M8.5 18h1M12 18h1M15.5 14.5V18"/></svg>Accounting</a>
-        <a href="technology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14"/></svg>Technology</a>
-      </div>
-    </div>
   </div>
 </section>
 
