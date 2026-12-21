@@ -84,9 +84,11 @@
     var m = src.match(/^(.*?)assets\/v3\.js/);
     return m ? m[1] : '';
   })();
+  /* srcset is prefixed too (the lane photos use it); each srcset in the
+     chrome holds one URL, so prefixing its start is enough. */
   function rel(html){
     if (!ROOT) return html;
-    return html.replace(/(href|src)="(?!(?:https?:)?\/\/|https?:|mailto:|tel:|#|\/)/g, '$1="' + ROOT);
+    return html.replace(/(href|srcset|src)="(?!(?:https?:)?\/\/|https?:|mailto:|tel:|#|\/)/g, '$1="' + ROOT);
   }
   function abs(u){
     return (!u || /^(?:[a-z]+:|\/\/|\/|#)/i.test(u)) ? u : ROOT + u;
@@ -173,6 +175,35 @@
     bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.4c0 5.9-8 11.6-8 11.6S4 16.3 4 10.4a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.4" r="2.7"/></svg>'
   };
+
+  /* ---------------- The two lanes: Business and Consumer ----------------
+     PrivacyPal has two sides, and Business always comes first (Jason Melo,
+     2026-12-21). Business is the Max pack, plus Cloud and the SDK; Consumer
+     is the Family pack (with Roblox protection) and Personal. "Business" and
+     "Consumer" are audiences, never pack names. The Product menu, the mobile
+     menu and the footer each show both lanes under one photo band: Business
+     on navy, Consumer on warm cream (v3.css, "Two lanes"). The photos are
+     built by scripts/home/home_lanes.py. */
+  function lanePhoto(name){
+    return '<picture>' +
+      '<source type="image/webp" srcset="assets/lanes/lane-' + name + '.webp">' +
+      '<img src="assets/lanes/lane-' + name + '.jpg" alt="" width="800" height="288" loading="lazy" decoding="async">' +
+    '</picture>';
+  }
+  function laneTop(name, kicker){
+    return '<div class="lane-top">' + lanePhoto(name) + '<span class="lane-kicker">' + kicker + '</span></div>';
+  }
+  var INDUSTRY_TAGS =
+    '<a href="accounting.html">Accounting</a>' +
+    '<a href="banking.html">Banking</a>' +
+    '<a href="healthcare.html">Healthcare</a>' +
+    '<a href="legal.html">Legal</a>' +
+    '<a href="technology.html">Technology</a>';
+  var FAMILY_TAGS =
+    '<a href="family/parents.html">Parents</a>' +
+    '<a href="family/kids.html">Kids and teens</a>' +
+    '<a href="family/index.html">Education</a>' +
+    '<a href="family/promise.html">The Family Promise</a>';
 
   function social(){
     return '<a href="' + SOCIAL.github + '" target="_blank" rel="noopener" aria-label="GitHub">' + ICONS.github + '</a>' +
@@ -346,33 +377,48 @@
 
       '<div class="nav-menu" id="navMenu">' +
 
+        /* Product: the two lanes, Business first, then one row for both */
         '<div class="nav-item nav-item--product" data-drop>' +
           '<button type="button" aria-expanded="false">Product <span class="caret"></span></button>' +
-          '<div class="nav-drop">' +
-            '<div class="nav-group">' +
-              '<h6>One app, three packs</h6>' +
-              '<a href="privacypal-pro.html"><b><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></b><small>Protection for you across the AI chat apps</small></a>' +
-              '<a href="family/index.html"><b><i class="pk family"></i>Family pack</b><small>Guardrails for the AI your kids use</small></a>' +
-              '<a href="family/roblox.html"><b><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></b><small>In the Family pack: chat, friends, voice and spending</small></a>' +
-              '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack</b><small>Privacy and governance for every AI at work</small></a>' +
-              '<a href="pricing.html"><b>Compare packs</b><small>Personal, Family and Max side by side</small></a>' +
+          '<div class="nav-drop nav-drop--lanes">' +
+            '<div class="nav-lanes">' +
+              '<div class="lane lane--biz" role="group" aria-labelledby="navLaneBiz">' +
+                laneTop('business', 'Business') +
+                '<p class="lane-title" id="navLaneBiz">For teams and organizations</p>' +
+                '<div class="lane-links">' +
+                  '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack<span class="lane-price">$34/user/mo</span></b><small>Privacy and governance for every AI at work</small></a>' +
+                  '<a href="privacypal-cloud.html"><b>Cloud</b><small>Sovereign deployment in your own cloud</small></a>' +
+                  '<a href="developers.html"><b>SDK and API</b><small>Build PrivacyPal protection into your software</small></a>' +
+                '</div>' +
+                '<div class="lane-tags"><span class="lane-tags-l">Industries</span>' + INDUSTRY_TAGS + '</div>' +
+                '<div class="lane-cta">' +
+                  '<a class="lane-btn" href="#" data-cta="demo">Book a demo</a>' +
+                  '<a class="lane-more" href="business.html">PrivacyPal for business <span aria-hidden="true">→</span></a>' +
+                '</div>' +
+              '</div>' +
+              '<div class="lane lane--con" role="group" aria-labelledby="navLaneCon">' +
+                laneTop('consumer', 'Consumer') +
+                '<p class="lane-title" id="navLaneCon">For you and your family</p>' +
+                '<div class="lane-links">' +
+                  '<a href="family/index.html"><b><i class="pk family"></i>Family pack<span class="lane-price">$9.99/mo</span></b><small>Guardrails for the AI your kids use</small></a>' +
+                  '<a class="lane-sub" href="family/roblox.html"><b><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></b><small>In the Family pack: chat, friends, voice and spending</small></a>' +
+                  '<a href="privacypal-pro.html"><b><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></b><small>Protection for you across the AI chat apps</small></a>' +
+                '</div>' +
+                '<div class="lane-tags"><span class="lane-tags-l">For families</span>' + FAMILY_TAGS + '</div>' +
+                '<div class="lane-cta">' +
+                  '<a class="lane-btn" href="' + FAMILY_OFFER + '">Start Family free</a>' +
+                  '<a class="lane-more" href="download.html" data-cta="download">Download Personal free <span aria-hidden="true">→</span></a>' +
+                '</div>' +
+              '</div>' +
             '</div>' +
-            '<div class="nav-group">' +
-              '<h6>Access</h6>' +
-              '<a href="index.html#how"><b>How it works</b><small>On the device, before data reaches an AI</small></a>' +
-              '<a href="download.html"><b>Download</b><small>Mac and Windows; phones with Family or Max, Linux with Max</small></a>' +
-              '<a href="privacypal-cloud.html"><b>Cloud</b><small>Sovereign deployment in your own cloud</small></a>' +
-              '<a href="developers.html"><b>SDK and API</b><small>Build PrivacyPal protection into your software</small></a>' +
-              '<a href="' + DOCS_URL + '" target="_blank" rel="noopener"><b>Developer docs ' + ICONS.ext + '</b><small>SDK reference and developer guides</small></a>' +
-            '</div>' +
-            '<div class="nav-group">' +
-              '<h6>Use cases</h6>' +
-              '<a href="accounting.html"><b>Accounting</b><small>CPA firms, tax practices and advisory</small></a>' +
-              '<a href="banking.html"><b>Banking</b><small>Community banks, credit unions and wealth</small></a>' +
-              '<a href="family/index.html"><b>Education</b><small>Private AI for students, with homework mode</small></a>' +
-              '<a href="healthcare.html"><b>Healthcare</b><small>Clinics, therapists and specialist practices</small></a>' +
-              '<a href="legal.html"><b>Legal</b><small>Law firms, in-house counsel and paralegals</small></a>' +
-              '<a href="technology.html"><b>Technology</b><small>SaaS teams shipping AI on customer data</small></a>' +
+            '<div class="lanes-foot">' +
+              '<span class="lanes-note">One app for both sides. Packs stack.</span>' +
+              '<span class="lanes-links">' +
+                '<a href="index.html#how">How it works</a>' +
+                '<a href="download.html">Download</a>' +
+                '<a href="pricing.html">Compare packs</a>' +
+                '<a href="' + DOCS_URL + '" target="_blank" rel="noopener">Developer docs ' + ICONS.ext + '</a>' +
+              '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -451,26 +497,34 @@
 
   /* Mobile menu: the same information architecture, one section per menu. */
   '<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">' +
-    '<details class="mm-sec"><summary>Product</summary><div class="mm-links">' +
-      '<h6>One app, three packs</h6>' +
-      '<a href="privacypal-pro.html"><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></a>' +
-      '<a href="family/index.html"><i class="pk family"></i>Family pack</a>' +
-      '<a href="family/roblox.html"><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></a>' +
-      '<a href="privacypal-max.html"><i class="pk business"></i>Max pack</a>' +
-      '<a href="pricing.html">Compare packs</a>' +
-      '<h6>Access</h6>' +
+    '<details class="mm-sec"><summary>Product</summary><div class="mm-links mm-lanes">' +
+      '<div class="lane mm-lane lane--biz" role="group" aria-labelledby="mmLaneBiz">' +
+        laneTop('business', 'Business') +
+        '<p class="lane-title" id="mmLaneBiz">For teams and organizations</p>' +
+        '<div class="lane-links">' +
+          '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack<span class="lane-price">$34/user/mo</span></b></a>' +
+          '<a href="privacypal-cloud.html"><b>Cloud</b></a>' +
+          '<a href="developers.html"><b>SDK and API</b></a>' +
+        '</div>' +
+        '<div class="lane-tags"><span class="lane-tags-l">Industries</span>' + INDUSTRY_TAGS + '</div>' +
+        '<div class="lane-cta"><a class="lane-more" href="business.html">PrivacyPal for business <span aria-hidden="true">→</span></a></div>' +
+      '</div>' +
+      '<div class="lane mm-lane lane--con" role="group" aria-labelledby="mmLaneCon">' +
+        laneTop('consumer', 'Consumer') +
+        '<p class="lane-title" id="mmLaneCon">For you and your family</p>' +
+        '<div class="lane-links">' +
+          '<a href="family/index.html"><b><i class="pk family"></i>Family pack<span class="lane-price">$9.99/mo</span></b></a>' +
+          '<a class="lane-sub" href="family/roblox.html"><b><i class="pk family rbx"></i>Roblox protection <span class="nav-badge">New</span></b></a>' +
+          '<a href="privacypal-pro.html"><b><i class="pk personal"></i>Personal <span class="nav-badge">Free</span></b></a>' +
+        '</div>' +
+        '<div class="lane-tags"><span class="lane-tags-l">For families</span>' + FAMILY_TAGS + '</div>' +
+        '<div class="lane-cta"><a class="lane-more" href="' + FAMILY_OFFER + '">Start Family free <span aria-hidden="true">→</span></a></div>' +
+      '</div>' +
+      '<h6>Get started</h6>' +
       '<a href="index.html#how">How it works</a>' +
       '<a href="download.html">Download</a>' +
-      '<a href="privacypal-cloud.html">Cloud</a>' +
-      '<a href="developers.html">SDK and API</a>' +
+      '<a href="pricing.html">Compare packs</a>' +
       '<a href="' + DOCS_URL + '" target="_blank" rel="noopener">Developer docs</a>' +
-      '<h6>Use cases</h6>' +
-      '<a href="accounting.html">Accounting</a>' +
-      '<a href="banking.html">Banking</a>' +
-      '<a href="family/index.html">Education</a>' +
-      '<a href="healthcare.html">Healthcare</a>' +
-      '<a href="legal.html">Legal</a>' +
-      '<a href="technology.html">Technology</a>' +
     '</div></details>' +
     '<details class="mm-sec"><summary>Platform</summary><div class="mm-links">' +
       '<h6>Identify</h6>' +
@@ -545,31 +599,40 @@
             '</div>' +
           '</address>' +
         '</div>' +
+        /* the two lanes, Business first, then the link columns */
+        '<div class="footer-main">' +
+        '<div class="footer-lanes">' +
+          '<div class="lane fl-lane lane--biz" role="group" aria-labelledby="ftLaneBiz">' +
+            laneTop('business', 'Business') +
+            '<p class="lane-title" id="ftLaneBiz">For teams and organizations</p>' +
+            '<div class="fl-links">' +
+              '<a href="privacypal-max.html"><i class="pk business"></i>Max pack <small>$34/user/mo</small></a>' +
+              '<a href="privacypal-cloud.html">Cloud</a>' +
+              '<a href="developers.html">SDK and API</a>' +
+              '<a href="business.html">PrivacyPal for business</a>' +
+            '</div>' +
+            '<div class="lane-tags"><span class="lane-tags-l">Industries</span>' + INDUSTRY_TAGS + '</div>' +
+          '</div>' +
+          '<div class="lane fl-lane lane--con" role="group" aria-labelledby="ftLaneCon">' +
+            laneTop('consumer', 'Consumer') +
+            '<p class="lane-title" id="ftLaneCon">For you and your family</p>' +
+            '<div class="fl-links">' +
+              '<a href="family/index.html"><i class="pk family"></i>Family pack <small>$9.99/mo</small></a>' +
+              '<a href="family/roblox.html"><i class="pk family rbx"></i>Roblox protection <small>NEW</small></a>' +
+              '<a href="privacypal-pro.html"><i class="pk personal"></i>Personal <small>FREE</small></a>' +
+              '<a href="' + FAMILY_OFFER + '">Start Family free</a>' +
+            '</div>' +
+            '<div class="lane-tags"><span class="lane-tags-l">For families</span>' + FAMILY_TAGS + '</div>' +
+          '</div>' +
+        '</div>' +
         '<div class="footer-grid">' +
           '<div class="footer-col">' +
             '<h5>Product</h5>' +
             '<a href="pricing.html">Pricing</a>' +
-            '<h6>One app, three packs</h6>' +
-            '<a href="privacypal-pro.html">Personal <small>FREE</small></a>' +
-            '<a href="family/index.html">Family pack</a>' +
-            '<a href="family/roblox.html">Roblox protection <small>NEW</small></a>' +
-            '<a href="privacypal-max.html">Max pack</a>' +
             '<a href="pricing.html">Compare packs</a>' +
-            '<h6>Access</h6>' +
             '<a href="index.html#how">How it works</a>' +
             '<a href="download.html">Download</a>' +
-            '<a href="privacypal-cloud.html">Cloud</a>' +
-            '<a href="developers.html">SDK and API</a>' +
             '<a href="' + DOCS_URL + '" target="_blank" rel="noopener">Developer docs</a>' +
-          '</div>' +
-          '<div class="footer-col">' +
-            '<h5>Use cases</h5>' +
-            '<a href="accounting.html">Accounting</a>' +
-            '<a href="banking.html">Banking</a>' +
-            '<a href="family/index.html">Education</a>' +
-            '<a href="healthcare.html">Healthcare</a>' +
-            '<a href="legal.html">Legal</a>' +
-            '<a href="technology.html">Technology</a>' +
           '</div>' +
           '<div class="footer-col">' +
             '<h5>Platform</h5>' +
@@ -613,6 +676,7 @@
             '<a href="' + FAMILY_LOGIN + '">Parent HQ</a>' +
           '</div>' +
         '</div>' +
+        '</div>' + /* .footer-main */
       '</div>' +
       '<div class="footer-bottom">' +
         '<div class="footer-legal">' +

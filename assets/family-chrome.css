@@ -328,6 +328,172 @@ body.cinema .site-nav:not(.scrolled):not(.menu-open) .nav-right .btn-ghost{
 body.cinema .site-nav:not(.scrolled):not(.menu-open) .nav-right .btn-ghost:hover{border-color:#fff}
 body.cinema .site-nav:not(.scrolled):not(.menu-open) .nav-burger span{background:#fff}
 
+/* ---------- Two lanes: Business and Consumer ----------
+   The Product menu, the mobile menu's Product section and the footer show
+   PrivacyPal's two sides, Business first, each under its own photo band:
+   Business on navy (the Max pack, Cloud, the SDK), Consumer on warm cream
+   (the Family pack with Roblox, and Personal). Markup in assets/v3.js
+   (laneTop); photos in assets/lanes/, built by scripts/home/home_lanes.py.
+   This block is mirrored verbatim in assets/family-chrome.css. */
+.site-nav,.mobile-menu,.site-footer{
+  --lane-biz:#01204e;
+  --lane-biz-text:#dbe3f0;
+  --lane-biz-muted:#aebbd3;
+  --lane-biz-accent:#8fd9c8;
+  --lane-con:#fbf4e1;
+  --lane-con-line:#eadcb4;
+  --lane-con-muted:#56627a; /* 5.5:1 on the cream */
+}
+.lane{
+  position:relative;isolation:isolate;min-width:0;
+  display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+}
+.lane--biz{
+  --lane-fade:var(--lane-biz);
+  color:#fff;
+  background:
+    radial-gradient(70% 46% at 100% 100%, rgba(2,131,145,.34), transparent 72%),
+    var(--lane-biz);
+}
+.lane--con{
+  --lane-fade:var(--lane-con);
+  color:var(--ink);
+  background:
+    radial-gradient(70% 46% at 100% 100%, rgba(255,224,20,.2), transparent 72%),
+    var(--lane-con);
+}
+/* the photo band: it eases into the lane's own color at the bottom */
+.lane-top{position:relative;flex:none;height:128px;overflow:hidden;background:var(--lane-fade)}
+.lane-top picture,.lane-top img{display:block;width:100%;height:100%}
+.lane-top img{object-fit:cover;object-position:50% 50%}
+.lane-top::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, transparent 48%, var(--lane-fade) 100%);
+}
+.lane-kicker{
+  position:absolute;left:12px;top:12px;z-index:1;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 10px 5px 9px;border-radius:999px;
+  font-family:var(--font-mono);font-size:.62rem;font-weight:600;line-height:1.2;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.lane-kicker::before{content:"";width:7px;height:7px;border-radius:2px;flex:none}
+.lane--biz .lane-kicker{background:rgba(1,32,78,.86);color:#fff}
+.lane--biz .lane-kicker::before{background:var(--lane-biz-accent)}
+.lane--con .lane-kicker{background:rgba(255,252,242,.94);color:var(--ink)}
+.lane--con .lane-kicker::before{background:var(--gold);box-shadow:inset 0 0 0 1px rgba(138,90,0,.35)}
+.lane-title{
+  position:relative;margin:-22px 18px 0;
+  font-size:1.1rem;font-weight:500;line-height:1.2;letter-spacing:-.015em;
+}
+/* links */
+.lane-links{display:grid;gap:1px;padding:8px 8px 0}
+.lane-links a{display:block;padding:8px 10px;border-radius:10px;transition:background .15s}
+.lane-links a b{display:flex;align-items:center;gap:7px;font-size:.92rem;font-weight:500;line-height:1.3}
+.lane-links a small{display:block;margin-top:1px;font-size:.8rem;line-height:1.4;text-wrap:balance}
+.lane-links .nav-badge{margin-left:0}
+.lane-price{margin-left:auto;padding-left:10px;font-family:var(--font-mono);font-size:.68rem;font-weight:500;white-space:nowrap}
+.lane--biz .lane-links a b{color:#fff}
+.lane--biz .lane-links a small{color:var(--lane-biz-muted)}
+.lane--biz .lane-links a:hover{background:rgba(255,255,255,.08)}
+.lane--biz .lane-price{color:var(--lane-biz-accent)}
+.lane--biz .pk.business{background:#fff;box-shadow:0 0 0 2.5px rgba(255,255,255,.22)}
+.lane--con .lane-links a b{color:var(--ink)}
+.lane--con .lane-links a small{color:var(--lane-con-muted)}
+.lane--con .lane-links a:hover{background:rgba(255,255,255,.72)}
+.lane--con .lane-price{color:var(--gold-ink)}
+.lane--con .pk.family{box-shadow:inset 0 0 0 1px rgba(138,90,0,.3)}
+/* Roblox protection sits inside the Family pack */
+.lane-links .lane-sub{position:relative;margin-left:16px}
+.lane-links .lane-sub::before{
+  content:"";position:absolute;left:-6px;top:9px;bottom:9px;width:1.5px;border-radius:2px;
+  background:var(--lane-con-line);
+}
+/* industries and family pages */
+.lane-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:12px 18px 0}
+.lane-tags-l{
+  width:100%;margin-bottom:1px;
+  font-family:var(--font-mono);font-size:.6rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+}
+.lane-tags a{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+  font-size:.78rem;line-height:1.35;border:1px solid transparent;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.lane--biz .lane-tags-l{color:var(--lane-biz-muted)}
+.lane--biz .lane-tags a{color:var(--lane-biz-text);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04)}
+.lane--biz .lane-tags a:hover{color:#fff;border-color:var(--lane-biz-accent)}
+.lane--con .lane-tags-l{color:var(--lane-con-muted)}
+.lane--con .lane-tags a{color:var(--ink);border-color:var(--lane-con-line);background:rgba(255,255,255,.6)}
+.lane--con .lane-tags a:hover{border-color:var(--gold-ink);background:#fff}
+/* the lane's own next step */
+.lane-cta{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 18px 18px}
+.lane-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:9px 16px;border-radius:10px;font-size:.88rem;font-weight:500;line-height:1.2;
+  transition:background .15s,color .15s;
+}
+.lane--biz .lane-btn{background:#fff;color:var(--ink)}
+.lane--biz .lane-btn:hover{background:var(--gold)}
+.lane--con .lane-btn{background:var(--ink);color:#fff}
+.lane--con .lane-btn:hover{background:var(--ink-soft)}
+.lane-more{font-size:.86rem;font-weight:500}
+.lane-more:hover{text-decoration:underline;text-underline-offset:3px}
+.lane--biz .lane-more{color:var(--lane-biz-accent)}
+.lane--con .lane-more{color:var(--teal-ink)}
+.lane a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.lane--biz a:focus-visible{outline-color:var(--lane-biz-accent)}
+
+/* the Product menu: both lanes side by side, one row for both under them */
+.nav-drop.nav-drop--lanes{flex-direction:column;gap:0;padding:10px;width:800px;max-width:calc(100vw - 32px)}
+.nav-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lanes-foot{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 18px;
+  padding:10px 4px 2px 10px;
+}
+.lanes-note{font-size:.82rem;color:var(--muted)}
+.lanes-links{display:flex;flex-wrap:wrap;gap:2px}
+.lanes-links a{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;
+  font-size:.86rem;font-weight:500;color:var(--ink);transition:background .15s;
+}
+.lanes-links a:hover{background:var(--panel)}
+
+/* the mobile menu: the lanes stack, Business first */
+.mm-lanes{display:grid;gap:12px;padding-top:2px}
+.mm-lane .lane-top{height:104px}
+.mm-lane .lane-title{font-size:1.05rem}
+.mm-links .lane-links{padding:6px 8px 0}
+.mm-links .lane-links a{display:block;padding:9px 10px;font-size:1rem}
+.mm-links .lane-tags a{display:inline-flex;padding:5px 11px;font-size:.84rem}
+.mm-links .lane-cta{padding:14px 18px 16px}
+.mm-links .lane-cta a{display:inline-flex;padding:0;font-size:.95rem}
+.mm-links .lane--biz .lane-more{color:var(--lane-biz-accent)}
+.mm-links .lane--con .lane-more{color:var(--teal-ink)}
+.mm-lanes > h6{margin-top:12px}
+
+/* the footer: the lanes lead the link area, Business first */
+.footer-main{display:grid;gap:44px;min-width:0}
+.footer-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fl-lane{border-radius:18px}
+.fl-lane .lane-top{height:100px}
+.fl-lane .lane-title{font-size:1rem}
+.fl-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:10px 18px 0}
+.fl-links a{display:flex;align-items:center;gap:7px;padding:5px 0;font-size:.9rem;transition:color .15s;min-width:0}
+.fl-links a small{font-family:var(--font-mono);font-size:.64rem;margin-left:2px;white-space:nowrap}
+.lane--biz .fl-links a{color:var(--lane-biz-text)}
+.lane--biz .fl-links a:hover{color:#fff}
+.lane--biz .fl-links a small{color:var(--lane-biz-accent)}
+.lane--con .fl-links a{color:var(--text)}
+.lane--con .fl-links a:hover{color:var(--ink)}
+.lane--con .fl-links a small{color:var(--gold-ink)}
+.fl-lane .lane-tags{padding:12px 18px 18px}
+
+@media (max-width:760px){
+  .footer-lanes{grid-template-columns:1fr}
+  .fl-links{grid-template-columns:1fr}
+}
+
 /* ---------- Footer ---------- */
 .site-footer{border-top:1px solid var(--line);background:#fff;margin-top:96px}
 .footer-inner{max-width:var(--maxw-wide);margin:0 auto;padding:64px 24px 30px}
@@ -337,8 +503,9 @@ body.cinema .site-nav:not(.scrolled):not(.menu-open) .nav-burger span{background
 .footer-tag{margin-top:20px;font-size:1.06rem;font-weight:500;line-height:1.4;letter-spacing:-.005em;color:var(--ink);max-width:24ch}
 .footer-proof{margin-top:8px;font-size:.86rem;line-height:1.55;color:var(--muted);max-width:30ch}
 /* a column is never narrower than its longest link, so "Zero-configuration
-   shield" stays on one line from 1081px up */
-.footer-grid{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:24px}
+   shield" stays on one line from 1081px up. Four columns (Product, Platform,
+   Company, Resources) under the two lanes. */
+.footer-grid{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:24px}
 .footer-col h5,.footer-news h5,.footer-addr h5{
   font-family:var(--font-mono);font-size:.7rem;font-weight:500;
   text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
