@@ -12,7 +12,7 @@ Usage (from the repo root):
   python3 scripts/home/home_images.py                    every slot
   python3 scripts/home/home_images.py home families      some slots only
   python3 scripts/home/home_images.py --out /some/dir    preview elsewhere
-Slots: home, work, you, life-family, life-business, life-you, families.
+Slots: home, work, you, emperor, life-family, life-business, life-you, families.
 """
 import os
 import sys
@@ -20,9 +20,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image  # noqa: E402
 
-from home_common import GRADES, dof_left, extend_left, fit, grade, parse_args, prepare, save  # noqa: E402
+from home_common import GRADES, dof_left, extend_left, extend_right, fit, grade, parse_args, prepare, save  # noqa: E402
 
-SLOTS = ["home", "work", "you", "life-family", "life-business", "life-you", "families"]
+SLOTS = ["home", "work", "you", "emperor", "life-family", "life-business", "life-you", "families"]
 
 
 def build(slot, root, out):
@@ -44,11 +44,24 @@ def build(slot, root, out):
         save(dof_left(grade(fit(img, (416, 760, 1888, 1680), (1600, 1000)), **g), start=0.30, end=0.56, radius=10), out, "scene-you-1600")
         save(grade(fit(img, (900, 720, 1888, 1690), (960, 942)), **g), out, "scene-you-960", q_webp=70)
         save(grade(fit(img, (1250, 860, 1590, 1200), (112, 112)), **g), out, "thumb-you", q_webp=72, webp_only=True)
+    elif slot == "emperor":
+        # Personal. The penguin stands 75% across his photo, where the console
+        # sits. Desktop (1.66:1) drops the empty snow at the left and widens the
+        # frame to the right with the clear snow beyond him, so he stands at 47%,
+        # between the headline and the console. Tablet keeps the whole photo.
+        w, h = img.size
+        wf = round(1.66 * h)
+        x0 = 1508 - round(0.47 * wf)
+        wide = extend_right(img.crop((x0, 0, w, h)), wf - (w - x0), clear_from=1662 - x0)
+        save(dof_left(grade(wide.resize((2000, round(2000 * h / wf)), Image.LANCZOS), **g), start=0.12, end=0.34), out, "scene-emperor-2000")
+        save(grade(img.resize((1400, round(1400 * h / w)), Image.LANCZOS), **g), out, "scene-emperor-1400", q_webp=72)
+        save(grade(fit(img, (1300, 600, 1740, 1040), (112, 112)), **g), out, "thumb-emperor", q_webp=72, webp_only=True)
     elif slot == "life-family":
         # One filter, Family panel (3:4): warm sky at the top for the label
         save(grade(fit(img, (380, 100, 1170, 1069), (780, 1040)), **g), out, "life-family-780", q_webp=70)
     elif slot == "life-business":
-        save(grade(fit(img, (880, 300, 1880, 1633), (780, 1040)), **g), out, "life-business-780", q_webp=70)
+        # the doctor's face and stethoscope between the label and the prompt card
+        save(grade(fit(img, (300, 100, 1600, 1833), (780, 1040)), **g), out, "life-business-780", q_webp=70)
     elif slot == "life-you":
         save(grade(img.resize((780, 1040), Image.LANCZOS), **g), out, "life-you-780", q_webp=70)
     elif slot == "families":

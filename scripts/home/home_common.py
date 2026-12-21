@@ -38,9 +38,13 @@ SOURCES = {
     "work": ("assets/hero-shot-banking.png", "assets/photos/hero-work.jpg"),
     "you": ("assets/hero-shot-accounting.png", "assets/photos/hero-you.jpg"),
     "life-family": ("family/assets/photos/teens-sunset.jpg", "assets/photos/life-family.jpg"),
-    "life-business": ("assets/hero-shot-healthcare.png", "assets/photos/life-business.jpg"),
+    # life-business: Pavel Danilyuk on Pexels (pexels.com/photo/5998447), Pexels License
+    # (free for commercial use, no attribution required); stored at 1600x2397
+    "life-business": ("assets/photos/life-business.jpg", "assets/photos/life-business.jpg"),
     "life-you": ("partners/max-hero.jpg", "assets/photos/life-you.jpg"),
     "families": ("family/assets/photos/study-together.jpg", "assets/photos/pack-family.jpg"),
+    # the Personal hero scene: the PrivacyPal Live emperor penguin (final photo, no stand-in)
+    "emperor": ("live/assets/emperor-2000.webp", "live/assets/emperor-2000.webp"),
 }
 
 NAVY = np.array([0.012, 0.075, 0.20], dtype=np.float32)
@@ -52,9 +56,12 @@ GRADES = {
     "work": dict(exposure=1.04, warm=0.07, sat=0.84, light=0.13),
     "you": dict(exposure=0.92, warm=0.05, sat=0.86, shadow=0.3, light=0.1, contrast=1.06),
     "life-family": dict(exposure=0.96, warm=0.03, sat=0.92, shadow=0.26, light=0.08, contrast=1.05),
-    "life-business": dict(exposure=0.94, warm=0.09, sat=0.82, shadow=0.3, light=0.14, contrast=1.06),
+    # a real photo with a warm wall already: a lighter touch keeps the white coat white
+    "life-business": dict(exposure=0.96, warm=0.03, sat=0.88, shadow=0.28, light=0.08, contrast=1.05),
     "life-you": dict(exposure=0.94, warm=0.06, sat=0.88, shadow=0.3, light=0.1, contrast=1.06),
     "families": dict(exposure=0.98, warm=0.04, sat=0.86, shadow=0.22, light=0.08),
+    # no gold in the highlights: the snow would turn cream
+    "emperor": dict(exposure=0.9, warm=0.0, sat=0.9, shadow=0.3, light=0.0, contrast=1.06),
 }
 
 
@@ -124,6 +131,42 @@ def extend_left(img, pad):
     m.paste(255, (0, 0, pad, h))
     m = m.filter(ImageFilter.GaussianBlur(40))
     return Image.composite(out.filter(ImageFilter.GaussianBlur(14)), out, m)
+
+
+def _ramp(w, start, end):
+    """0 left of `start`, 1 right of `end` (fractions of w), smoothstep between."""
+    x = np.linspace(0, 1, w, dtype=np.float32)
+    t = np.clip((x - start) / (end - start), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def blur_band(img, start, end, radius):
+    """Progressive blur: sharp left of `start`, full `radius` right of `end`."""
+    w, h = img.size
+    m = Image.fromarray((np.tile(_ramp(w, start, end), (h, 1)) * 255).astype(np.uint8))
+    return Image.composite(img.filter(ImageFilter.GaussianBlur(radius)), img, m)
+
+
+def extend_right(img, pad, clear_from, blur=24, haze=0.8):
+    """Widen the canvas to the right with the clear ground right of the subject
+    (x >= clear_from), mirrored back and forth so the join is continuous, then
+    blurred across the join and eased into each row's mean colour (distant haze)."""
+    w, h = img.size
+    strip = img.crop((clear_from, 0, w, h))
+    canvas = Image.new("RGB", (w + pad, h))
+    canvas.paste(img, (0, 0))
+    x, flip = w, True
+    while x < w + pad:
+        canvas.paste(strip.transpose(Image.FLIP_LEFT_RIGHT) if flip else strip, (x, 0))
+        x += strip.size[0]
+        flip = not flip
+    seam = w / (w + pad)
+    canvas = blur_band(canvas, seam - 0.10, seam + 0.08, blur)
+    a = np.asarray(canvas).astype(np.float32)
+    rows = np.repeat(a[:, w:].mean(axis=1, keepdims=True), 8, axis=1)
+    rows = np.asarray(Image.fromarray(np.clip(rows, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(16))).astype(np.float32)[:, :1]
+    t = (haze * _ramp(w + pad, seam - 0.02, 1.0))[None, :, None]
+    return Image.fromarray(np.clip(a * (1 - t) + rows * t + 0.5, 0, 255).astype(np.uint8))
 
 
 def fit(img, box, size):
@@ -206,14 +249,12 @@ def prepare(slot, root):
         img = soften(img, (0, 900, 1260, 1700), 14, 40)
         img = soften(img, (1500, 700, 1888, 1300), 10, 60)
         img = focus(img, (1130, 820, 1720, 1720), radius=11, feather=160)
-    elif slot == "life-business":
-        # hero-shot-healthcare.png (1888x2103)
-        img = soften(img, (1640, 540, 1888, 900), 12)   # wall sign
-        img = soften(img, (1370, 1250, 1520, 1430), 9)  # jacket logo
-        img = soften(img, (280, 860, 920, 1420), 12)    # big monitor
-        img = soften(img, (40, 980, 330, 1810), 12)     # side monitor
     elif slot == "life-you":
         img = _life_you_cleanup(img)
+    elif slot == "emperor":
+        # emperor-2000.webp (2000x1334): the penguin (x 1367-1648) stays sharp,
+        # the ice behind him goes soft, like a wide aperture.
+        img = focus(img, (1290, 560, 1730, 1440), radius=9, feather=170)
     elif slot == "families":
         # study-together.jpg (1400x789): the girl's worksheet and the open book.
         img = soften(img, (330, 500, 1250, 720), 5, 24)

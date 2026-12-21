@@ -26,7 +26,7 @@
    1. HERO: three lives, one filter
    ============================================================ */
 .oc-hero{
-  --dur:7000ms;
+  --dur:3500ms;
   position:relative;isolation:isolate;overflow:hidden;
   margin-top:calc(-1 * var(--nav-h));
   min-height:max(700px, calc(100svh - var(--ann) - var(--strip)));
@@ -42,11 +42,11 @@
 }
 .oc-shot{
   position:absolute;inset:0;margin:0;overflow:hidden;
-  opacity:0;transition:opacity .5s ease-in;
+  opacity:0;transition:opacity .25s ease-in;
 }
-/* the dip through navy: the outgoing photo is gone (.5s) before the
-   incoming one starts (.55s delay), so two faces never overlap */
-.oc-shot.is-on{opacity:1;transition:opacity 1.1s cubic-bezier(.3,.6,.3,1) .55s}
+/* the dip through navy: the outgoing photo is gone (.25s) before the
+   incoming one starts (.275s delay), so two faces never overlap */
+.oc-shot.is-on{opacity:1;transition:opacity .55s cubic-bezier(.3,.6,.3,1) .275s}
 .oc-shot picture{position:absolute;inset:0;display:block}
 .oc-shot img{
   width:100%;height:100%;object-fit:cover;
@@ -55,11 +55,14 @@
   transform:scale(1.02);
 }
 .oc-shot.is-on img,
-.oc-shot.is-out img{animation:oc-kb calc(var(--dur) + 2.6s) linear both}
+.oc-shot.is-out img{animation:oc-kb calc(var(--dur) + 1.3s) linear both}
 @keyframes oc-kb{from{transform:scale(1.02)}to{transform:scale(1.085)}}
 .oc-shot.s-family{--pos:62% 46%;--org:62% 36%}
 .oc-shot.s-business{--pos:58% 42%;--org:58% 34%}
-.oc-shot.s-you{--pos:60% 40%;--org:60% 30%}
+/* the desktop cut puts the penguin 47% across (scripts/home/home_images.py);
+   on wide screens the crop slides left so he clears the console */
+.oc-shot.s-you{--pos:50% 62%;--org:47% 72%}
+@media (min-width:1700px){.oc-shot.s-you{--pos:100% 62%}}
 
 /* one shared grade over every scene: navy from the left and the floor */
 .oc-grade{
@@ -96,7 +99,7 @@
   background:linear-gradient(var(--gold),var(--gold)) no-repeat;
   background-size:0% .065em;
   background-position:0 calc(100% - .19em);
-  transition:background-size .9s cubic-bezier(.2,.7,.2,1);
+  transition:background-size .45s cubic-bezier(.2,.7,.2,1);
 }
 .oc-k.is-on{background-size:100% .065em}
 .oc-lede{
@@ -182,11 +185,11 @@
 .oc-panels{display:grid}
 .oc-panel{
   grid-area:1/1;padding:15px 18px 16px;display:flex;flex-direction:column;
-  --done:2.7s;
+  --done:1.35s;
   opacity:0;visibility:hidden;
-  transition:opacity .35s ease,visibility 0s linear .35s;
+  transition:opacity .175s ease,visibility 0s linear .175s;
 }
-.oc-panel.is-on{opacity:1;visibility:visible;transition:opacity .5s ease .5s,visibility 0s}
+.oc-panel.is-on{opacity:1;visibility:visible;transition:opacity .25s ease .25s,visibility 0s}
 .oc-ctx{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .oc-ctx .pack-chip{font-size:.66rem;padding:3px 10px}
 .oc-console .pack-chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
@@ -195,8 +198,8 @@
 .oc-state > span{grid-area:1/1;display:inline-flex;align-items:center;justify-content:flex-end;gap:6px}
 .oc-state .s2{opacity:0;color:#9be3d1}
 .oc-state .s2 svg{width:12px;height:12px}
-.oc-panel.is-on .oc-state .s1{animation:oc-off .3s ease both;animation-delay:var(--done)}
-.oc-panel.is-on .oc-state .s2{animation:oc-on .4s ease both;animation-delay:var(--done)}
+.oc-panel.is-on .oc-state .s1{animation:oc-off .15s ease both;animation-delay:var(--done)}
+.oc-panel.is-on .oc-state .s2{animation:oc-on .2s ease both;animation-delay:var(--done)}
 @keyframes oc-off{from{opacity:1}to{opacity:0}}
 @keyframes oc-on{from{opacity:0}to{opacity:1}}
 .oc-prompt{
@@ -223,9 +226,9 @@
   content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;border-radius:2px;
   background:var(--gold);box-shadow:0 0 10px 1px rgba(255,224,20,.75);
 }
-.oc-panel.is-on .tok .o{animation:tk-o .85s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(1.45s + var(--d,0s))}
-.oc-panel.is-on .tok .t{animation:tk-t .85s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(1.45s + var(--d,0s))}
-.oc-panel.is-on .tok .scan{animation:tk-s .85s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(1.45s + var(--d,0s))}
+.oc-panel.is-on .tok .o{animation:tk-o .425s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(.725s + var(--d,0s))}
+.oc-panel.is-on .tok .t{animation:tk-t .425s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(.725s + var(--d,0s))}
+.oc-panel.is-on .tok .scan{animation:tk-s .425s cubic-bezier(.55,0,.35,1) both;animation-delay:calc(.725s + var(--d,0s))}
 @keyframes tk-o{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
 @keyframes tk-t{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes tk-s{0%{transform:translateX(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(100%);opacity:0}}
@@ -242,7 +245,7 @@
 .oc-foot b{color:#fff;font-weight:500}
 .oc-foot .lk{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;background:rgba(95,208,182,.16);color:#8fdcc9}
 .oc-foot .lk svg{width:13px;height:13px}
-.oc-panel.is-on .oc-foot{animation:oc-on .5s ease both;animation-delay:calc(var(--done) + .1s)}
+.oc-panel.is-on .oc-foot{animation:oc-on .25s ease both;animation-delay:calc(var(--done) + .05s)}
 
 /* the packs that stack in the one app; the scene's pack lights up */
 .oc-packs{border-top:1px solid rgba(255,255,255,.1);padding:10px 14px 14px;background:rgba(0,8,26,.22)}
@@ -256,14 +259,14 @@
   display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;row-gap:3px;align-items:center;
   padding:8px 9px;border-radius:10px;min-width:0;
   border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);
-  transition:background .5s,border-color .5s;
+  transition:background .25s,border-color .25s;
 }
 .oc-pk.family{--a:var(--gold)}
 .oc-pk.business{--a:#fff}
-.oc-pk .sw{width:22px;height:13px;border-radius:999px;background:var(--a);position:relative;opacity:.5;transition:opacity .5s}
+.oc-pk .sw{width:22px;height:13px;border-radius:999px;background:var(--a);position:relative;opacity:.5;transition:opacity .25s}
 .oc-pk .sw::after{content:"";position:absolute;top:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#fff}
 .oc-pk.business .sw::after{background:var(--ink)}
-.oc-pk b{font-size:.78rem;font-weight:500;line-height:1.2;color:rgba(255,255,255,.82);transition:color .5s}
+.oc-pk b{font-size:.78rem;font-weight:500;line-height:1.2;color:rgba(255,255,255,.82);transition:color .25s}
 .oc-pk small{grid-column:1/-1;font-family:var(--font-mono);font-size:.62rem;line-height:1.3;color:rgba(236,242,250,.76);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oc-pk.is-on{background:rgba(255,255,255,.1);border-color:var(--a)}
 .oc-pk.business.is-on{border-color:rgba(255,255,255,.72)}
@@ -1284,7 +1287,7 @@ section.rbx{
   .oc-stage{left:0;bottom:auto;height:var(--band,560px);-webkit-mask-image:none;mask-image:none}
   .oc-shot.s-family{--pos:60% 30%}
   .oc-shot.s-business{--pos:50% 34%}
-  .oc-shot.s-you{--pos:55% 30%}
+  .oc-shot.s-you{--pos:76% 66%}
   /* the top stops keep the white logo and nav on a dark, calm ground over every scene */
   .oc-grade{
     background:
@@ -1311,7 +1314,7 @@ section.rbx{
   .oc-hero{--band:390px;--lift:150px}
   .oc-shot.s-family{--pos:52% 22%}
   .oc-shot.s-business{--pos:42% 30%}
-  .oc-shot.s-you{--pos:50% 20%}
+  .oc-shot.s-you{--pos:30% 50%}
   .oc-in{padding-left:16px;padding-right:16px;padding-bottom:30px}
   .oc-br,.oc-long{display:none}
   /* the tagline on phones too: eyebrow, then headline */
@@ -1357,7 +1360,7 @@ section.rbx{
   .lf-tri{grid-template-columns:1fr;gap:12px}
   .lf-panel{height:300px;border-radius:20px}
   .lf-panel.fam{--p:50% 30%}
-  .lf-panel.biz{--p:50% 30%}
+  .lf-panel.biz{--p:50% 46%}
   .lf-panel.you{--p:50% 18%}
   .lf-lab{left:18px;top:16px}
   .lf-lab h3{font-size:1.4rem}

@@ -49,7 +49,7 @@
         packs = hero.querySelectorAll('.oc-pk'),
         keys = hero.querySelectorAll('.oc-k'),
         pauseBtn = hero.querySelector('.oc-pause');
-    var n = shots.length, DUR = 7000, STAGGER = .45, cur = 0, timer = 0, started = 0, left = DUR;
+    var n = shots.length, DUR = 3500, STAGGER = .225, cur = 0, timer = 0, started = 0, left = DUR;
     var q = new URLSearchParams(location.search);
     var still = q.has('still');
     var playing = !REDUCE && !still, inView = true, docVisible = !document.hidden;
@@ -81,7 +81,7 @@
 
     function setDone(panel, count){
       /* the status flips to "N Privacy Twins" once the last detail is swapped */
-      panel.style.setProperty('--done', (1.45 + Math.max(0, count - 1) * STAGGER + .9).toFixed(2) + 's');
+      panel.style.setProperty('--done', (.725 + Math.max(0, count - 1) * STAGGER + .45).toFixed(3) + 's');
     }
     function renderPrompt(k){
       var list = PROMPTS[k], item = list[seen[k] % list.length];
@@ -113,7 +113,7 @@
         if (j === k || !shots[j].classList.contains('is-on')) continue;
         shots[j].classList.add('is-out');
         shots[j].classList.remove('is-on');
-        (function(s){ setTimeout(function(){ if (!s.classList.contains('is-on')) s.classList.remove('is-out'); }, 700); })(shots[j]);
+        (function(s){ setTimeout(function(){ if (!s.classList.contains('is-on')) s.classList.remove('is-out'); }, 350); })(shots[j]);
       }
       loadShot(k);
       var img = shots[k].querySelector('img');
@@ -130,7 +130,7 @@
         var on = k === i;
         if (!on && panels[k].classList.contains('is-on')) {
           panels[k].classList.add('was');
-          (function(p){ setTimeout(function(){ if (!p.classList.contains('is-on')) p.classList.remove('was'); }, 600); })(panels[k]);
+          (function(p){ setTimeout(function(){ if (!p.classList.contains('is-on')) p.classList.remove('was'); }, 300); })(panels[k]);
         }
         if (on) panels[k].classList.remove('was');
         panels[k].classList.toggle('is-on', on);

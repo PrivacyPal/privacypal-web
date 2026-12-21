@@ -9,7 +9,7 @@ Usage (from the repo root):
   python3 scripts/home/home_mobile.py                    every slot
   python3 scripts/home/home_mobile.py home               some slots only
   python3 scripts/home/home_mobile.py --out /some/dir    preview elsewhere
-Slots: home, work, you.
+Slots: home, work, you, emperor.
 """
 import os
 import sys
@@ -17,7 +17,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home_common import GRADES, fit, grade, parse_args, prepare, save, soften  # noqa: E402
 
-SLOTS = ["home", "work", "you"]
+SLOTS = ["home", "work", "you", "emperor"]
 SIZE = (960, 676)
 
 
@@ -38,6 +38,9 @@ def build(slot, root, out):
         save(grade(band(img, 300, 1020, 1100), **g), out, "scene-business-m", q_webp=72)
     elif slot == "you":
         save(grade(fit(img, (840, 820, 1888, 1558), SIZE), **g), out, "scene-you-m", q_webp=72)
+    elif slot == "emperor":
+        # his head and chest in the band's clear window, below the nav
+        save(grade(band(img, 1060, 450, 900), **g), out, "scene-emperor-m", q_webp=72)
 
 
 def main(argv=None):
