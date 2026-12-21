@@ -60,8 +60,8 @@ def build(slot, root, out):
         # One filter, Family panel (3:4): warm sky at the top for the label
         save(grade(fit(img, (380, 100, 1170, 1069), (780, 1040)), **g), out, "life-family-780", q_webp=70)
     elif slot == "life-business":
-        # the doctor's face and stethoscope between the label and the prompt card
-        save(grade(fit(img, (300, 100, 1600, 1833), (780, 1040)), **g), out, "life-business-780", q_webp=70)
+        # her face, the window and the plants between the label and the prompt card
+        save(grade(fit(img, (160, 360, 1600, 2280), (780, 1040)), **g), out, "life-business-780", q_webp=70)
     elif slot == "life-you":
         save(grade(img.resize((780, 1040), Image.LANCZOS), **g), out, "life-you-780", q_webp=70)
     elif slot == "families":

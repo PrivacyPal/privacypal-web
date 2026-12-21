@@ -38,8 +38,8 @@ SOURCES = {
     "work": ("assets/hero-shot-banking.png", "assets/photos/hero-work.jpg"),
     "you": ("assets/hero-shot-accounting.png", "assets/photos/hero-you.jpg"),
     "life-family": ("family/assets/photos/teens-sunset.jpg", "assets/photos/life-family.jpg"),
-    # life-business: Pavel Danilyuk on Pexels (pexels.com/photo/5998447), Pexels License
-    # (free for commercial use, no attribution required); stored at 1600x2397
+    # life-business: Mizuno K on Pexels (pexels.com/photo/12911762), Pexels License
+    # (free for commercial use, no attribution required); stored at 1600x2400
     "life-business": ("assets/photos/life-business.jpg", "assets/photos/life-business.jpg"),
     "life-you": ("partners/max-hero.jpg", "assets/photos/life-you.jpg"),
     "families": ("family/assets/photos/study-together.jpg", "assets/photos/pack-family.jpg"),
@@ -255,6 +255,10 @@ def prepare(slot, root):
         # emperor-2000.webp (2000x1334): the penguin (x 1367-1648) stays sharp,
         # the ice behind him goes soft, like a wide aperture.
         img = focus(img, (1290, 560, 1730, 1440), radius=9, feather=170)
+    elif slot == "life-business":
+        # life-business.jpg (1600x2400): mirrored so her face sits right of the
+        # panel label (nothing in frame reads backwards).
+        img = img.transpose(Image.FLIP_LEFT_RIGHT)
     elif slot == "families":
         # study-together.jpg (1400x789): the girl's worksheet and the open book.
         img = soften(img, (330, 500, 1250, 720), 5, 24)
