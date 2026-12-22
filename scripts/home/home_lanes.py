@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The two lane photos for the shared chrome: Business and Consumer.
+"""The two lane photos for the shared chrome: Protect Your Business and Protect Your Family.
 
 The Product menu, the mobile menu and the footer (all injected by
-assets/v3.js) show PrivacyPal's two sides, Business and Consumer, each under
+assets/v3.js) show PrivacyPal's two sides, Protect Your Business and Protect Your Family, each under
 one wide photo band. Both bands come from photos already on the homepage, cut
 wide and given the shared homepage grade:
 
@@ -41,7 +41,7 @@ LANES = {
 def main(argv=None):
     import argparse
 
-    p = argparse.ArgumentParser(description="Build the Business and Consumer lane photos.")
+    p = argparse.ArgumentParser(description="Build the Protect Your Business and Protect Your Family lane photos.")
     p.add_argument("--root", default=REPO)
     p.add_argument("--out", default=None, help="output folder (default: <root>/assets/lanes)")
     a = p.parse_args(argv)

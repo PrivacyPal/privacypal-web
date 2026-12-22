@@ -189,14 +189,17 @@ Rules:
 2. **Never** hand-write a nav or footer; the slots and `assets/v3.js` inject them (the
    announcement bar, nav with mega menus, mobile menu, footer, the one download modal and
    the demo modal). The menus are Product, Platform (Identify, Protect, Govern), Pricing
-   and Company. Product shows PrivacyPal's two lanes, and **Business always comes
-   first**: Business on navy (the Max pack, Cloud, the SDK, the industries) and Consumer
-   on warm cream (the Family pack with Roblox protection, then Personal), each under a
+   and Company. Product shows PrivacyPal's two lanes, and **the business lane always comes
+   first**: **Protect Your Business** on navy (the Max pack, Cloud, the SDK, the industries)
+   and **Protect Your Family** on warm cream (the Family pack with Roblox protection, then
+   Personal), each under a
    photo from `assets/lanes/` (built by `scripts/home/home_lanes.py`), with one row for
    both under them. The mobile menu stacks the same two lanes, and the footer leads its
-   link area with them. "Business" and "Consumer" are audiences, never pack names. The
-   homepage follows the same order (hero tabs, One filter, packs, then the Business
-   chapter before the Consumer chapter). The lane styles are the "Two lanes" block in
+   link area with them. Those two labels are the only lane names, on every surface (menu
+   kickers, hero, One filter, pack and section chips); they name audiences, never packs,
+   and the site no longer says "Business" and "Consumer" for the lanes. The homepage
+   follows the same order (hero tabs, One filter, packs, then the business chapter
+   before the family chapter). The lane styles are the "Two lanes" block in
    `assets/v3.css`. The slot reserves the chrome's height so nothing jumps. The footer
    carries the company address (`.footer-addr`). The same address appears in the
    Headquarters card on `contact.html` and in the one-line footers of the `lp-*` landing

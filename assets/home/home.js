@@ -1,7 +1,7 @@
 /* PrivacyPal homepage behaviors (index.html only).
 
-   1. The hero console. Three scenes in two lanes, Business first (Business;
-      then Consumer: Family, You), cross through
+   1. The hero console. Three scenes in two lanes, business first (Protect Your
+      Business; then Protect Your Family: Family, You), cross through
       navy behind one headline: the outgoing photo is gone before the
       incoming one starts, so two faces never overlap. The tabs are the
       progress indicator; the pause control sits outside the tablist. Each

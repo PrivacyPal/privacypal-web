@@ -176,14 +176,15 @@
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10.4c0 5.9-8 11.6-8 11.6S4 16.3 4 10.4a8 8 0 0 1 16 0z"/><circle cx="12" cy="10.4" r="2.7"/></svg>'
   };
 
-  /* ---------------- The two lanes: Business and Consumer ----------------
-     PrivacyPal has two sides, and Business always comes first (Jason Melo,
-     2026-12-21). Business is the Max pack, plus Cloud and the SDK; Consumer
-     is the Family pack (with Roblox protection) and Personal. "Business" and
-     "Consumer" are audiences, never pack names. The Product menu, the mobile
-     menu and the footer each show both lanes under one photo band: Business
-     on navy, Consumer on warm cream (v3.css, "Two lanes"). The photos are
-     built by scripts/home/home_lanes.py. */
+  /* ---------------- The two lanes: Protect Your Business, Protect Your Family
+     PrivacyPal has two sides, and the business lane always comes first
+     (Jason Melo, 2026-12-21). Its label is "Protect Your Business": the Max
+     pack, plus Cloud and the SDK. The other is "Protect Your Family": the
+     Family pack (with Roblox protection) and Personal. The labels name the
+     audiences, never the packs (Jason Melo, 2026-12-22). The Product menu,
+     the mobile menu and the footer each show both lanes under one photo
+     band: business on navy, family on warm cream (v3.css, "Two lanes"). The
+     photos are built by scripts/home/home_lanes.py. */
   function lanePhoto(name){
     return '<picture>' +
       '<source type="image/webp" srcset="assets/lanes/lane-' + name + '.webp">' +
@@ -383,7 +384,7 @@
           '<div class="nav-drop nav-drop--lanes">' +
             '<div class="nav-lanes">' +
               '<div class="lane lane--biz" role="group" aria-labelledby="navLaneBiz">' +
-                laneTop('business', 'Business') +
+                laneTop('business', 'Protect Your Business') +
                 '<p class="lane-title" id="navLaneBiz">For teams and organizations</p>' +
                 '<div class="lane-links">' +
                   '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack<span class="lane-price">$34/user/mo</span></b><small>Privacy and governance for every AI at work</small></a>' +
@@ -397,7 +398,7 @@
                 '</div>' +
               '</div>' +
               '<div class="lane lane--con" role="group" aria-labelledby="navLaneCon">' +
-                laneTop('consumer', 'Consumer') +
+                laneTop('consumer', 'Protect Your Family') +
                 '<p class="lane-title" id="navLaneCon">For you and your family</p>' +
                 '<div class="lane-links">' +
                   '<a href="family/index.html"><b><i class="pk family"></i>Family pack<span class="lane-price">$9.99/mo</span></b><small>Guardrails for the AI your kids use</small></a>' +
@@ -499,7 +500,7 @@
   '<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">' +
     '<details class="mm-sec"><summary>Product</summary><div class="mm-links mm-lanes">' +
       '<div class="lane mm-lane lane--biz" role="group" aria-labelledby="mmLaneBiz">' +
-        laneTop('business', 'Business') +
+        laneTop('business', 'Protect Your Business') +
         '<p class="lane-title" id="mmLaneBiz">For teams and organizations</p>' +
         '<div class="lane-links">' +
           '<a href="privacypal-max.html"><b><i class="pk business"></i>Max pack<span class="lane-price">$34/user/mo</span></b></a>' +
@@ -510,7 +511,7 @@
         '<div class="lane-cta"><a class="lane-more" href="business.html">PrivacyPal for business <span aria-hidden="true">→</span></a></div>' +
       '</div>' +
       '<div class="lane mm-lane lane--con" role="group" aria-labelledby="mmLaneCon">' +
-        laneTop('consumer', 'Consumer') +
+        laneTop('consumer', 'Protect Your Family') +
         '<p class="lane-title" id="mmLaneCon">For you and your family</p>' +
         '<div class="lane-links">' +
           '<a href="family/index.html"><b><i class="pk family"></i>Family pack<span class="lane-price">$9.99/mo</span></b></a>' +
@@ -603,7 +604,7 @@
         '<div class="footer-main">' +
         '<div class="footer-lanes">' +
           '<div class="lane fl-lane lane--biz" role="group" aria-labelledby="ftLaneBiz">' +
-            laneTop('business', 'Business') +
+            laneTop('business', 'Protect Your Business') +
             '<p class="lane-title" id="ftLaneBiz">For teams and organizations</p>' +
             '<div class="fl-links">' +
               '<a href="privacypal-max.html"><i class="pk business"></i>Max pack <small>$34/user/mo</small></a>' +
@@ -614,7 +615,7 @@
             '<div class="lane-tags"><span class="lane-tags-l">Industries</span>' + INDUSTRY_TAGS + '</div>' +
           '</div>' +
           '<div class="lane fl-lane lane--con" role="group" aria-labelledby="ftLaneCon">' +
-            laneTop('consumer', 'Consumer') +
+            laneTop('consumer', 'Protect Your Family') +
             '<p class="lane-title" id="ftLaneCon">For you and your family</p>' +
             '<div class="fl-links">' +
               '<a href="family/index.html"><i class="pk family"></i>Family pack <small>$9.99/mo</small></a>' +
