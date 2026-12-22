@@ -1407,9 +1407,15 @@ section.rbx{
   .oc-packs{padding:9px 12px 12px}
   .oc-nav{margin-top:20px;gap:10px}
   .oc-tabs{gap:8px}
-  .oc-lanes{gap:8px}
-  .oc-lane{font-size:.58rem;gap:7px;letter-spacing:.1em}
-  .oc-nav .oc-pause{margin-top:38px}
+  /* the lane labels break after "Your" on phones, both the same way:
+     PROTECT YOUR / BUSINESS, PROTECT YOUR / FAMILY. The marker sits on the
+     first line, the rule on the second. */
+  .oc-lanes{gap:8px;height:24px;align-items:end}
+  .oc-lane{font-size:.58rem;gap:7px;letter-spacing:.08em;line-height:1.25;align-items:flex-start}
+  .oc-lane .ol-l{display:block}
+  .oc-lane::before{margin-top:calc((1.25em - 7px) / 2)}
+  .oc-lane::after{align-self:flex-end;margin-bottom:calc(.625em - .5px)}
+  .oc-nav .oc-pause{margin-top:46px}
   /* the panels stack on phones: each panel's own label names its pack */
   .lf-lanes{display:none}
   .oc-tab{gap:8px;padding-top:13px}
@@ -1510,4 +1516,14 @@ section.rbx{
   .oc-ctas .btn-lg{font-size:.95rem}
   /* the pack details wrap rather than truncate ("3 kids · Roblox") */
   .oc-pk small{white-space:normal;line-height:1.25}
+}
+
+/* the narrowest phones: keep the hero's business label to two lines (its
+   rule is only a stub at this width, so it goes) */
+@media (max-width:400px){
+  .oc-lane{letter-spacing:.05em;gap:6px}
+  .oc-lane.biz::after{display:none}
+}
+@media (max-width:340px){
+  .oc-lane{font-size:.52rem;letter-spacing:.02em}
 }
